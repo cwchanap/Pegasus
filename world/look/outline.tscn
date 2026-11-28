@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://world/look/outline.gdshader" id="1_shader"]
+
+[sub_resource type="ShaderMaterial" id="mat"]
+render_priority = 127
+shader = ExtResource("1_shader")
+
+[sub_resource type="QuadMesh" id="quad"]
+material = SubResource("mat")
+flip_faces = true
+size = Vector2(2, 2)
+
+[node name="Outline" type="MeshInstance3D"]
+extra_cull_margin = 16384.0
+cast_shadow = 0
+mesh = SubResource("quad")

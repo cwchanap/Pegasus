@@ -20,6 +20,8 @@ public partial class SnowArea : Node3D
     [Export] public NightHud? Hud { get; set; }
     [Export] public Light3D? BikeLight { get; set; }
     [Export] public Music Music { get; set; } = Music.Night;
+    /// <summary>Snow on the toon surfaces' upward faces and the night grade (see world/look).</summary>
+    [Export(PropertyHint.Range, "0,1")] public float SnowAmount { get; set; } = 1f;
 
     private int _max;
     private float _warmth;
@@ -29,6 +31,7 @@ public partial class SnowArea : Node3D
 
     public override void _Ready()
     {
+        Look.SetSnow(SnowAmount);
         AudioService.PlayMusic(Music);
         if (HomeDoor != null) HomeDoor.Interacted += () =>
         {
@@ -42,6 +45,8 @@ public partial class SnowArea : Node3D
         Hud?.SetLight(HasLight ? Items.Name(LightItem) : null, false);
         SceneRouter.Instance.WhenIdle(Arrive);
     }
+
+    public override void _ExitTree() => Look.SetSnow(0);
 
     private static void Arrive()
     {
