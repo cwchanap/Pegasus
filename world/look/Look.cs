@@ -15,9 +15,14 @@ public static class Look
     private const float PaintingSelfLit = 0.5f;
 
     private static Shader? _toon;
+    private static Shader? _toonDoubleSided;
     private static readonly Dictionary<Material, ShaderMaterial> Converted = new();
 
     public static Shader Toon => _toon ??= GD.Load<Shader>("res://world/look/toon.gdshader");
+
+    /// <summary>The toon shader with back faces drawn, for a model with open surfaces (the cedar's foliage).</summary>
+    public static Shader ToonDoubleSided =>
+        _toonDoubleSided ??= GD.Load<Shader>("res://world/look/toon_double_sided.gdshader");
 
     /// <summary>Snow on every toon surface's upward faces, from 0 (summer) to 1 (deep snow).</summary>
     public static void SetSnow(float amount) => RenderingServer.GlobalShaderParameterSet(SnowAmount, amount);
@@ -36,11 +41,15 @@ public static class Look
         return material;
     }
 
-    /// <summary>The toon version of an imported material (a Tripo prop's base colour), made once and shared.</summary>
+    /// <summary>
+    /// The toon version of an imported material (a Tripo prop's base colour), made once and
+    /// shared. A double-sided import stays double-sided.
+    /// </summary>
     public static ShaderMaterial ToToon(Material source)
     {
         if (Converted.TryGetValue(source, out var done)) return done;
-        var material = new ShaderMaterial { Shader = Toon };
+        var doubleSided = source is BaseMaterial3D { CullMode: BaseMaterial3D.CullModeEnum.Disabled };
+        var material = new ShaderMaterial { Shader = doubleSided ? ToonDoubleSided : Toon };
         if (source is BaseMaterial3D standard)
         {
             material.SetShaderParameter("albedo", standard.AlbedoColor);
