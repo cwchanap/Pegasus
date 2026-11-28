@@ -43,7 +43,7 @@ float noise(vec2 p) {
 }
 
 void vertex() {
-	world_normal = (MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz;
+	world_normal = MODEL_NORMAL_MATRIX * NORMAL;
 	world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	UV *= uv_scale;
 }
