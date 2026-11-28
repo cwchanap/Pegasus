@@ -11,11 +11,11 @@ Tripo exports every model about 1 unit across, with 4096 px base colour, normal 
 | `torii` | Shrine | 3.2 × 3.7 high | 3,000 | 2,150 | 3.86 × 3.70 × 0.59 |
 | `stone_lantern` | Shrine (5 times) | 0.7 × 1.6 high | 1,500 | 1,398 | 0.77 × 1.60 × 0.84 |
 | `offering_box` | Shrine | 1.0 × 0.8 high | 800 | 984 | 1.00 × 0.73 × 0.93 |
-| `cedar_tree` | Shrine, streets | 2 × 5 high | 3,000 | to come | |
+| `cedar_tree` | Shrine, streets | 2 × 5 high | 3,000 | 2,528 | 2.16 × 5.00 × 2.26 |
 | `vending_machine` | Streets | 1.0 × 1.8 high | 1,500 | 4,132 | 1.03 × 1.80 × 1.01 |
 | `street_lamp` | Streets | 0.4 × 4.0 high | 800 | 738 | 1.23 × 4.00 × 1.12 |
 | `utility_pole` | Streets (no wires) | 0.4 × 8.0 high | 1,500 | 1,164 | 2.31 × 8.00 × 1.02 |
-| `bicycle` | Streets, apartment | 1.7 long × 1.0 high | 3,000 | to come | |
+| `bicycle` | Streets, apartment | 1.7 long × 1.0 high | 3,000 | 9,550 | 1.70 × 1.28 × 0.89 |
 | `bench` | Streets, shrine | 1.6 × 0.8 high | 800 | 890 | 1.60 × 0.95 × 0.81 |
 | `post_box` | Streets | 0.5 × 1.3 high | 800 | 1,486 | 0.56 × 1.30 × 0.62 |
 | `shop_counter` | Arcade | 2.0 × 1.0 high | 1,000 | 748 | 2.00 × 1.03 × 0.90 |
@@ -27,8 +27,8 @@ Tripo exports every model about 1 unit across, with 4096 px base colour, normal 
 
 Notes for placing them:
 
-- **Scale:** tall props were scaled by height and long or low ones by length: offering box, bench, shop counter and weight rack by width, bed and treadmill by length. The desk was scaled so its top sits at 0.73 m (lamp top 1.23 m), the bench seat lands at 0.46 m, and the counter top at 1.03 m.
-- **Facing:** every prop shows the face from its reference image toward +Z. The bed and the treadmill run along Z, with the foot of the bed and the back of the belt toward the camera; turn them 90° to lie along a wall. The utility pole came out of Tripo side-on, so it was turned 90° to match its reference: cross-arms side to side, transformer on the right.
-- **Triangles:** Tripo counts faces as quads, so a few models came out at 2 to 3 times the triangle budget (vending machine, desk, bookshelf, weight rack). The 14 together are about 30,000 triangles, and the shrine's torii, five lanterns, offering box and bench about 11,000, so none were reduced.
+- **Scale:** tall props were scaled by height and long or low ones by length: offering box, bench, shop counter and weight rack by width, bed, treadmill and bicycle by length. At 1.7 m the bicycle's wheels are a real 26 inches, and its swept-up handlebars reach about 1.2 m. The desk was scaled so its top sits at 0.73 m (lamp top 1.23 m), the bench seat lands at 0.46 m, and the counter top at 1.03 m.
+- **Facing:** every prop shows the face from its reference image toward +Z. The bed and the treadmill run along Z, with the foot of the bed and the back of the belt toward the camera; turn them 90° to lie along a wall. The utility pole came out of Tripo side-on, so it was turned 90° to match its reference: cross-arms side to side, transformer on the right. The bicycle shows its right side (the chain guard) toward +Z with its front wheel toward +X, as in its side reference; turn it to park it nose-in. The cedar tree looks the same from every side.
+- **Triangles:** Tripo counts faces as quads, so a few models came out at 2 to 3 times the triangle budget (vending machine, desk, bookshelf, weight rack, and the bicycle at 9,550, mostly spokes). The 16 together are about 42,000 triangles, and the shrine's torii, five lanterns, offering box and bench about 11,000 plus 2,500 per cedar, so none were reduced.
 
 Side views: `torii_side`, `vending_machine_side`, `bicycle_side`.
