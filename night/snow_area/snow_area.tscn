@@ -14,53 +14,120 @@
 [ext_resource type="PackedScene" path="res://puzzles/tablet/tablet.tscn" id="12_tablet"]
 [ext_resource type="PackedScene" path="res://puzzles/cafe/cafe.tscn" id="13_cafe"]
 [ext_resource type="Script" path="res://world/Cutaway.cs" id="14_cutaway"]
+[ext_resource type="Shader" path="res://world/look/toon.gdshader" id="toon"]
+[ext_resource type="PackedScene" path="res://world/look/outline.tscn" id="outline"]
+[ext_resource type="Script" path="res://world/look/PaintedFront.cs" id="front"]
+[ext_resource type="Script" path="res://world/look/Backdrop.cs" id="backdrop"]
+[ext_resource type="Script" path="res://world/look/Prop.cs" id="prop"]
+[ext_resource type="Texture2D" path="res://content/art/fronts/apartment_block_snow.png" id="f_apartment_block"]
+[ext_resource type="Texture2D" path="res://content/art/fronts/university_hall_snow.png" id="f_university_hall"]
+[ext_resource type="Texture2D" path="res://content/art/fronts/university_gate_pillar_snow.png" id="f_university_gate_pillar"]
+[ext_resource type="Texture2D" path="res://content/art/fronts/drugstore_snow.png" id="f_drugstore"]
+[ext_resource type="Texture2D" path="res://content/art/fronts/kissa_mori_snow.png" id="f_kissa_mori"]
+[ext_resource type="Texture2D" path="res://content/art/fronts/books_snow.png" id="f_books"]
+[ext_resource type="Texture2D" path="res://content/art/fronts/winter_gear_snow.png" id="f_winter_gear"]
+[ext_resource type="Texture2D" path="res://content/art/fronts/shrine_hall_snow.png" id="f_shrine_hall"]
+[ext_resource type="Texture2D" path="res://content/art/fronts/house_row_low_snow.png" id="f_house_row_low"]
+[ext_resource type="Texture2D" path="res://content/art/fronts/house_row_tall_snow.png" id="f_house_row_tall"]
+[ext_resource type="Texture2D" path="res://content/art/skies/sky_snow_night.png" id="sky"]
+[ext_resource type="PackedScene" path="res://content/models/props/torii.glb" id="p_torii"]
+[ext_resource type="PackedScene" path="res://content/models/props/stone_lantern.glb" id="p_stone_lantern"]
+[ext_resource type="PackedScene" path="res://content/models/props/offering_box.glb" id="p_offering_box"]
+[ext_resource type="PackedScene" path="res://content/models/props/cedar_tree.glb" id="p_cedar_tree"]
+[ext_resource type="PackedScene" path="res://content/models/props/vending_machine.glb" id="p_vending_machine"]
+[ext_resource type="PackedScene" path="res://content/models/props/street_lamp.glb" id="p_street_lamp"]
+[ext_resource type="PackedScene" path="res://content/models/props/utility_pole.glb" id="p_utility_pole"]
+[ext_resource type="PackedScene" path="res://content/models/props/bicycle.glb" id="p_bicycle"]
+[ext_resource type="PackedScene" path="res://content/models/props/bench.glb" id="p_bench"]
+[ext_resource type="PackedScene" path="res://content/models/props/post_box.glb" id="p_post_box"]
 
 [sub_resource type="Environment" id="env"]
 background_mode = 1
-background_color = Color(0.03, 0.045, 0.09, 1)
+background_color = Color(0.05, 0.08, 0.18, 1)
 ambient_light_source = 2
-ambient_light_color = Color(0.5, 0.6, 0.85, 1)
-ambient_light_energy = 0.55
-tonemap_mode = 2
+ambient_light_color = Color(0.42, 0.55, 1, 1)
+ambient_light_energy = 0.45
 fog_enabled = true
-fog_light_color = Color(0.1, 0.13, 0.22, 1)
-fog_density = 0.035
+fog_mode = 1
+fog_light_color = Color(0.08, 0.12, 0.25, 1)
+fog_density = 1.0
+fog_depth_begin = 14.0
+fog_depth_end = 60.0
 
-[sub_resource type="StandardMaterial3D" id="mat_0"]
-albedo_color = Color(0.7, 0.76, 0.87, 1)
+[sub_resource type="ShaderMaterial" id="ground_mat"]
+shader = ExtResource("toon")
+shader_parameter/albedo = Color(0.86, 0.88, 0.92, 1)
 
-[sub_resource type="StandardMaterial3D" id="mat_1"]
-albedo_color = Color(0.15, 0.18, 0.25, 1)
+[sub_resource type="ShaderMaterial" id="street_mat"]
+shader = ExtResource("toon")
+shader_parameter/albedo = Color(0.52, 0.54, 0.58, 1)
+shader_parameter/snow_cover = 0.55
 
-[sub_resource type="StandardMaterial3D" id="mat_2"]
-albedo_color = Color(0.88, 0.92, 1.0, 1)
+[sub_resource type="ShaderMaterial" id="snow_mat"]
+shader = ExtResource("toon")
+shader_parameter/albedo = Color(0.9, 0.93, 1.0, 1)
+shader_parameter/night_grade = 0.0
 
-[sub_resource type="StandardMaterial3D" id="mat_3"]
-albedo_color = Color(0.28, 0.2, 0.16, 1)
+[sub_resource type="ShaderMaterial" id="glow_mat"]
+shader = ExtResource("toon")
+shader_parameter/albedo = Color(1, 0.78, 0.45, 1)
+shader_parameter/night_grade = 0.0
+shader_parameter/snow_cover = 0.0
+shader_parameter/emission_energy = 2.5
 
-[sub_resource type="StandardMaterial3D" id="mat_4"]
-albedo_color = Color(1, 0.78, 0.45, 1)
-emission_enabled = true
-emission = Color(1, 0.78, 0.45, 1)
-emission_energy_multiplier = 2.0
+[sub_resource type="ShaderMaterial" id="stone_mat"]
+shader = ExtResource("toon")
+shader_parameter/albedo = Color(0.62, 0.62, 0.64, 1)
 
-[sub_resource type="StandardMaterial3D" id="mat_5"]
-albedo_color = Color(0.34, 0.37, 0.45, 1)
+[sub_resource type="ShaderMaterial" id="river_mat"]
+shader = ExtResource("toon")
+shader_parameter/albedo = Color(0.6, 0.7, 0.8, 1)
+shader_parameter/snow_cover = 0.3
 
-[sub_resource type="StandardMaterial3D" id="mat_6"]
-albedo_color = Color(0.38, 0.14, 0.14, 1)
+[sub_resource type="ShaderMaterial" id="dark_mat"]
+shader = ExtResource("toon")
+shader_parameter/albedo = Color(0, 0, 0, 1)
+shader_parameter/night_grade = 0.0
+shader_parameter/snow_cover = 0.0
+shader_parameter/rim_strength = 0.0
 
-[sub_resource type="StandardMaterial3D" id="mat_7"]
-albedo_color = Color(0.84, 0.88, 0.95, 1)
+[sub_resource type="ShaderMaterial" id="apartment_mat"]
+shader = ExtResource("toon")
+shader_parameter/albedo = Color(0.31, 0.42, 0.68, 1)
+shader_parameter/night_grade = 0.0
 
-[sub_resource type="StandardMaterial3D" id="mat_8"]
-albedo_color = Color(0.14, 0.22, 0.22, 1)
+[sub_resource type="ShaderMaterial" id="hall_mat"]
+shader = ExtResource("toon")
+shader_parameter/albedo = Color(0.25, 0.24, 0.42, 1)
+shader_parameter/night_grade = 0.0
 
-[sub_resource type="StandardMaterial3D" id="mat_9"]
-albedo_color = Color(0.55, 0.68, 0.84, 1)
+[sub_resource type="ShaderMaterial" id="pillar_mat"]
+shader = ExtResource("toon")
+shader_parameter/albedo = Color(0.38, 0.47, 0.66, 1)
+shader_parameter/night_grade = 0.0
+
+[sub_resource type="ShaderMaterial" id="shops_mat"]
+shader = ExtResource("toon")
+shader_parameter/albedo = Color(0.22, 0.28, 0.45, 1)
+shader_parameter/night_grade = 0.0
+
+[sub_resource type="ShaderMaterial" id="shrine_mat"]
+shader = ExtResource("toon")
+shader_parameter/albedo = Color(0.29, 0.39, 0.58, 1)
+shader_parameter/night_grade = 0.0
+
+[sub_resource type="ShaderMaterial" id="houses_low_mat"]
+shader = ExtResource("toon")
+shader_parameter/albedo = Color(0.14, 0.2, 0.36, 1)
+shader_parameter/night_grade = 0.0
+
+[sub_resource type="ShaderMaterial" id="houses_tall_mat"]
+shader = ExtResource("toon")
+shader_parameter/albedo = Color(0.26, 0.32, 0.49, 1)
+shader_parameter/night_grade = 0.0
 
 [sub_resource type="BoxMesh" id="ground_mesh"]
-material = SubResource("mat_7")
+material = SubResource("ground_mat")
 size = Vector3(140, 0.2, 90)
 
 [sub_resource type="BoxShape3D" id="ground_shape"]
@@ -78,10 +145,6 @@ size = Vector3(4, 3, 6)
 [sub_resource type="BoxShape3D" id="tunnel_mouth"]
 size = Vector3(1.6, 1.2, 6.4)
 
-[sub_resource type="StandardMaterial3D" id="dark_mat"]
-shading_mode = 0
-albedo_color = Color(0, 0, 0, 1)
-
 [sub_resource type="BoxMesh" id="tunnel_dark"]
 material = SubResource("dark_mat")
 size = Vector3(2.9, 2.2, 5.9)
@@ -89,6 +152,13 @@ size = Vector3(2.9, 2.2, 5.9)
 [sub_resource type="BoxMesh" id="tunnel_spill"]
 material = SubResource("dark_mat")
 size = Vector3(1.4, 0.02, 6)
+
+[sub_resource type="BoxMesh" id="flame_mesh"]
+material = SubResource("glow_mat")
+size = Vector3(0.3, 0.22, 0.5)
+
+[sub_resource type="BoxShape3D" id="torii_pillar"]
+size = Vector3(0.4, 3.7, 0.4)
 
 [sub_resource type="StandardMaterial3D" id="flake_mat"]
 transparency = 1
@@ -116,9 +186,16 @@ environment = SubResource("env")
 
 [node name="Moon" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.866, -0.354, 0.354, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 8, 0)
-light_color = Color(0.6, 0.7, 1, 1)
+light_color = Color(0.62, 0.78, 1, 1)
 light_energy = 0.4
 shadow_enabled = true
+
+[node name="Sky" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, -52)
+script = ExtResource("backdrop")
+Sky = ExtResource("sky")
+Width = 240.0
+TileWidth = 60.0
 
 [node name="Ground" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, -3)
@@ -134,17 +211,17 @@ shape = SubResource("ground_shape")
 [node name="Main" type="CSGBox3D" parent="Streets"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -6)
 size = Vector3(100, 0.04, 6)
-material = SubResource("mat_0")
+material = SubResource("street_mat")
 
 [node name="West" type="CSGBox3D" parent="Streets"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0.02, -3)
 size = Vector3(5, 0.04, 52)
-material = SubResource("mat_0")
+material = SubResource("street_mat")
 
 [node name="East" type="CSGBox3D" parent="Streets"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.02, -3)
 size = Vector3(5, 0.04, 52)
-material = SubResource("mat_0")
+material = SubResource("street_mat")
 
 [node name="Home" type="Node3D" parent="."]
 
@@ -152,33 +229,44 @@ material = SubResource("mat_0")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, 3.5, -17)
 use_collision = true
 size = Vector3(12, 7, 6)
-material = SubResource("mat_1")
+material = SubResource("apartment_mat")
+
+[node name="Front" type="MeshInstance3D" parent="Home/Apartment"]
+script = ExtResource("front")
+Texture = ExtResource("f_apartment_block")
 
 [node name="ApartmentCap" type="CSGBox3D" parent="Home"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, 7.25, -17)
 size = Vector3(12.6, 0.5, 6.6)
-material = SubResource("mat_2")
-
-[node name="Door" type="CSGBox3D" parent="Home"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, 1.1, -13.95)
-size = Vector3(1.4, 2.2, 0.15)
-material = SubResource("mat_3")
-
-[node name="Window0" type="CSGBox3D" parent="Home"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.5, 4.2, -13.95)
-size = Vector3(1.4, 1.1, 0.1)
-material = SubResource("mat_4")
-
-[node name="Window1" type="CSGBox3D" parent="Home"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.5, 4.2, -13.95)
-size = Vector3(1.4, 1.1, 0.1)
-material = SubResource("mat_4")
+material = SubResource("snow_mat")
 
 [node name="WindowLight" type="OmniLight3D" parent="Home"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, 3.5, -12.5)
 light_color = Color(1, 0.78, 0.45, 1)
 light_energy = 1.2
-omni_range = 7
+omni_range = 7.0
+
+[node name="VendingMachine" parent="Home" instance=ExtResource("p_vending_machine")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.2, 0, -13.45)
+script = ExtResource("prop")
+
+[node name="VendingGlow" type="OmniLight3D" parent="Home"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.2, 1.2, -12.6)
+light_color = Color(0.85, 0.95, 1, 1)
+light_energy = 0.9
+omni_range = 3.0
+
+[node name="Bicycle" parent="Home" instance=ExtResource("p_bicycle")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0, -13.5)
+script = ExtResource("prop")
+
+[node name="PostBox" parent="Home" instance=ExtResource("p_post_box")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.6, 0, -13.55)
+script = ExtResource("prop")
+
+[node name="UtilityPole" parent="Home" instance=ExtResource("p_utility_pole")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.2, 0, -14.2)
+script = ExtResource("prop")
 
 [node name="Blocks" type="Node3D" parent="."]
 
@@ -186,45 +274,71 @@ omni_range = 7
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 1.5, 6)
 use_collision = true
 size = Vector3(18, 3, 10)
-material = SubResource("mat_1")
+material = SubResource("houses_low_mat")
+
+[node name="Front" type="MeshInstance3D" parent="Blocks/HousesSW"]
+script = ExtResource("front")
+Texture = ExtResource("f_house_row_low")
+Repeat = 2
 
 [node name="HousesSWCap" type="CSGBox3D" parent="Blocks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 3.25, 6)
 size = Vector3(18.6, 0.5, 10.6)
-material = SubResource("mat_2")
+material = SubResource("snow_mat")
 
 [node name="HousesNW" type="CSGBox3D" parent="Blocks"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45, 2.5, -17)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45, 3.0, -17)
 use_collision = true
-size = Vector3(8, 5, 8)
-material = SubResource("mat_1")
+size = Vector3(8, 6, 8)
+material = SubResource("houses_tall_mat")
+
+[node name="Front" type="MeshInstance3D" parent="Blocks/HousesNW"]
+script = ExtResource("front")
+Texture = ExtResource("f_house_row_tall")
 
 [node name="HousesNWCap" type="CSGBox3D" parent="Blocks"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45, 5.25, -17)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45, 6.25, -17)
 size = Vector3(8.6, 0.5, 8.6)
-material = SubResource("mat_2")
+material = SubResource("snow_mat")
 
 [node name="MiddleS" type="CSGBox3D" parent="Blocks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.5, 8)
 use_collision = true
 size = Vector3(16, 3, 10)
-material = SubResource("mat_1")
+material = SubResource("houses_low_mat")
+
+[node name="Front" type="MeshInstance3D" parent="Blocks/MiddleS"]
+script = ExtResource("front")
+Texture = ExtResource("f_house_row_low")
+Repeat = 2
 
 [node name="MiddleSCap" type="CSGBox3D" parent="Blocks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 3.25, 8)
 size = Vector3(16.6, 0.5, 10.6)
-material = SubResource("mat_2")
+material = SubResource("snow_mat")
 
 [node name="CornerNE" type="CSGBox3D" parent="Blocks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 3.0, -18)
 use_collision = true
 size = Vector3(10, 6, 8)
-material = SubResource("mat_1")
+material = SubResource("houses_tall_mat")
+
+[node name="Front" type="MeshInstance3D" parent="Blocks/CornerNE"]
+script = ExtResource("front")
+Texture = ExtResource("f_house_row_tall")
 
 [node name="CornerNECap" type="CSGBox3D" parent="Blocks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 6.25, -18)
 size = Vector3(10.6, 0.5, 8.6)
-material = SubResource("mat_2")
+material = SubResource("snow_mat")
+
+[node name="StreetLamp" parent="Blocks" instance=ExtResource("p_street_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.7, 0, -13.5)
+script = ExtResource("prop")
+
+[node name="Bench" parent="Blocks" instance=ExtResource("p_bench")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.5, 0, -13.5)
+script = ExtResource("prop")
 
 [node name="University" type="Node3D" parent="."]
 
@@ -232,206 +346,153 @@ material = SubResource("mat_2")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 4.0, -19)
 use_collision = true
 size = Vector3(20, 8, 10)
-material = SubResource("mat_1")
+material = SubResource("hall_mat")
+
+[node name="Front" type="MeshInstance3D" parent="University/Hall"]
+script = ExtResource("front")
+Texture = ExtResource("f_university_hall")
 
 [node name="HallCap" type="CSGBox3D" parent="University"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 8.25, -19)
 size = Vector3(20.6, 0.5, 10.6)
-material = SubResource("mat_2")
+material = SubResource("snow_mat")
 
 [node name="GateL" type="CSGBox3D" parent="University"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 1.5, -12.5)
 use_collision = true
 size = Vector3(0.8, 3, 0.8)
-material = SubResource("mat_5")
+material = SubResource("pillar_mat")
+
+[node name="Front" type="MeshInstance3D" parent="University/GateL"]
+script = ExtResource("front")
+Texture = ExtResource("f_university_gate_pillar")
 
 [node name="GateR" type="CSGBox3D" parent="University"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -12.5)
 use_collision = true
 size = Vector3(0.8, 3, 0.8)
-material = SubResource("mat_5")
+material = SubResource("pillar_mat")
 
-[node name="Sign" type="Label3D" parent="University"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 3.4, -13.9)
-text = "UNIVERSITY"
-font_size = 72
-modulate = Color(0.75, 0.82, 0.95, 0.8)
-outline_size = 0
+[node name="Front" type="MeshInstance3D" parent="University/GateR"]
+script = ExtResource("front")
+Texture = ExtResource("f_university_gate_pillar")
+
+[node name="StreetLampW" parent="University" instance=ExtResource("p_street_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 0, -13.5)
+script = ExtResource("prop")
+
+[node name="StreetLampE" parent="University" instance=ExtResource("p_street_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, -13.5)
+script = ExtResource("prop")
 
 [node name="Shrine" type="Node3D" parent="."]
 
-[node name="ToriiL" type="CSGBox3D" parent="Shrine"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 1.7, 10.8)
-use_collision = true
-size = Vector3(0.4, 3.4, 0.4)
-material = SubResource("mat_6")
+[node name="Torii" parent="Shrine" instance=ExtResource("p_torii")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 13.5, 0, 11.96)
+script = ExtResource("prop")
+Solid = false
 
-[node name="ToriiR" type="CSGBox3D" parent="Shrine"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 1.7, 13.2)
-use_collision = true
-size = Vector3(0.4, 3.4, 0.4)
-material = SubResource("mat_6")
+[node name="ToriiPillars" type="StaticBody3D" parent="Shrine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 0, 11.96)
 
-[node name="ToriiTop" type="CSGBox3D" parent="Shrine"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 3.5, 12)
-size = Vector3(0.5, 0.35, 3.4)
-material = SubResource("mat_1")
+[node name="PillarN" type="CollisionShape3D" parent="Shrine/ToriiPillars"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, -1.09)
+shape = SubResource("torii_pillar")
 
-[node name="ToriiTopCap" type="CSGBox3D" parent="Shrine"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 3.75, 12)
-size = Vector3(0.7, 0.2, 3.6)
-material = SubResource("mat_2")
+[node name="PillarS" type="CollisionShape3D" parent="Shrine/ToriiPillars"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, 1.17)
+shape = SubResource("torii_pillar")
 
 [node name="Path" type="CSGBox3D" parent="Shrine"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.5, 0.03, 12)
 size = Vector3(12, 0.04, 1.8)
-material = SubResource("mat_0")
+material = SubResource("street_mat")
 
-[node name="Lantern0" type="CSGBox3D" parent="Shrine"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0.6, 10.6)
-use_collision = true
-size = Vector3(0.5, 1.2, 0.5)
-material = SubResource("mat_5")
-
-[node name="Lantern0Top" type="CSGBox3D" parent="Shrine"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 1.4, 10.6)
-size = Vector3(0.7, 0.4, 0.7)
-material = SubResource("mat_5")
-
-[node name="Lantern0Cap" type="CSGBox3D" parent="Shrine"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 1.68, 10.6)
-size = Vector3(0.8, 0.15, 0.8)
-material = SubResource("mat_2")
+[node name="Lantern0" parent="Shrine" instance=ExtResource("p_stone_lantern")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 10.6)
+script = ExtResource("prop")
 
 [node name="Lit0" type="Node3D" parent="Shrine"]
 
-[node name="Flame" type="CSGBox3D" parent="Shrine/Lit0"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 1.4, 10.6)
-size = Vector3(0.74, 0.26, 0.74)
-material = SubResource("mat_4")
+[node name="Flame" type="MeshInstance3D" parent="Shrine/Lit0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0.98, 10.6)
+cast_shadow = 0
+mesh = SubResource("flame_mesh")
 
 [node name="Light" type="OmniLight3D" parent="Shrine/Lit0"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 1.6, 10.0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 1.0, 10.0)
 light_color = Color(1, 0.78, 0.45, 1)
 light_energy = 1.0
 omni_range = 3.5
 
-[node name="Lantern1" type="CSGBox3D" parent="Shrine"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0.6, 10.6)
-use_collision = true
-size = Vector3(0.5, 1.2, 0.5)
-material = SubResource("mat_5")
-
-[node name="Lantern1Top" type="CSGBox3D" parent="Shrine"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 1.4, 10.6)
-size = Vector3(0.7, 0.4, 0.7)
-material = SubResource("mat_5")
-
-[node name="Lantern1Cap" type="CSGBox3D" parent="Shrine"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 1.68, 10.6)
-size = Vector3(0.8, 0.15, 0.8)
-material = SubResource("mat_2")
+[node name="Lantern1" parent="Shrine" instance=ExtResource("p_stone_lantern")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, 10.6)
+script = ExtResource("prop")
 
 [node name="Lit1" type="Node3D" parent="Shrine"]
 script = ExtResource("7_showif")
 Condition = "flag:lanterns_lit"
 
-[node name="Flame" type="CSGBox3D" parent="Shrine/Lit1"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 1.4, 10.6)
-size = Vector3(0.74, 0.26, 0.74)
-material = SubResource("mat_4")
+[node name="Flame" type="MeshInstance3D" parent="Shrine/Lit1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0.98, 10.6)
+cast_shadow = 0
+mesh = SubResource("flame_mesh")
 
 [node name="Light" type="OmniLight3D" parent="Shrine/Lit1"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 1.6, 10.0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 1.0, 10.0)
 light_color = Color(1, 0.78, 0.45, 1)
 light_energy = 1.0
 omni_range = 3.5
 
-[node name="Lantern2" type="CSGBox3D" parent="Shrine"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0.6, 10.6)
-use_collision = true
-size = Vector3(0.5, 1.2, 0.5)
-material = SubResource("mat_5")
-
-[node name="Lantern2Top" type="CSGBox3D" parent="Shrine"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 1.4, 10.6)
-size = Vector3(0.7, 0.4, 0.7)
-material = SubResource("mat_5")
-
-[node name="Lantern2Cap" type="CSGBox3D" parent="Shrine"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 1.68, 10.6)
-size = Vector3(0.8, 0.15, 0.8)
-material = SubResource("mat_2")
+[node name="Lantern2" parent="Shrine" instance=ExtResource("p_stone_lantern")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 10.6)
+script = ExtResource("prop")
 
 [node name="Lit2" type="Node3D" parent="Shrine"]
 
-[node name="Flame" type="CSGBox3D" parent="Shrine/Lit2"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 1.4, 10.6)
-size = Vector3(0.74, 0.26, 0.74)
-material = SubResource("mat_4")
+[node name="Flame" type="MeshInstance3D" parent="Shrine/Lit2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0.98, 10.6)
+cast_shadow = 0
+mesh = SubResource("flame_mesh")
 
 [node name="Light" type="OmniLight3D" parent="Shrine/Lit2"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 1.6, 10.0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 1.0, 10.0)
 light_color = Color(1, 0.78, 0.45, 1)
 light_energy = 1.0
 omni_range = 3.5
 
-[node name="Lantern3" type="CSGBox3D" parent="Shrine"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0.6, 10.6)
-use_collision = true
-size = Vector3(0.5, 1.2, 0.5)
-material = SubResource("mat_5")
-
-[node name="Lantern3Top" type="CSGBox3D" parent="Shrine"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 1.4, 10.6)
-size = Vector3(0.7, 0.4, 0.7)
-material = SubResource("mat_5")
-
-[node name="Lantern3Cap" type="CSGBox3D" parent="Shrine"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 1.68, 10.6)
-size = Vector3(0.8, 0.15, 0.8)
-material = SubResource("mat_2")
+[node name="Lantern3" parent="Shrine" instance=ExtResource("p_stone_lantern")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0, 10.6)
+script = ExtResource("prop")
 
 [node name="Lit3" type="Node3D" parent="Shrine"]
 
-[node name="Flame" type="CSGBox3D" parent="Shrine/Lit3"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 1.4, 10.6)
-size = Vector3(0.74, 0.26, 0.74)
-material = SubResource("mat_4")
+[node name="Flame" type="MeshInstance3D" parent="Shrine/Lit3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0.98, 10.6)
+cast_shadow = 0
+mesh = SubResource("flame_mesh")
 
 [node name="Light" type="OmniLight3D" parent="Shrine/Lit3"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 1.6, 10.0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 1.0, 10.0)
 light_color = Color(1, 0.78, 0.45, 1)
 light_energy = 1.0
 omni_range = 3.5
 
-[node name="Lantern4" type="CSGBox3D" parent="Shrine"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0.6, 10.6)
-use_collision = true
-size = Vector3(0.5, 1.2, 0.5)
-material = SubResource("mat_5")
-
-[node name="Lantern4Top" type="CSGBox3D" parent="Shrine"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 1.4, 10.6)
-size = Vector3(0.7, 0.4, 0.7)
-material = SubResource("mat_5")
-
-[node name="Lantern4Cap" type="CSGBox3D" parent="Shrine"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 1.68, 10.6)
-size = Vector3(0.8, 0.15, 0.8)
-material = SubResource("mat_2")
+[node name="Lantern4" parent="Shrine" instance=ExtResource("p_stone_lantern")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 10.6)
+script = ExtResource("prop")
 
 [node name="Lit4" type="Node3D" parent="Shrine"]
 script = ExtResource("7_showif")
 Condition = "flag:lanterns_lit"
 
-[node name="Flame" type="CSGBox3D" parent="Shrine/Lit4"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 1.4, 10.6)
-size = Vector3(0.74, 0.26, 0.74)
-material = SubResource("mat_4")
+[node name="Flame" type="MeshInstance3D" parent="Shrine/Lit4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0.98, 10.6)
+cast_shadow = 0
+mesh = SubResource("flame_mesh")
 
 [node name="Light" type="OmniLight3D" parent="Shrine/Lit4"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 1.6, 10.0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 1.0, 10.0)
 light_color = Color(1, 0.78, 0.45, 1)
 light_energy = 1.0
 omni_range = 3.5
@@ -440,17 +501,20 @@ omni_range = 3.5
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 1.3, 5)
 use_collision = true
 size = Vector3(5, 2.6, 4)
-material = SubResource("mat_1")
+material = SubResource("shrine_mat")
+
+[node name="Front" type="MeshInstance3D" parent="Shrine/ShrineHall"]
+script = ExtResource("front")
+Texture = ExtResource("f_shrine_hall")
 
 [node name="ShrineHallCap" type="CSGBox3D" parent="Shrine"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 2.85, 5)
 size = Vector3(5.6, 0.5, 4.6)
-material = SubResource("mat_2")
+material = SubResource("snow_mat")
 
-[node name="HallDoor" type="CSGBox3D" parent="Shrine"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 1, 7.05)
-size = Vector3(1.6, 2, 0.1)
-material = SubResource("mat_3")
+[node name="OfferingBox" parent="Shrine" instance=ExtResource("p_offering_box")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, 7.6)
+script = ExtResource("prop")
 
 [node name="HallSnow" type="Node3D" parent="Shrine"]
 script = ExtResource("7_showif")
@@ -459,29 +523,15 @@ Condition = "!flag:lanterns_lit"
 [node name="Drift" type="CSGBox3D" parent="Shrine/HallSnow"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 1.15, 7.35)
 size = Vector3(2.8, 2.3, 0.6)
-material = SubResource("mat_7")
+material = SubResource("snow_mat")
 
-[node name="TreeA" type="CSGBox3D" parent="Shrine"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 2.5, 5)
-use_collision = true
-size = Vector3(1.8, 5, 1.8)
-material = SubResource("mat_8")
+[node name="TreeA" parent="Shrine" instance=ExtResource("p_cedar_tree")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 5)
+script = ExtResource("prop")
 
-[node name="TreeACap" type="CSGBox3D" parent="Shrine"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 5.25, 5)
-size = Vector3(2.4, 0.5, 2.4)
-material = SubResource("mat_2")
-
-[node name="TreeB" type="CSGBox3D" parent="Shrine"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.5, 2.75, 7)
-use_collision = true
-size = Vector3(2, 5.5, 2)
-material = SubResource("mat_8")
-
-[node name="TreeBCap" type="CSGBox3D" parent="Shrine"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.5, 5.75, 7)
-size = Vector3(2.6, 0.5, 2.6)
-material = SubResource("mat_2")
+[node name="TreeB" parent="Shrine" instance=ExtResource("p_cedar_tree")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.5, 0, 7)
+script = ExtResource("prop")
 
 [node name="Railway" type="Node3D" parent="."]
 
@@ -489,33 +539,33 @@ material = SubResource("mat_2")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 1.1, -19)
 use_collision = true
 size = Vector3(3, 2.2, 20)
-material = SubResource("mat_5")
+material = SubResource("stone_mat")
 
 [node name="EmbankmentNCap" type="CSGBox3D" parent="Railway"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 2.3, -19)
 size = Vector3(3.4, 0.2, 20.4)
-material = SubResource("mat_2")
+material = SubResource("snow_mat")
 
 [node name="EmbankmentS" type="CSGBox3D" parent="Railway"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 1.1, 10)
 use_collision = true
 size = Vector3(3, 2.2, 26)
-material = SubResource("mat_5")
+material = SubResource("stone_mat")
 
 [node name="EmbankmentSCap" type="CSGBox3D" parent="Railway"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 2.3, 10)
 size = Vector3(3.4, 0.2, 26.4)
-material = SubResource("mat_2")
+material = SubResource("snow_mat")
 
 [node name="Bridge" type="CSGBox3D" parent="Railway"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 2.45, -6)
 size = Vector3(3.2, 0.5, 6)
-material = SubResource("mat_5")
+material = SubResource("stone_mat")
 
 [node name="BridgeCap" type="CSGBox3D" parent="Railway"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 2.8, -6)
 size = Vector3(3.6, 0.2, 6.4)
-material = SubResource("mat_2")
+material = SubResource("snow_mat")
 
 [node name="UnderBridge" type="Area3D" parent="Railway" node_paths=PackedStringArray("Fade")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, -6)
@@ -530,50 +580,67 @@ shape = SubResource("cutaway_box")
 
 [node name="Arcade" type="Node3D" parent="."]
 
-[node name="ShopsN" type="CSGBox3D" parent="Arcade"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42, 2.0, -13)
+[node name="Drugstore" type="CSGBox3D" parent="Arcade"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 2.0, -13)
 use_collision = true
-size = Vector3(16, 4, 6)
-material = SubResource("mat_1")
+size = Vector3(4, 4, 6)
+material = SubResource("shops_mat")
+
+[node name="Front" type="MeshInstance3D" parent="Arcade/Drugstore"]
+script = ExtResource("front")
+Texture = ExtResource("f_drugstore")
+
+[node name="KissaMori" type="CSGBox3D" parent="Arcade"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 2.0, -13)
+use_collision = true
+size = Vector3(4, 4, 6)
+material = SubResource("shops_mat")
+
+[node name="Front" type="MeshInstance3D" parent="Arcade/KissaMori"]
+script = ExtResource("front")
+Texture = ExtResource("f_kissa_mori")
+
+[node name="Books" type="CSGBox3D" parent="Arcade"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 2.0, -13)
+use_collision = true
+size = Vector3(4, 4, 6)
+material = SubResource("shops_mat")
+
+[node name="Front" type="MeshInstance3D" parent="Arcade/Books"]
+script = ExtResource("front")
+Texture = ExtResource("f_books")
+
+[node name="WinterGear" type="CSGBox3D" parent="Arcade"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 2.0, -13)
+use_collision = true
+size = Vector3(4, 4, 6)
+material = SubResource("shops_mat")
+
+[node name="Front" type="MeshInstance3D" parent="Arcade/WinterGear"]
+script = ExtResource("front")
+Texture = ExtResource("f_winter_gear")
 
 [node name="ShopsNCap" type="CSGBox3D" parent="Arcade"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42, 4.25, -13)
 size = Vector3(16.6, 0.5, 6.6)
-material = SubResource("mat_2")
+material = SubResource("snow_mat")
 
 [node name="ShopsS" type="CSGBox3D" parent="Arcade"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42, 1.25, 5)
 use_collision = true
 size = Vector3(16, 2.5, 6)
-material = SubResource("mat_1")
+material = SubResource("houses_low_mat")
 
 [node name="ShopsSCap" type="CSGBox3D" parent="Arcade"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42, 2.75, 5)
 size = Vector3(16.6, 0.5, 6.6)
-material = SubResource("mat_2")
-
-[node name="KissaDoor" type="CSGBox3D" parent="Arcade"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38, 1.1, -9.95)
-size = Vector3(1.4, 2.2, 0.15)
-material = SubResource("mat_3")
-
-[node name="KissaWindow" type="CSGBox3D" parent="Arcade"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.5, 1.6, -9.95)
-size = Vector3(2.4, 1.2, 0.1)
-material = SubResource("mat_4")
-
-[node name="KissaSign" type="Label3D" parent="Arcade"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39, 3.3, -9.9)
-text = "KISSA MORI"
-font_size = 56
-modulate = Color(0.75, 0.82, 0.95, 0.8)
-outline_size = 0
+material = SubResource("snow_mat")
 
 [node name="KissaLight" type="OmniLight3D" parent="Arcade"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.5, 2, -8.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.75, 2, -8.5)
 light_color = Color(1, 0.78, 0.45, 1)
 light_energy = 2.0
-omni_range = 8
+omni_range = 8.0
 
 [node name="Drifts" type="Node3D" parent="."]
 
@@ -582,75 +649,75 @@ transform = Transform3D(3, 0, 0, 0, 1.2, 0, 0, 0, 2, -27, 0, -9)
 use_collision = true
 radial_segments = 16
 rings = 8
-material = SubResource("mat_7")
+material = SubResource("snow_mat")
 
 [node name="Drift1" type="CSGSphere3D" parent="Drifts"]
 transform = Transform3D(4, 0, 0, 0, 1.3, 0, 0, 0, 2.5, -12, 0, -1.5)
 use_collision = true
 radial_segments = 16
 rings = 8
-material = SubResource("mat_7")
+material = SubResource("snow_mat")
 
 [node name="Drift2" type="CSGSphere3D" parent="Drifts"]
 transform = Transform3D(3, 0, 0, 0, 1, 0, 0, 0, 2, 2, 0, -1.8)
 use_collision = true
 radial_segments = 16
 rings = 8
-material = SubResource("mat_7")
+material = SubResource("snow_mat")
 
 [node name="Drift3" type="CSGSphere3D" parent="Drifts"]
 transform = Transform3D(3, 0, 0, 0, 1.5, 0, 0, 0, 4, -24, 0, 14)
 use_collision = true
 radial_segments = 16
 rings = 8
-material = SubResource("mat_7")
+material = SubResource("snow_mat")
 
 [node name="Drift4" type="CSGSphere3D" parent="Drifts"]
 transform = Transform3D(6, 0, 0, 0, 1.4, 0, 0, 0, 3, 5, 0, 18)
 use_collision = true
 radial_segments = 16
 rings = 8
-material = SubResource("mat_7")
+material = SubResource("snow_mat")
 
 [node name="Drift5" type="CSGSphere3D" parent="Drifts"]
 transform = Transform3D(4, 0, 0, 0, 1.6, 0, 0, 0, 3, -44, 0, -4)
 use_collision = true
 radial_segments = 16
 rings = 8
-material = SubResource("mat_7")
+material = SubResource("snow_mat")
 
 [node name="Drift6" type="CSGSphere3D" parent="Drifts"]
 transform = Transform3D(2.5, 0, 0, 0, 1, 0, 0, 0, 1.5, -12, 0, -10)
 use_collision = true
 radial_segments = 16
 rings = 8
-material = SubResource("mat_7")
+material = SubResource("snow_mat")
 
 [node name="Drift7" type="CSGSphere3D" parent="Drifts"]
 transform = Transform3D(3, 0, 0, 0, 1.2, 0, 0, 0, 2, 16, 0, -10)
 use_collision = true
 radial_segments = 16
 rings = 8
-material = SubResource("mat_7")
+material = SubResource("snow_mat")
 
 [node name="Drift8" type="CSGSphere3D" parent="Drifts"]
 transform = Transform3D(3, 0, 0, 0, 1.4, 0, 0, 0, 3, 7, 0, -22)
 use_collision = true
 radial_segments = 16
 rings = 8
-material = SubResource("mat_7")
+material = SubResource("snow_mat")
 
 [node name="Drift9" type="CSGSphere3D" parent="Drifts"]
 transform = Transform3D(4, 0, 0, 0, 2, 0, 0, 0, 4, -46, 0, 15)
 use_collision = true
 radial_segments = 16
 rings = 8
-material = SubResource("mat_7")
+material = SubResource("snow_mat")
 
 [node name="River" type="CSGBox3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 27.5)
 size = Vector3(130, 0.06, 8)
-material = SubResource("mat_9")
+material = SubResource("river_mat")
 
 [node name="HomeDoor" type="Area3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, 0, -13.2)
@@ -741,7 +808,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 shape = SubResource("spot")
 
 [node name="KissaSpot" type="Area3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38, 0, -9.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.8, 0, -9.1)
 collision_layer = 4
 collision_mask = 0
 monitoring = false
@@ -789,5 +856,7 @@ fov = 50.0
 script = ExtResource("3_camera")
 Distance = 10.0
 Height = 6.5
+
+[node name="Outline" parent="Camera" instance=ExtResource("outline")]
 
 [node name="Hud" parent="." instance=ExtResource("5_hud")]
