@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://day/DayLocation.cs" id="1_loc"]
 [ext_resource type="PackedScene" path="res://world/player/player.tscn" id="2_player"]
@@ -12,35 +12,44 @@
 [ext_resource type="Resource" path="res://content/activities/hangout_aoi.tres" id="act_hangout_aoi"]
 [ext_resource type="Script" path="res://day/ActivitySpot.cs" id="spot_script"]
 [ext_resource type="Script" path="res://world/interaction/Examine.cs" id="examine"]
+[ext_resource type="Shader" path="res://world/look/toon.gdshader" id="toon"]
+[ext_resource type="PackedScene" path="res://world/look/outline.tscn" id="outline"]
+[ext_resource type="Script" path="res://world/look/PaintedFront.cs" id="front"]
+[ext_resource type="Script" path="res://world/look/Backdrop.cs" id="backdrop"]
+[ext_resource type="Script" path="res://world/look/Prop.cs" id="prop"]
+[ext_resource type="Texture2D" path="res://content/art/fronts/shrine_hall_summer.png" id="f_hall"]
+[ext_resource type="Texture2D" path="res://content/art/skies/sky_summer_afternoon.png" id="sky"]
+[ext_resource type="PackedScene" path="res://content/models/props/torii.glb" id="p_torii"]
+[ext_resource type="PackedScene" path="res://content/models/props/stone_lantern.glb" id="p_lantern"]
+[ext_resource type="PackedScene" path="res://content/models/props/offering_box.glb" id="p_offering_box"]
+[ext_resource type="PackedScene" path="res://content/models/props/cedar_tree.glb" id="p_cedar"]
+[ext_resource type="PackedScene" path="res://content/models/props/bench.glb" id="p_bench"]
 
 [sub_resource type="Environment" id="env"]
 background_mode = 1
-background_color = Color(0.75, 0.86, 0.95, 1)
+background_color = Color(0.74, 0.84, 0.96, 1)
 ambient_light_source = 2
-ambient_light_color = Color(1, 0.94, 0.85, 1)
+ambient_light_color = Color(1, 0.93, 0.86, 1)
 ambient_light_energy = 0.6
-tonemap_mode = 2
 
-[sub_resource type="StandardMaterial3D" id="mat_0"]
-albedo_color = Color(0.8, 0.78, 0.72, 1)
+[sub_resource type="ShaderMaterial" id="ground_mat"]
+shader = ExtResource("toon")
+shader_parameter/albedo = Color(0.8, 0.77, 0.68, 1)
 
-[sub_resource type="StandardMaterial3D" id="mat_1"]
-albedo_color = Color(0.86, 0.84, 0.78, 1)
+[sub_resource type="ShaderMaterial" id="path_mat"]
+shader = ExtResource("toon")
+shader_parameter/albedo = Color(0.9, 0.86, 0.78, 1)
 
-[sub_resource type="StandardMaterial3D" id="mat_2"]
-albedo_color = Color(0.75, 0.25, 0.2, 1)
+[sub_resource type="ShaderMaterial" id="hall_mat"]
+shader = ExtResource("toon")
+shader_parameter/albedo = Color(0.95, 0.82, 0.71, 1)
 
-[sub_resource type="StandardMaterial3D" id="mat_3"]
-albedo_color = Color(0.25, 0.25, 0.3, 1)
+[sub_resource type="ShaderMaterial" id="roof_mat"]
+shader = ExtResource("toon")
+shader_parameter/albedo = Color(0.3, 0.3, 0.34, 1)
 
-[sub_resource type="StandardMaterial3D" id="mat_4"]
-albedo_color = Color(0.55, 0.35, 0.25, 1)
-
-[sub_resource type="StandardMaterial3D" id="mat_5"]
-albedo_color = Color(0.4, 0.6, 0.38, 1)
-
-[sub_resource type="StandardMaterial3D" id="mat_6"]
-albedo_color = Color(0.62, 0.62, 0.6, 1)
+[sub_resource type="BoxShape3D" id="torii_pillar"]
+size = Vector3(0.4, 3.7, 0.4)
 
 [sub_resource type="SphereShape3D" id="spot"]
 radius = 0.8
@@ -57,137 +66,102 @@ environment = SubResource("env")
 
 [node name="Sun" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.866, -0.354, 0.354, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 8, 0)
-light_color = Color(1, 0.94, 0.84, 1)
+light_color = Color(1, 0.96, 0.88, 1)
+light_energy = 0.4
 shadow_enabled = true
 
 [node name="Geometry" type="Node3D" parent="."]
 
 [node name="Ground" type="CSGBox3D" parent="Geometry"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, -1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 use_collision = true
-size = Vector3(22, 0.2, 16)
-material = SubResource("mat_0")
+size = Vector3(40, 0.2, 24)
+material = SubResource("ground_mat")
 
 [node name="Path" type="CSGBox3D" parent="Geometry"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0.2)
 use_collision = true
 size = Vector3(14, 0.04, 1.6)
-material = SubResource("mat_1")
+material = SubResource("path_mat")
 
-[node name="ToriiL" type="CSGBox3D" parent="Geometry"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 1.7, -0.7)
-use_collision = true
-size = Vector3(0.4, 3.4, 0.4)
-material = SubResource("mat_2")
+[node name="Torii" parent="Geometry" instance=ExtResource("p_torii")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6.5, 0, 0.16)
+script = ExtResource("prop")
+Solid = false
 
-[node name="ToriiR" type="CSGBox3D" parent="Geometry"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 1.7, 1.1)
-use_collision = true
-size = Vector3(0.4, 3.4, 0.4)
-material = SubResource("mat_2")
+[node name="ToriiPillars" type="StaticBody3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0, 0.16)
 
-[node name="ToriiTop" type="CSGBox3D" parent="Geometry"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 3.5, 0.2)
-use_collision = true
-size = Vector3(0.5, 0.35, 3.2)
-material = SubResource("mat_3")
+[node name="PillarN" type="CollisionShape3D" parent="Geometry/ToriiPillars"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, -1.09)
+shape = SubResource("torii_pillar")
 
-[node name="ToriiBar" type="CSGBox3D" parent="Geometry"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 2.9, 0.2)
-use_collision = true
-size = Vector3(0.3, 0.25, 2.4)
-material = SubResource("mat_2")
+[node name="PillarS" type="CollisionShape3D" parent="Geometry/ToriiPillars"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, 1.17)
+shape = SubResource("torii_pillar")
 
 [node name="Hall" type="CSGBox3D" parent="Geometry"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.3, -6)
 use_collision = true
 size = Vector3(5, 2.6, 4)
-material = SubResource("mat_4")
+material = SubResource("hall_mat")
+
+[node name="Front" type="MeshInstance3D" parent="Geometry/Hall"]
+script = ExtResource("front")
+Texture = ExtResource("f_hall")
 
 [node name="HallRoof" type="CSGBox3D" parent="Geometry"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 2.85, -6)
 use_collision = true
 size = Vector3(6, 0.5, 5)
-material = SubResource("mat_3")
+material = SubResource("roof_mat")
 
-[node name="TreeA" type="CSGBox3D" parent="Geometry"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 2, -5)
-use_collision = true
-size = Vector3(1.6, 4, 1.6)
-material = SubResource("mat_5")
+[node name="OfferingBox" parent="Geometry" instance=ExtResource("p_offering_box")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -3.3)
+script = ExtResource("prop")
 
-[node name="TreeB" type="CSGBox3D" parent="Geometry"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 2.3, -4)
-use_collision = true
-size = Vector3(1.8, 4.6, 1.8)
-material = SubResource("mat_5")
+[node name="TreeA" parent="Geometry" instance=ExtResource("p_cedar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -5)
+script = ExtResource("prop")
 
-[node name="Lantern0Base" type="CSGBox3D" parent="Geometry"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.6, -1.2)
-use_collision = true
-size = Vector3(0.5, 1.2, 0.5)
-material = SubResource("mat_6")
+[node name="TreeB" parent="Geometry" instance=ExtResource("p_cedar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, -4)
+script = ExtResource("prop")
 
-[node name="Lantern0Top" type="CSGBox3D" parent="Geometry"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1.4, -1.2)
-use_collision = true
-size = Vector3(0.7, 0.4, 0.7)
-material = SubResource("mat_6")
+[node name="TreeC" parent="Geometry" instance=ExtResource("p_cedar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, -7.6)
+script = ExtResource("prop")
 
-[node name="Lantern1Base" type="CSGBox3D" parent="Geometry"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.6, -1.2)
-use_collision = true
-size = Vector3(0.5, 1.2, 0.5)
-material = SubResource("mat_6")
+[node name="Bench" parent="Geometry" instance=ExtResource("p_bench")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -4.6)
+script = ExtResource("prop")
 
-[node name="Lantern1Top" type="CSGBox3D" parent="Geometry"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.4, -1.2)
-use_collision = true
-size = Vector3(0.7, 0.4, 0.7)
-material = SubResource("mat_6")
+[node name="Lantern0" parent="Geometry" instance=ExtResource("p_lantern")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -1.2)
+script = ExtResource("prop")
 
-[node name="Lantern2Base" type="CSGBox3D" parent="Geometry"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.6, -1.2)
-use_collision = true
-size = Vector3(0.5, 1.2, 0.5)
-material = SubResource("mat_6")
+[node name="Lantern1" parent="Geometry" instance=ExtResource("p_lantern")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -1.2)
+script = ExtResource("prop")
 
-[node name="Lantern2Top" type="CSGBox3D" parent="Geometry"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.4, -1.2)
-use_collision = true
-size = Vector3(0.7, 0.4, 0.7)
-material = SubResource("mat_6")
+[node name="Lantern2" parent="Geometry" instance=ExtResource("p_lantern")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -1.2)
+script = ExtResource("prop")
 
-[node name="Lantern3Base" type="CSGBox3D" parent="Geometry"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.6, -1.2)
-use_collision = true
-size = Vector3(0.5, 1.2, 0.5)
-material = SubResource("mat_6")
+[node name="Lantern3" parent="Geometry" instance=ExtResource("p_lantern")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -1.2)
+script = ExtResource("prop")
 
-[node name="Lantern3Top" type="CSGBox3D" parent="Geometry"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.4, -1.2)
-use_collision = true
-size = Vector3(0.7, 0.4, 0.7)
-material = SubResource("mat_6")
+[node name="Lantern4" parent="Geometry" instance=ExtResource("p_lantern")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -1.2)
+script = ExtResource("prop")
 
-[node name="Lantern4Base" type="CSGBox3D" parent="Geometry"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.6, -1.2)
-use_collision = true
-size = Vector3(0.5, 1.2, 0.5)
-material = SubResource("mat_6")
-
-[node name="Lantern4Top" type="CSGBox3D" parent="Geometry"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.4, -1.2)
-use_collision = true
-size = Vector3(0.7, 0.4, 0.7)
-material = SubResource("mat_6")
-
-[node name="Sign0" type="Label3D" parent="Geometry"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 3.6, -3.4)
-text = "SHRINE"
-font_size = 72
-modulate = Color(0.11, 0.12, 0.23, 1)
-outline_size = 0
+[node name="Sky" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, -12)
+script = ExtResource("backdrop")
+Sky = ExtResource("sky")
+Width = 80.0
+TileWidth = 40.0
 
 [node name="Exit" type="Area3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, 1)
@@ -215,6 +189,8 @@ fov = 50.0
 script = ExtResource("3_camera")
 Distance = 7
 Height = 4.5
+
+[node name="Outline" parent="Camera" instance=ExtResource("outline")]
 
 [node name="Aoi" parent="." instance=ExtResource("npc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -0.3)

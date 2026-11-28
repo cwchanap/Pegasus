@@ -1,6 +1,6 @@
 # Building fronts
 
-Flat, straight-on paintings of the south face of the grey-box boxes, which is the only face the camera sees. 256 px per metre. Each exterior has a `{name}_summer.png` and a `{name}_snow.png` (3 AM under heavy snow, same layout); the interiors are summer only. Skies are in `content/art/skies/`.
+Flat, straight-on paintings of the south face of the building boxes, which is the only face the camera sees. A `world/look/PaintedFront` on each box shows them (see "Look" in `CLAUDE.md`). 256 px per metre. Each exterior has a `{name}_summer.png` and a `{name}_snow.png` (3 AM under heavy snow, same layout); the interiors are summer only. Skies are in `content/art/skies/`.
 
 | Front | Size (m) | Pixels | Box it covers |
 |---|---|---|---|
@@ -13,24 +13,24 @@ Flat, straight-on paintings of the south face of the grey-box boxes, which is th
 | `winter_gear` | 4 × 4 | 1024×1024 | `ShopsN` 12–16 m; day `ShopD` |
 | `shrine_hall` | 5 × 2.6 | 1280×666 | `Shrine/ShrineHall` (night), `Geometry/Hall` (day) |
 | `house_row_low` | 8 × 3, tiles | 2048×768 | night `Blocks/HousesSW` (18 m), `MiddleS` (16 m) |
-| `house_row_tall` | 8 × 6, tiles | 2048×1536 | night `Blocks/CornerNE` (10 m), `HousesNW` (8 × 5, raise to 6) |
+| `house_row_tall` | 8 × 6, tiles | 2048×1536 | night `Blocks/CornerNE` (10 m), `HousesNW` (8 × 6) |
 | `apartment_room_wall` | 8 × 3 | 2048×768 | day apartment `Room/BackWall` |
 | `university_library_wall` | 8 × 4 | 2048×1024 | day university `BackWall`, west half |
 | `university_gym_wall` | 8 × 4 | 2048×1024 | day university `BackWall`, east half |
 
-The day shop boxes are 4 × 3.2 m today; the shopfronts are painted for 4 × 4.
+The shop boxes are 4 × 4 m, one box per shopfront, by day and at night.
 
 ## Where the openings are
 
 Metres from the left edge of the face, and up from the street or floor.
 
-- `apartment_block`: door 5.3–6.7, 0–2.2. Windows 1.8–3.2 and 8.8–10.2, both 3.65–4.75 (`Home/Door`, `Window0`, `Window1`). The left window and the door lamp are lit in the snow version.
-- `university_hall`: entrance 8.4–11.6, 0–2.8. The UNIVERSITY plate is 7–13, 3.0–3.8, so the `University/Sign` label is no longer needed.
-- `kissa_mori`: door 0.1–1.5, 0–2.2; window 1.55–3.95, 1.0–2.2. In the night scene that puts the door centre at x 38.8 and the window centre at x 40.75; `KissaDoor` (38) and `KissaWindow` (40.5) need to move there. Those two are only the visual boxes: the café's real entry is the `KissaSpot` area at (38, 0, -9.1), whose prompt and interaction centre on it, so move it to x 38.8 too, keeping its Z and behaviour, and check that the prompt and entry line up with the painted door. The sign carries the name, so `KissaSign` is no longer needed either. The day version has a hiring notice in the window; in the snow version the window glows warm from inside, since the night route ends here.
-- `shrine_hall`: doors 1.7–3.3, 0–2.0 (`Shrine/HallDoor`).
-- `apartment_room_wall`: window frame 2.7–4.85, 1.15–2.45, a little larger than the grey-box `Room/Window` (1.6 × 1 m).
+- `apartment_block`: door 5.3–6.7, 0–2.2 (the `HomeDoor` area is in front of it). Windows 1.8–3.2 and 8.8–10.2, both 3.65–4.75; they replaced the grey-box `Home/Door`, `Window0` and `Window1`. The left window and the door lamp are lit in the snow version.
+- `university_hall`: entrance 8.4–11.6, 0–2.8. The UNIVERSITY plate is 7–13, 3.0–3.8, so the scene has no `University/Sign` label.
+- `kissa_mori`: door 0.1–1.5, 0–2.2; window 1.55–3.95, 1.0–2.2. In the night scene that puts the door centre at x 38.8 and the window centre at x 40.75. The painted door and window replaced the grey-box `KissaDoor`, `KissaWindow` and `KissaSign`; the café's entry, the `KissaSpot` area, sits at (38.8, 0, -9.1) so its prompt is over the painted door, and `KissaLight` at x 40.75 lights the street from the window. The day version has a hiring notice in the window; in the snow version the window glows warm from inside, since the night route ends here.
+- `shrine_hall`: doors 1.7–3.3, 0–2.0 (in front of them, the `HallSpot` area and, until the lanterns are lit, the `HallSnow` drift).
+- `apartment_room_wall`: window frame 2.7–4.85, 1.15–2.45 (it replaced the grey-box `Room/Window`).
 - Library and gym walls: the lower 2.4 m is plain wainscot behind the shelves, treadmill and rack.
 
 ## Tiling
 
-The house rows and skies repeat left to right. The seam was blended across a plain strip of wall (or sky) at both edges. HousesSW (18 m) and CornerNE (10 m) are not multiples of 8 m, so stretch the repeat a little (9 m or 10 m per tile) rather than ending mid-house.
+The house rows and skies repeat left to right. The seam was blended across a plain strip of wall (or sky) at both edges. HousesSW (18 m) and CornerNE (10 m) are not multiples of 8 m, so each stretches its repeat a little (`PaintedFront.Repeat` 2 on HousesSW and MiddleS, 1 on CornerNE and HousesNW) rather than ending mid-house.
