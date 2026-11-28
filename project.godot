@@ -105,6 +105,13 @@ common/physics_interpolation=true
 
 textures/canvas_textures/default_texture_filter=2
 
+[shader_globals]
+
+snow_amount={
+"type": "float",
+"value": 0.0
+}
+
 [layer_names]
 
 3d_physics/layer_1="world"
