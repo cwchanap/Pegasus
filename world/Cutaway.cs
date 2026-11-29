@@ -17,7 +17,7 @@ public partial class Cutaway : Area3D
 
     [Export] public Array<GeometryInstance3D> Fade { get; set; } = new();
     /// <summary>How see-through the meshes get while he is inside: 0 leaves them solid, 1 hides them.</summary>
-    [Export(PropertyHint.Range, "0,1")] public float Transparency { get; set; } = 0.9f;
+    [Export(PropertyHint.Range, "0,1")] public float Transparency { get; set; } = 0.8f;
 
     private readonly List<(GeometryInstance3D Mesh, Material? Solid, GeometryInstance3D.ShadowCastingSetting Shadow, ShaderMaterial Faded)> _meshes = new();
     private float _opacity = 1f;
@@ -37,8 +37,8 @@ public partial class Cutaway : Area3D
             faded.Shader = Look.ToonFade;
             _meshes.Add((mesh, solid, mesh.CastShadow, faded));
         }
-        BodyEntered += body => { if (body.IsInGroup(Player.Group)) To(1f - Transparency); };
-        BodyExited += body => { if (body.IsInGroup(Player.Group)) To(1f); };
+        BodyEntered += body => { if (body is Player player) { player.Reveal(true); To(1f - Transparency); } };
+        BodyExited += body => { if (body is Player player) { player.Reveal(false); To(1f); } };
     }
 
     /// <summary>Fade the meshes to this opacity; at 1 they go back to their own solid material.</summary>
