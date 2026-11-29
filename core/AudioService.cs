@@ -154,14 +154,24 @@ public partial class AudioService : Node
             var incoming = _a;
             var outgoing = _b;
             var outFrom = Mathf.DbToLinear(outgoing.VolumeDb);
-            incoming.Stream = stream;
-            incoming.VolumeDb = Mathf.LinearToDb(0);
-            if (stream != null) incoming.Play();
+            var inFrom = 0f;
+            if (stream != null && incoming.Playing && incoming.Stream == stream)
+            {
+                // Back to the loop that was still fading out: keep it playing from where it is.
+                // (Assigning the stream would stop it and restart the loop.)
+                inFrom = Mathf.DbToLinear(incoming.VolumeDb);
+            }
+            else
+            {
+                incoming.Stream = stream;
+                incoming.VolumeDb = Mathf.LinearToDb(0);
+                if (stream != null) incoming.Play();
+            }
             // Fade in linear volume; a tween over decibels stays near silent for most of the fade.
             _fade = _owner.CreateTween();
             _fade.TweenMethod(Callable.From<float>(t =>
             {
-                incoming.VolumeDb = Mathf.LinearToDb(t);
+                incoming.VolumeDb = Mathf.LinearToDb(Mathf.Lerp(inFrom, 1f, t));
                 outgoing.VolumeDb = Mathf.LinearToDb(outFrom * (1 - t));
             }), 0f, 1f, FadeSeconds);
             _fade.TweenCallback(Callable.From(outgoing.Stop));
