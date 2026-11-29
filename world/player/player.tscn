@@ -1,10 +1,14 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://world/player/Player.cs" id="1_player"]
 [ext_resource type="Script" path="res://world/interaction/Interactor.cs" id="2_interactor"]
 [ext_resource type="Texture2D" path="res://content/characters/player_summer_front.png" id="3_sprite"]
 [ext_resource type="Resource" path="res://content/characters/player_summer.tres" id="4_summer"]
 [ext_resource type="Resource" path="res://content/characters/player_coat.tres" id="5_coat"]
+[ext_resource type="Shader" path="res://world/player/see_through.gdshader" id="6_see_through"]
+
+[sub_resource type="ShaderMaterial" id="see_through"]
+shader = ExtResource("6_see_through")
 
 [sub_resource type="CapsuleShape3D" id="body"]
 radius = 0.35
@@ -19,6 +23,7 @@ script = ExtResource("1_player")
 Sprite = NodePath("Sprite")
 Summer = ExtResource("4_summer")
 Coat = ExtResource("5_coat")
+SeeThroughMaterial = SubResource("see_through")
 
 [node name="Collision" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)

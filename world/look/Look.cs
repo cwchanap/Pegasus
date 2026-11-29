@@ -16,9 +16,13 @@ public static class Look
 
     private static Shader? _toon;
     private static Shader? _toonDoubleSided;
+    private static Shader? _toonFade;
     private static readonly Dictionary<Material, ShaderMaterial> Converted = new();
 
     public static Shader Toon => _toon ??= GD.Load<Shader>("res://world/look/toon.gdshader");
+
+    /// <summary>The toon shader with a <c>fade_alpha</c> and no depth writes, for scenery that fades out (Cutaway).</summary>
+    public static Shader ToonFade => _toonFade ??= GD.Load<Shader>("res://world/look/toon_fade.gdshader");
 
     /// <summary>The toon shader with back faces drawn, for a model with open surfaces (the cedar's foliage).</summary>
     public static Shader ToonDoubleSided =>
