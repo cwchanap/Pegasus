@@ -60,7 +60,7 @@ public partial class ShopPanel : Control
         var button = new Button
         {
             ThemeTypeVariation = "ShopRow",
-            CustomMinimumSize = new Vector2(0, 76),
+            CustomMinimumSize = new Vector2(0, 88), // room for a two-line description
             Disabled = owned || s.Money < item.Price,
         };
         button.Pressed += () => Buy(item);
@@ -89,7 +89,7 @@ public partial class ShopPanel : Control
         {
             Text = item.Description,
             ThemeTypeVariation = "MutedLabel",
-            TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis,
+            AutowrapMode = TextServer.AutowrapMode.WordSmart,
             CustomMinimumSize = new Vector2(420, 0),
         });
         line.AddChild(text);

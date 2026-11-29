@@ -5,9 +5,9 @@ using Pegasus.Core;
 namespace Pegasus.UI;
 
 /// <summary>
-/// Autoload. One short line of feedback near the bottom of the screen. Lines wait their turn,
-/// none starts while a fade is up, and the one showing waits out a fade, so a toast shown
-/// just before a fade is still seen after it.
+/// Autoload. One short line of feedback under the HUD header. Lines wait their turn, none
+/// starts while a fade or the pause menu is up, and the one showing waits out a fade or the
+/// menu, so a toast shown just before either is still seen after it.
 /// </summary>
 public partial class Toast : CanvasLayer
 {
@@ -48,8 +48,12 @@ public partial class Toast : CanvasLayer
 
     public override void _Process(double delta)
     {
-        var busy = SceneRouter.Instance.Busy;
-        // The line on screen holds still behind a fade, so it keeps the rest of its time for after.
+        // A fade or the pause menu (both pause the tree) holds toasts back. The menu also hides the
+        // line on screen (it lives above the menu's layer); a fade covers it by itself.
+        var fading = SceneRouter.Instance.Busy;
+        var busy = fading || GetTree().Paused;
+        _label.Visible = fading || !GetTree().Paused;
+        // The line on screen holds still behind a fade or the menu, so it keeps the rest of its time for after.
         if (_tween?.IsValid() == true)
         {
             if (busy) _tween.Pause(); else _tween.Play();
