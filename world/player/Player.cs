@@ -47,6 +47,12 @@ public partial class Player : CharacterBody3D
         Face(Facing.Front, left: false);
     }
 
+    /// <summary>
+    /// Show the see-through copy of him whether or not anything solid hides him, e.g. under scenery a
+    /// Cutaway has faded (which no longer fills the depth buffer, but still veils him).
+    /// </summary>
+    public void Reveal(bool on) => SeeThroughMaterial?.SetShaderParameter("always", on ? 1f : 0f);
+
     public override void _PhysicsProcess(double delta)
     {
         var dt = (float)delta;
