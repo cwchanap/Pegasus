@@ -3,7 +3,7 @@
 [ext_resource type="Shader" path="res://world/look/outline.gdshader" id="1_shader"]
 
 [sub_resource type="ShaderMaterial" id="mat"]
-render_priority = 127
+render_priority = 100
 shader = ExtResource("1_shader")
 
 [sub_resource type="QuadMesh" id="quad"]

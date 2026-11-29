@@ -8,7 +8,7 @@
 [ext_resource type="Shader" path="res://world/player/see_through.gdshader" id="6_see_through"]
 
 [sub_resource type="ShaderMaterial" id="see_through"]
-render_priority = 20
+render_priority = 110
 shader = ExtResource("6_see_through")
 
 [sub_resource type="CapsuleShape3D" id="body"]
