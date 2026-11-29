@@ -139,6 +139,9 @@ radius = 0.8
 [sub_resource type="BoxShape3D" id="lantern_row"]
 size = Vector3(9.5, 2, 1.8)
 
+[sub_resource type="BoxShape3D" id="hall_back"]
+size = Vector3(5, 1, 1.2)
+
 [sub_resource type="BoxShape3D" id="tunnel_shape"]
 size = Vector3(4, 3, 6)
 
@@ -520,9 +523,10 @@ script = ExtResource("prop")
 script = ExtResource("7_showif")
 Condition = "!flag:lanterns_lit"
 
-[node name="Drift" type="CSGBox3D" parent="Shrine/HallSnow"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 1.15, 7.35)
-size = Vector3(2.8, 2.3, 0.6)
+[node name="Drift" type="CSGSphere3D" parent="Shrine/HallSnow"]
+transform = Transform3D(3, 0, 0, 0, 4, 0, 0, 0, 0.8, 21, 0, 7.1)
+radial_segments = 16
+rings = 8
 material = SubResource("snow_mat")
 
 [node name="TreeA" parent="Shrine" instance=ExtResource("p_cedar_tree")]
@@ -761,6 +765,20 @@ LockedYarnNode = "Hall_Sealed"
 [node name="Shape" type="CollisionShape3D" parent="HallSpot"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 shape = SubResource("spot")
+
+[node name="HallBack" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, 2)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("11_examine")
+YarnNode = "Hall_Back"
+Prompt = "Look at the hall"
+PromptHeight = 2.6
+
+[node name="Shape" type="CollisionShape3D" parent="HallBack"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("hall_back")
 
 [node name="UnderpassGate" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, -6)

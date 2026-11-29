@@ -65,6 +65,7 @@ public partial class CloseUp : CanvasLayer
         _using = null;
         _closeAfter = false;
         _lastFocus = null;
+        ShowChrome(true);
         ShowView();
         BuildSlots();
         ShowWarmth();
@@ -127,6 +128,15 @@ public partial class CloseUp : CanvasLayer
         HideTag();
         SetRoomInput(false);
         GetViewport().GuiReleaseFocus();
+        // The last line of a solved puzzle (or the ending) plays over the painting alone, with no controls left to use.
+        if (_closeAfter) ShowChrome(false);
+    }
+
+    /// <summary>The title bar, Esc hint, arrows and item bar around the painted view.</summary>
+    private void ShowChrome(bool on)
+    {
+        foreach (var path in new[] { "Frame/Back", "Frame/TitleRow", "Frame/Bottom", "%Prev", "%Next" })
+            GetNode<Control>(path).Visible = on;
     }
 
     /// <summary>
