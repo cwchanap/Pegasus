@@ -55,6 +55,7 @@ Location = ExtResource("7_data")
 Spot = ""
 Hud = NodePath("Hud")
 Exit = NodePath("Exit")
+Ambience = 1
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("env")

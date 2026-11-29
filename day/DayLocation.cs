@@ -27,6 +27,8 @@ public partial class DayLocation : Node3D
     /// <summary>Door or path out to the city map.</summary>
     [Export] public Interactable? Exit { get; set; }
     [Export] public Music Music { get; set; } = Music.Day;
+    /// <summary>Cicadas outdoors; None indoors.</summary>
+    [Export] public Ambience Ambience { get; set; } = Ambience.None;
 
     public override void _Ready()
     {
@@ -35,6 +37,7 @@ public partial class DayLocation : Node3D
         Game.Changed += ApplyDusk; // an activity moves the slot without reloading the place, behind its fade
         ReturnFromMap();
         AudioService.PlayMusic(Music);
+        AudioService.PlayAmbience(Ambience);
         if (Hud != null)
         {
             Hud.Header.Place = Location?.DisplayName ?? "";

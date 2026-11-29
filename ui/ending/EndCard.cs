@@ -10,10 +10,12 @@ namespace Pegasus.UI;
 public partial class EndCard : Control
 {
     [Export] public Music Music { get; set; } = Music.Title;
+    [Export] public Ambience Ambience { get; set; } = Ambience.None;
 
     public override void _Ready()
     {
         AudioService.PlayMusic(Music);
+        AudioService.PlayAmbience(Ambience);
         var days = Game.State.Day;
         GetNode<Label>("%Days").Text = $"You found your way out of the cold in {days} {(days == 1 ? "day" : "days")}.";
         var leave = GetNode<Button>("%Leave");

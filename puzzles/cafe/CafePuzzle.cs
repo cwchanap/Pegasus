@@ -58,8 +58,10 @@ public partial class CafePuzzle : Puzzle
             return;
         }
         _lock.Turn(dial);
+        AudioService.PlaySfx(Sfx.DialTurn);
         if (_lock.Open)
         {
+            AudioService.PlaySfx(Sfx.LockOpen);
             Game.State.SetFlag(LockOpen);
             Say("Cafe_LockOpens");
         }
@@ -79,7 +81,7 @@ public partial class CafePuzzle : Puzzle
             {
                 Game.State.SetFlag(SolvedFlag);
                 Refresh();
-                Solve("Cafe_Fire");
+                Solve("Cafe_Fire", Sfx.FireLit); // the fire is the ending's own sound, not the chime
             }
             else Say(item == null ? "Cafe_StoveReady" : "CloseUp_Nothing");
             return;

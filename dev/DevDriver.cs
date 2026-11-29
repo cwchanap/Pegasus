@@ -145,6 +145,7 @@ public partial class DevDriver : Node
         if (GetTree().GetFirstNodeInGroup("player") is Node3D player)
             GD.Print($"Player at {player.GlobalPosition}");
         GD.Print($"Scene: {GetTree().CurrentScene?.SceneFilePath}");
+        GD.Print($"Audio: music={Pegasus.Core.AudioService.Current} ambience={Pegasus.Core.AudioService.CurrentAmbience}");
         GD.Print($"State: {Pegasus.Core.SaveData.ToJson(Pegasus.Core.Game.State).ReplaceLineEndings("")}");
         GetTree().Quit();
     }

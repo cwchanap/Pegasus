@@ -22,6 +22,7 @@ public static class Activities
         var gained = activity.Describe(s);
         Clock.SpendSlot(s);
         activity.Gains.Apply(s);
+        AudioService.PlaySfx(Sfx.ActivityDone);
         Toast.Show(gained);
     });
 }

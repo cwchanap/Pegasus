@@ -20,6 +20,7 @@ public partial class SnowArea : Node3D
     [Export] public NightHud? Hud { get; set; }
     [Export] public Light3D? BikeLight { get; set; }
     [Export] public Music Music { get; set; } = Music.Night;
+    [Export] public Ambience Ambience { get; set; } = Ambience.SnowWind;
     /// <summary>Snow on the toon surfaces' upward faces and the night grade (see world/look).</summary>
     [Export(PropertyHint.Range, "0,1")] public float SnowAmount { get; set; } = 1f;
 
@@ -33,6 +34,7 @@ public partial class SnowArea : Node3D
     {
         Look.SetSnow(SnowAmount);
         AudioService.PlayMusic(Music);
+        AudioService.PlayAmbience(Ambience);
         if (HomeDoor != null) HomeDoor.Interacted += () =>
         {
             AudioService.PlaySfx(Sfx.Door);
@@ -79,6 +81,7 @@ public partial class SnowArea : Node3D
         if (!e.IsActionPressed("light") || !HasLight || BikeLight == null || !InputLock.IsFree) return;
         GetViewport().SetInputAsHandled();
         BikeLight.Visible = !BikeLight.Visible;
+        AudioService.PlaySfx(Sfx.LightToggle);
         Hud?.SetLight(Items.Name(LightItem), BikeLight.Visible);
     }
 
