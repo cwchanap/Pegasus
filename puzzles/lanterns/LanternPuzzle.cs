@@ -51,6 +51,7 @@ public partial class LanternPuzzle : Puzzle
         }
         else
         {
+            AudioService.PlaySfx(Sfx.LanternLit);
             Refresh();
             if (_path.Solved) Solve("Lanterns_Solved");
         }

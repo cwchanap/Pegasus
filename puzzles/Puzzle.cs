@@ -70,11 +70,11 @@ public partial class Puzzle : Control
     /// <summary>Play a Yarn node through the dialogue box, over the close-up.</summary>
     protected void Say(string node) => Frame?.Say(node);
 
-    /// <summary>Mark it solved, play <paramref name="node"/>, then step back to the world.</summary>
-    protected void Solve(string node)
+    /// <summary>Mark it solved, play <paramref name="node"/> with <paramref name="sound"/>, then step back to the world.</summary>
+    protected void Solve(string node, Sfx sound = Sfx.PuzzleSolved)
     {
         if (SolvedFlag != "") Game.State.SetFlag(SolvedFlag);
-        AudioService.PlaySfx(Sfx.PuzzleSolved);
+        AudioService.PlaySfx(sound);
         Frame?.Say(node, closeAfter: true);
     }
 }

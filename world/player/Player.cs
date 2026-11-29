@@ -27,6 +27,8 @@ public partial class Player : CharacterBody3D
     [Export] public ShaderMaterial? SeeThroughMaterial { get; set; }
 
     private const float StepLength = 1.4f;
+    /// <summary>Each step's pitch drifts up to this much either way, so one file per ground doesn't sound mechanical.</summary>
+    private const float StepPitchSpread = 0.08f;
     private const float BobHeight = 0.05f;
     private float _sinceStep;
 
@@ -116,7 +118,7 @@ public partial class Player : CharacterBody3D
         _sinceStep += speed * dt;
         if (_sinceStep < StepLength) return;
         _sinceStep = 0;
-        AudioService.PlaySfx(Step);
+        AudioService.PlaySfx(Step, StepPitchSpread);
     }
 
     private Vector3 CameraRelative(Vector2 input)

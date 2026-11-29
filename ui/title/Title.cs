@@ -11,6 +11,7 @@ namespace Pegasus.UI;
 public partial class Title : Control
 {
     [Export] public Music Music { get; set; } = Music.Title;
+    [Export] public Ambience Ambience { get; set; } = Ambience.None;
 
     private GameState? _saved;
     private Button? _opener; // the button whose page is open, so closing the page puts focus back on it
@@ -19,6 +20,7 @@ public partial class Title : Control
     public override void _Ready()
     {
         AudioService.PlayMusic(Music);
+        AudioService.PlayAmbience(Ambience);
         var args = _booted ? [] : OS.GetCmdlineUserArgs();
         _booted = true;
         // A --state fixture the dev driver loaded (it then turns saving off) wins over the save and a fresh game.
