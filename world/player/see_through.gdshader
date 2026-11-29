@@ -11,7 +11,7 @@ uniform sampler2D depth_texture : hint_depth_texture, filter_nearest;
 // colour of Warmth and of the lanterns, which neither the snow nor the night palette uses.
 uniform float strength : hint_range(0.0, 1.0) = 1.0;
 uniform vec4 rim_colour : source_color = vec4(1.0, 0.7, 0.25, 1.0);
-uniform float rim_width = 12.0; // in sprite texels (about two screen pixels)
+uniform float rim_width = 8.0; // in sprite texels (about five screen pixels at the night camera)
 // How much nearer (metres) something has to be to count as in front of him, so his own
 // pixels and the ground at his feet never hide the copy from itself.
 uniform float bias = 0.25;
