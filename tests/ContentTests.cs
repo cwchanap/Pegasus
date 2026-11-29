@@ -67,7 +67,7 @@ public class ContentTests
     public void Flags_in_conditions_are_set_somewhere()
     {
         // A typo such as "flag:lanterns_lti" parses fine but leaves a gate shut forever.
-        var set = Find(@"^SolvedFlag = ""(\w+)""", ".tscn")
+        var set = Find(@"^(?:SolvedFlag|SeenFlag) = ""(\w+)""", ".tscn")
             .Concat(Find(@"<<flag\s+(\w+)\s*>>", ".yarn"))
             .Concat(Find(@"SetFlag\(""(\w+)""", ".cs"))
             .Select(m => m.Value).ToHashSet();
