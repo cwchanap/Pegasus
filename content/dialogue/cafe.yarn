@@ -66,7 +66,7 @@ title: Cafe_DialsBlind
 ---
 Signs cut into brass.
 <<if met("item:aoi_notes")>>
-Aoi's notes name some of these signs, but not which three belong here. She copied them from the stone behind the shrine hall.
+The notes you carry name some of these signs, but not which three belong here. They were copied from a carved stone at the shrine.
 <<else>>
 You can't read them, and turning them blind does nothing.
 <<endif>>

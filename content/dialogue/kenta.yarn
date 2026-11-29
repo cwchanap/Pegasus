@@ -4,7 +4,7 @@ Kenta: Hey! You're in my seminar, right? The one who always looks half asleep. #
 Kenta: I'm collecting Osaka urban legends. Want to hear about the underpass by the railway?
 -> Sure.
     Kenta: People say if you walk through it at night, you hear bells. In summer. From the far side.
-    <<if met("flag:clue_underpass_bells")>>
+    <<if met("flag:clue_underpass_bells | flag:underpass_walked")>>
     Kenta: ...You've already been through, haven't you? You've got that look. #mood:worried
     <<else>>
     Kenta: Nobody has walked all the way through. Too dark, they say. #mood:worried
@@ -24,7 +24,7 @@ Kenta: Darkest place I've ever been. My phone light did nothing. #mood:worried
     Kenta: ...Don't make me answer that. #mood:worried
 Kenta: Take this. It's my old bike light. Brighter than it looks.
 <<give flashlight>>
-<<if met("flag:clue_underpass_bells")>>
+<<if met("flag:clue_underpass_bells | flag:underpass_walked")>>
 Kenta: You went already? Then you tell me everything. Deal? #mood:smile
 <<else>>
 Kenta: If you go, you tell me everything. Deal? #mood:smile
