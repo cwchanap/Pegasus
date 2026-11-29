@@ -38,6 +38,8 @@ public static class Look
     /// <summary>
     /// Warm a day place toward dusk: the key light goes orange, the shade band and the sky purple
     /// and pink. <paramref name="amount"/> runs from 0 (the afternoon as built) to 1 (late evening).
+    /// Each call blends from the colours the scene was built with (kept as metadata on first touch),
+    /// so it can be called again when the slot moves on. The slot only moves forward, so 0 does nothing.
     /// Edits its lights, its environment (a copy, so the scene's shared resource stays as built) and its sky backdrop.
     /// </summary>
     public static void SetDusk(Node scene, float amount)
@@ -48,12 +50,12 @@ public static class Look
             switch (node)
             {
                 case DirectionalLight3D sun:
-                    sun.LightColor = sun.LightColor.Lerp(DuskSun, amount);
+                    sun.LightColor = Built(sun, "dusk_light", sun.LightColor).Lerp(DuskSun, amount);
                     break;
                 case WorldEnvironment { Environment: { } shared } world:
-                    var env = (Godot.Environment)shared.Duplicate();
-                    env.AmbientLightColor = env.AmbientLightColor.Lerp(DuskShade, amount);
-                    env.BackgroundColor = env.BackgroundColor.Lerp(DuskSky, amount);
+                    var env = world.HasMeta("dusk_ambient") ? shared : (Godot.Environment)shared.Duplicate();
+                    env.AmbientLightColor = Built(world, "dusk_ambient", env.AmbientLightColor).Lerp(DuskShade, amount);
+                    env.BackgroundColor = Built(world, "dusk_sky", env.BackgroundColor).Lerp(DuskSky, amount);
                     world.Environment = env;
                     break;
                 case Backdrop sky:
@@ -61,6 +63,13 @@ public static class Look
                     break;
             }
         }
+    }
+
+    /// <summary>The colour a node was built with: stored the first time, then read back.</summary>
+    private static Color Built(Node node, string key, Color current)
+    {
+        if (!node.HasMeta(key)) node.SetMeta(key, current);
+        return node.GetMeta(key).AsColor();
     }
 
     /// <summary>A toon material showing a painting (a front, a wall) repeated across the surface.</summary>

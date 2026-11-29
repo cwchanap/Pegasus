@@ -31,7 +31,8 @@ public partial class DayLocation : Node3D
     public override void _Ready()
     {
         if (Location != null) Here = Location.Id;
-        Look.SetDusk(this, Game.State.Slot switch { TimeSlot.Evening => 0.5f, TimeSlot.Late => 0.9f, _ => 0f });
+        ApplyDusk();
+        Game.Changed += ApplyDusk; // an activity moves the slot without reloading the place, behind its fade
         ReturnFromMap();
         AudioService.PlayMusic(Music);
         if (Hud != null)
@@ -54,6 +55,18 @@ public partial class DayLocation : Node3D
             AudioService.PlaySfx(Sfx.Door);
             OpenMap();
         };
+    }
+
+    public override void _ExitTree() => Game.Changed -= ApplyDusk;
+
+    private TimeSlot? _duskSlot;
+
+    private void ApplyDusk()
+    {
+        var slot = Game.State.Slot;
+        if (slot == _duskSlot) return;
+        _duskSlot = slot;
+        Look.SetDusk(this, slot switch { TimeSlot.Evening => 0.5f, TimeSlot.Late => 0.9f, _ => 0f });
     }
 
     /// <summary>The map lists the place's activities and shops; the scene offers its spots. Flag drift early.</summary>
