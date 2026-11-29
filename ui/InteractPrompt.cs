@@ -11,6 +11,8 @@ public partial class InteractPrompt : Control
 {
     [Export] public Label? VerbLabel { get; set; }
 
+    private const float ScreenMargin = 16f;
+
     private Interactable? _target;
 
     public override void _Ready()
@@ -36,6 +38,12 @@ public partial class InteractPrompt : Control
             return;
         }
         Visible = true;
-        Position = camera.UnprojectPosition(_target.PromptPosition) - Size / 2;
+        // Over the target, but kept inside the screen: a tight camera can leave a target in reach
+        // (a wide lantern row, a door at the edge of the view) with its anchor off screen.
+        var wanted = camera.UnprojectPosition(_target.PromptPosition) - Size / 2;
+        var room = GetViewportRect().Size - Size - new Vector2(ScreenMargin, ScreenMargin);
+        Position = new Vector2(
+            Mathf.Clamp(wanted.X, ScreenMargin, Mathf.Max(ScreenMargin, room.X)),
+            Mathf.Clamp(wanted.Y, ScreenMargin, Mathf.Max(ScreenMargin, room.Y)));
     }
 }
