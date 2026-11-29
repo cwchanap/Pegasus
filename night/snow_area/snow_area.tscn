@@ -855,8 +855,8 @@ initial_velocity_max = 1.6
 [node name="Camera" type="Camera3D" parent="."]
 fov = 50.0
 script = ExtResource("3_camera")
-Distance = 10.0
-Height = 6.5
+Distance = 6.5
+Height = 4.2
 
 [node name="Outline" parent="Camera" instance=ExtResource("outline")]
 

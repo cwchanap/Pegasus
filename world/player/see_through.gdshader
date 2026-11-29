@@ -5,7 +5,7 @@
 shader_type spatial;
 render_mode unshaded, depth_test_disabled, depth_draw_never, cull_disabled, fog_disabled, shadows_disabled;
 
-uniform sampler2D sprite : source_color, filter_linear_mipmap;
+uniform sampler2D sprite : source_color, filter_linear_mipmap, repeat_disable;
 uniform sampler2D depth_texture : hint_depth_texture, filter_nearest;
 // How solid the copy is. The rim is what finds him on a pale roof or a dark wall: orange, the
 // colour of Warmth and of the lanterns, which neither the snow nor the night palette uses.
