@@ -51,7 +51,10 @@ public partial class ShopPanel : Control
         var rows = GetNode<VBoxContainer>("%Rows");
         foreach (var child in rows.GetChildren()) { rows.RemoveChild(child); child.QueueFree(); }
         foreach (var item in _shop!.Stock) rows.AddChild(Row(item, s));
-        rows.GetChildren().OfType<Button>().FirstOrDefault(b => !b.Disabled)?.GrabFocus();
+        var buyable = rows.GetChildren().OfType<Button>().FirstOrDefault(b => !b.Disabled);
+        // With nothing left to buy (all owned or too dear), the E Buy hint would promise something it can't do.
+        foreach (var hint in new[] { "BuyKey", "BuyText" }) GetNode<Control>($"Card/Col/Body/Col/Hints/{hint}").Visible = buyable != null;
+        buyable?.GrabFocus();
     }
 
     private Button Row(ItemData item, GameState s)

@@ -23,7 +23,7 @@ public partial class DayHeader : Control
     private void Rebuild()
     {
         var s = Game.State;
-        var date = Clock.Date(s.Day);
+        var date = Clock.Date(s);
         GetNode<Label>("%Date").Text = $"{date.Month}/{date.Day}";
         GetNode<Label>("%Weekday").Text = date.DayOfWeek.ToString()[..3].ToUpperInvariant();
         SetPill(GetNode<RichTextLabel>("%Afternoon"), "AFTERNOON", TimeSlot.Afternoon, s.Slot);

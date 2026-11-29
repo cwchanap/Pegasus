@@ -35,6 +35,9 @@ public static class Clock
     /// <summary>Day 1 is Monday 13 July; the slice is a summer week.</summary>
     public static DateTime Date(int day) => new DateTime(2026, 7, 13).AddDays(day - 1);
 
+    /// <summary>The calendar date now. The night's 3 AM falls on the morning after the day it follows.</summary>
+    public static DateTime Date(GameState s) => Date(s.Slot == TimeSlot.Night ? s.Day + 1 : s.Day);
+
     public static string Describe(GameState s) => s.Slot switch
     {
         TimeSlot.Night => $"Night {s.Day}",

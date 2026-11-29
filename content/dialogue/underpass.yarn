@@ -3,6 +3,12 @@ title: Underpass_TooDark
 The underpass is black. Not dark like night. Dark like a hole in the world.
 You take one step in, and your legs refuse the second.
 You'd need more nerve than you have. Or a real light.
+<<flag clue_underpass_dark>>
+===
+title: Underpass_Walk
+---
+The roof is low and the stone sweats in the cold. Somewhere ahead, water drips, though everything out here is frozen.
+You keep walking.
 ===
 title: Underpass_Bells
 ---

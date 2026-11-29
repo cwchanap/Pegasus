@@ -3,6 +3,7 @@ using System.Linq;
 using Godot;
 using Pegasus.Core;
 using Pegasus.Dialogue;
+using Pegasus.Puzzles;
 using Pegasus.World;
 
 namespace Pegasus.UI;
@@ -13,8 +14,9 @@ namespace Pegasus.UI;
 /// resume, settings, quit to title. In the menu, Esc on the status page goes to System and Esc on
 /// System resumes; Tab on System goes back to status and Tab on status closes. It opens only
 /// where the player is and only while the input lock is free, so never over a conversation, a
-/// panel, a close-up or a scene fade. While open it holds the lock and pauses the tree, so
-/// nothing timed (night Warmth) runs.
+/// panel or a scene fade. The one exception is a close-up, where Tab opens it so the notebook can
+/// be read while solving. While open it holds the lock and pauses the tree, so nothing timed
+/// (night Warmth) runs.
 /// </summary>
 public partial class Menu : CanvasLayer
 {
@@ -22,6 +24,7 @@ public partial class Menu : CanvasLayer
 
     private bool _noted;
     private bool _system;
+    private Control? _focusBefore; // what had keyboard focus under the menu (a close-up's hotspot), to give it back
 
     public override void _Ready()
     {
@@ -54,7 +57,16 @@ public partial class Menu : CanvasLayer
     // _Input, not _UnhandledInput: a focused item slot would otherwise eat Tab as "next focus".
     public override void _Input(InputEvent e)
     {
-        if (!Visible) return;
+        if (!Visible)
+        {
+            // A close-up holds the input lock, so it never reaches _UnhandledInput; Tab also moves focus there.
+            if (CloseUp.IsOpen && !Conversation.Active && !SceneRouter.Instance.Busy && e.IsActionPressed("menu"))
+            {
+                GetViewport().SetInputAsHandled();
+                Open(system: false);
+            }
+            return;
+        }
         var tab = e.IsActionPressed("menu");
         var esc = e.IsActionPressed("pause") || e.IsActionPressed("ui_cancel");
         if (!tab && !esc) return;
@@ -65,6 +77,7 @@ public partial class Menu : CanvasLayer
 
     private void Open(bool system)
     {
+        _focusBefore = GetViewport().GuiGetFocusOwner();
         InputLock.Acquire(nameof(Menu));
         GetTree().Paused = true;
         Rebuild();
@@ -82,7 +95,7 @@ public partial class Menu : CanvasLayer
         GetNode<Label>("%EscHint").Text = system ? "Resume" : "Pause and settings";
         GetNode<Label>("%QuitNote").Text = Game.State.Slot == TimeSlot.Night
             ? "Tonight's progress is lost. You'll start again at 3 AM."
-            : "Today's progress is lost. You'll start again this morning.";
+            : "Today's progress is lost. You'll start the day again.";
         if (system) GetNode<Button>("%Resume").GrabFocus();
         else
         {
@@ -97,6 +110,8 @@ public partial class Menu : CanvasLayer
     {
         Visible = false;
         GetViewport().GuiReleaseFocus();
+        if (_focusBefore is { } before && IsInstanceValid(before) && before.IsVisibleInTree()) before.GrabFocus();
+        _focusBefore = null;
         GetTree().Paused = false;
         Callable.From(() => InputLock.Release(nameof(Menu))).CallDeferred();
     }
@@ -105,7 +120,7 @@ public partial class Menu : CanvasLayer
     {
         var s = Game.State;
         GetNode<Label>("%Title").Text = Clock.Describe(s);
-        GetNode<Label>("%Date").Text = Clock.Date(s.Day).ToString("dddd, MMMM d", CultureInfo.InvariantCulture);
+        GetNode<Label>("%Date").Text = Clock.Date(s).ToString("dddd, MMMM d", CultureInfo.InvariantCulture);
         GetNode<Label>("%Warmth").Text = Items.MaxWarmth().ToString();
         var why = Warmth.Describe(s, Items.WarmthOf);
         GetNode<Label>("%WarmthWhy").Text = why == "" ? "No winter gear yet" : why;

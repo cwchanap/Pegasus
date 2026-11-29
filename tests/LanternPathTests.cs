@@ -23,6 +23,14 @@ public class LanternPathTests
     }
 
     [Fact]
+    public void SaysWhetherADarkLanternComesBefore()
+    {
+        var path = new LanternPath();
+        Assert.False(path.DarkBefore(1)); // the gate lantern is lit: this one fails only because later ones are lit
+        Assert.True(path.DarkBefore(4)); // the second lantern is dark
+    }
+
+    [Fact]
     public void PuttingOutTheWrongOnesThenLightingFromTheGateSolvesIt()
     {
         var path = new LanternPath();

@@ -31,6 +31,7 @@ public partial class DayLocation : Node3D
     public override void _Ready()
     {
         if (Location != null) Here = Location.Id;
+        Look.SetDusk(this, Game.State.Slot switch { TimeSlot.Evening => 0.5f, TimeSlot.Late => 0.9f, _ => 0f });
         ReturnFromMap();
         AudioService.PlayMusic(Music);
         if (Hud != null)

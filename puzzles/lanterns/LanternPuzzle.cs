@@ -6,9 +6,10 @@ namespace Pegasus.Puzzles;
 
 /// <summary>
 /// The shrine lanterns (rules in <see cref="LanternPath"/>). Clicking a lit lantern puts it
-/// out. Using the matches on a dark one lights it if it is next from the gate, or the flame
-/// dies with no other cost. With nothing in hand he looks at it: the soot on each lantern,
-/// heaviest by the gate, is the clue in the night world.
+/// out, with a line. Using the matches on a dark one lights it if it is next from the gate, or the
+/// flame dies with no other cost (its line says whether a lantern before it is dark or one after it
+/// is lit). With nothing in hand he looks at it: the soot on each lantern, heaviest by the gate, is
+/// the clue in the night world.
 /// </summary>
 public partial class LanternPuzzle : Puzzle
 {
@@ -38,6 +39,7 @@ public partial class LanternPuzzle : Puzzle
         {
             _path.Snuff(i);
             Refresh();
+            Say("Lanterns_Out");
         }
         else if (item != Matches)
         {
@@ -45,7 +47,7 @@ public partial class LanternPuzzle : Puzzle
         }
         else if (!_path.TryLight(i))
         {
-            Say("Lanterns_Gutter");
+            Say(_path.DarkBefore(i) ? "Lanterns_GutterBehind" : "Lanterns_GutterAhead");
         }
         else
         {

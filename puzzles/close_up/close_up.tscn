@@ -50,6 +50,27 @@ theme_type_variation = &"BodyText"
 text = "Step back"
 vertical_alignment = 1
 
+[node name="Notes" type="HBoxContainer" parent="Frame"]
+offset_left = 985.0
+offset_top = 16.0
+offset_right = 1185.0
+offset_bottom = 48.0
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 2
+
+[node name="Key" type="Label" parent="Frame/Notes"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"KeyCapOutline"
+text = "Tab"
+
+[node name="Text" type="Label" parent="Frame/Notes"]
+layout_mode = 2
+theme_type_variation = &"BodyText"
+text = "Notebook"
+vertical_alignment = 1
+
 [node name="TitleRow" type="HBoxContainer" parent="Frame"]
 anchors_preset = 10
 anchor_right = 1.0

@@ -64,7 +64,12 @@ The last dial clicks into place. Inside the stove, a bolt slides back, and the f
 ===
 title: Cafe_DialsBlind
 ---
-Signs cut into brass. You can't read them, and turning them blind does nothing.
+Signs cut into brass.
+<<if met("item:aoi_notes")>>
+Aoi's notes name some of these signs, but not which three belong here. She copied them from the stone behind the shrine hall.
+<<else>>
+You can't read them, and turning them blind does nothing.
+<<endif>>
 ===
 title: Cafe_DialsSet
 ---

@@ -6,6 +6,6 @@
 script = ExtResource("1_act")
 Id = "horror_film"
 Title = "Watch a horror film"
-Verb = "Watch"
+Verb = "Watch a film"
 Outcome = "You keep the lights on afterwards."
 Guts = 1
