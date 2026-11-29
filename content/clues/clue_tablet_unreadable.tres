@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ClueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://ui/notebook/ClueData.cs" id="1_clue"]
+
+[resource]
+script = ExtResource("1_clue")
+Title = "Shrine · Slab in the hall"
+Text = "A stone slab, taller than a person, stands in the middle of the hall with five signs carved down its face. The marks are old and strange. Not one of them can be read."
+Order = 12
+ByDay = false

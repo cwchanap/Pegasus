@@ -27,7 +27,8 @@ public class GameState
     public int Money { get; set; }
     public Dictionary<Stat, int> Stats { get; set; } = new() { [Stat.Knowledge] = 0, [Stat.Guts] = 0, [Stat.Fitness] = 0 };
     public Dictionary<string, int> Bonds { get; set; } = new();
-    public HashSet<string> Items { get; set; } = new();
+    /// <summary>Owned item ids in the order he got them, so a new item lands last and the others keep their slots.</summary>
+    public List<string> Items { get; set; } = new();
     public HashSet<string> Flags { get; set; } = new();
 
     /// <summary>Raised after any change made through the methods below.</summary>
@@ -41,7 +42,7 @@ public class GameState
     public void AddStat(Stat stat, int amount) => Mutate(() => Stats[stat] = Math.Clamp(GetStat(stat) + amount, 0, MaxStat));
     public void AddBond(string character, int amount) => Mutate(() => Bonds[character] = Math.Clamp(GetBond(character) + amount, 0, MaxBond));
     public void AddMoney(int amount) => Mutate(() => Money += amount);
-    public void GiveItem(string item) => Mutate(() => Items.Add(item));
+    public void GiveItem(string item) => Mutate(() => { if (!Items.Contains(item)) Items.Add(item); });
 
     /// <summary>Pays for an item he doesn't have yet. False if owned or too expensive.</summary>
     public bool TryBuy(string item, int price)

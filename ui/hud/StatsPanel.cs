@@ -3,7 +3,7 @@ using Pegasus.Core;
 
 namespace Pegasus.UI;
 
-/// <summary>Top-right stats panel from the HUD mockup: a pip per stat level, then money.</summary>
+/// <summary>Stats panel from the HUD mockup: a pip per stat level, then money. It sits bottom right, because at the top it covered the shop signs.</summary>
 public partial class StatsPanel : PanelContainer
 {
     public override void _Ready()

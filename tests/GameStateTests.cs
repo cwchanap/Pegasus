@@ -41,4 +41,17 @@ public class GameStateTests
         Assert.True(loaded.HasItem("flashlight"));
         Assert.True(loaded.HasFlag("tablet_read"));
     }
+
+    [Fact]
+    public void ANewItemLandsLastAndKeepsTheOthersInPlace()
+    {
+        var s = new GameState();
+        foreach (var item in new[] { "newspaper", "charcoal", "matchbox" }) s.GiveItem(item);
+        s.TakeItem("newspaper");
+        s.TakeItem("charcoal");
+        s.GiveItem("kindling");
+        s.GiveItem("kindling"); // already owned: no second copy
+        Assert.Equal(new[] { "matchbox", "kindling" }, s.Items);
+        Assert.Equal(new[] { "matchbox", "kindling" }, SaveData.FromJson(SaveData.ToJson(s)).Items);
+    }
 }

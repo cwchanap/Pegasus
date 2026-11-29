@@ -63,9 +63,17 @@ The offering box is full of snow. Under it, someone has left a box of matches. D
 <<give matchbox>>
 <<endif>>
 ===
-title: Lanterns_Gutter
+title: Lanterns_GutterBehind
 ---
-The match flares. The flame curls away from the wick and dies.
+The match flares. The flame leans back towards the gate, then dies. Something behind this lantern is still dark.
+===
+title: Lanterns_GutterAhead
+---
+The match flares. The flame leans towards the hall, then dies, as if a lantern further down the path were already burning.
+===
+title: Lanterns_Out
+---
+The flame shrinks and goes out. The stone is cold again.
 ===
 title: Lanterns_Solved
 ---
@@ -91,6 +99,7 @@ title: Tablet_Unreadable
 A stone slab, taller than you, stands in the middle of the hall. Five signs are carved down its face.
 The marks are old and strange. You can't read a single one.
 Someone who has studied the old script could. Or a friend who has.
+<<flag clue_tablet_unreadable>>
 ===
 title: Tablet_Gate
 ---

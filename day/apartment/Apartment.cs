@@ -31,12 +31,13 @@ public partial class Apartment : DayLocation
             {
                 Toast.Show("WASD or the arrow keys to walk");
                 Toast.Show("E or Space to look, talk and use");
+                Game.Save(); // nothing else has happened yet, so Continue won't play the intro again
             });
         }
         else if (s.HasFlag(Flags.WhitedOut) && !s.HasFlag(Flags.GearHint) && !s.HasItem(Wardrobe.CoatItem))
         {
             s.SetFlag(Flags.GearHint);
-            Conversation.Start("Home_GearHint");
+            Conversation.Start("Home_GearHint", () => Game.Save());
         }
     }
 

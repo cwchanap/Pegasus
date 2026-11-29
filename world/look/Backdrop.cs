@@ -29,4 +29,7 @@ public partial class Backdrop : MeshInstance3D
         material.SetShaderParameter("tiles", Width / TileWidth);
         MaterialOverride = material;
     }
+
+    /// <summary>Multiply the painting by a colour (white shows it as painted).</summary>
+    public void SetTint(Color tint) => (MaterialOverride as ShaderMaterial)?.SetShaderParameter("tint", tint);
 }

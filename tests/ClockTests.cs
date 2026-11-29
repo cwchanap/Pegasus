@@ -41,6 +41,15 @@ public class ClockTests
     }
 
     [Fact]
+    public void ThreeAmIsTheMorningAfterTheDay()
+    {
+        var s = new GameState { Day = 2, Slot = TimeSlot.Night };
+        Assert.Equal(Clock.Date(3), Clock.Date(s));
+        s.Slot = TimeSlot.Evening;
+        Assert.Equal(Clock.Date(2), Clock.Date(s));
+    }
+
+    [Fact]
     public void DayTwoIsTuesdayFourteenthOfJuly()
     {
         var date = Clock.Date(2);

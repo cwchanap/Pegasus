@@ -31,6 +31,38 @@ public static class Look
     /// <summary>Snow on every toon surface's upward faces, from 0 (summer) to 1 (deep snow).</summary>
     public static void SetSnow(float amount) => RenderingServer.GlobalShaderParameterSet(SnowAmount, amount);
 
+    private static readonly Color DuskSun = new(1f, 0.56f, 0.34f);
+    private static readonly Color DuskShade = new(0.72f, 0.58f, 0.80f);
+    private static readonly Color DuskSky = new(1f, 0.70f, 0.58f);
+
+    /// <summary>
+    /// Warm a day place toward dusk: the key light goes orange, the shade band and the sky purple
+    /// and pink. <paramref name="amount"/> runs from 0 (the afternoon as built) to 1 (late evening).
+    /// Edits its lights, its environment (a copy, so the scene's shared resource stays as built) and its sky backdrop.
+    /// </summary>
+    public static void SetDusk(Node scene, float amount)
+    {
+        if (amount <= 0f) return;
+        foreach (var node in scene.FindChildren("*", "", true, false))
+        {
+            switch (node)
+            {
+                case DirectionalLight3D sun:
+                    sun.LightColor = sun.LightColor.Lerp(DuskSun, amount);
+                    break;
+                case WorldEnvironment { Environment: { } shared } world:
+                    var env = (Godot.Environment)shared.Duplicate();
+                    env.AmbientLightColor = env.AmbientLightColor.Lerp(DuskShade, amount);
+                    env.BackgroundColor = env.BackgroundColor.Lerp(DuskSky, amount);
+                    world.Environment = env;
+                    break;
+                case Backdrop sky:
+                    sky.SetTint(Colors.White.Lerp(DuskSky, amount));
+                    break;
+            }
+        }
+    }
+
     /// <summary>A toon material showing a painting (a front, a wall) repeated across the surface.</summary>
     public static ShaderMaterial Painting(Texture2D texture, Vector2 repeat)
     {

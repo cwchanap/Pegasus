@@ -7,5 +7,5 @@ script = ExtResource("1_act")
 Id = "study_library"
 Title = "Study at the library"
 Verb = "Study"
-Outcome = "You read until the light outside turns orange."
+Outcome = "You read until the words begin to swim."
 Knowledge = 1

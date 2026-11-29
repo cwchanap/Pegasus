@@ -13,6 +13,7 @@ public partial class Title : Control
     [Export] public Music Music { get; set; } = Music.Title;
 
     private GameState? _saved;
+    private Button? _opener; // the button whose page is open, so closing the page puts focus back on it
     private static bool _booted; // the dev skip args apply to the first title only
 
     public override void _Ready()
@@ -29,10 +30,11 @@ public partial class Title : Control
         var canContinue = _saved != null && !_saved.HasFlag(Flags.Ended);
         Button("Continue").Visible = canContinue;
         Button("Continue").Pressed += () => { Game.Load(_saved!); DayCycle.Enter(); };
-        Button("NewGame").Pressed += () => { if (canContinue) Show("%Confirm", Button("StartOver")); else StartNew(); };
+        // The safe answer has focus, so a stray Enter cancels instead of wiping the save.
+        Button("NewGame").Pressed += () => { if (canContinue) Open("%Confirm", Button("Cancel"), Button("NewGame")); else StartNew(); };
         Button("StartOver").Pressed += StartNew;
         Button("Cancel").Pressed += ShowButtons;
-        Button("Settings").Pressed += () => Show("%SettingsPage", GetNode<SettingsPanel>("%SettingsPage/Panel").First);
+        Button("Settings").Pressed += () => Open("%SettingsPage", GetNode<SettingsPanel>("%SettingsPage/Panel").First, Button("Settings"));
         Button("Back").Pressed += ShowButtons;
         Button("Quit").Pressed += () => GetTree().Quit();
         ShowButtons();
@@ -60,7 +62,15 @@ public partial class Title : Control
 
     private void ShowButtons()
     {
-        Show("%Buttons", Button(Button("Continue").Visible ? "Continue" : "NewGame"));
+        Show("%Buttons", _opener ?? Button(Button("Continue").Visible ? "Continue" : "NewGame"));
+        _opener = null;
+    }
+
+    /// <summary>Open a page from <paramref name="opener"/>; backing out returns focus to it.</summary>
+    private void Open(string group, Control focus, Button opener)
+    {
+        _opener = opener;
+        Show(group, focus);
     }
 
     /// <summary>Show one of the three groups (buttons, confirm, settings) and focus a control in it.</summary>

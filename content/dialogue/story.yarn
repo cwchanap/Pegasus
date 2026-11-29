@@ -38,3 +38,13 @@ You'll tell Kenta everything, like you promised. Maybe then he'll call his broth
 Your eyes close before you can wave back.
 <<end_game "You wake to cicadas. It's summer again.">>
 ===
+title: Night_WestEnd
+---
+The street runs on into a wall of drifts, higher than the rooftops.
+Nothing out here but snow.
+===
+title: Night_Campus
+---
+The lecture hall stands dark behind its gate, the doors chained and the steps buried.
+The whole campus is asleep. Nothing here for you tonight.
+===

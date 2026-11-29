@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" path="res://puzzles/tablet/tablet.tscn" id="12_tablet"]
 [ext_resource type="PackedScene" path="res://puzzles/cafe/cafe.tscn" id="13_cafe"]
 [ext_resource type="Script" path="res://world/Cutaway.cs" id="14_cutaway"]
+[ext_resource type="Script" path="res://world/StoryTrigger.cs" id="15_story"]
 [ext_resource type="Shader" path="res://world/look/toon.gdshader" id="toon"]
 [ext_resource type="PackedScene" path="res://world/look/outline.tscn" id="outline"]
 [ext_resource type="Script" path="res://world/look/PaintedFront.cs" id="front"]
@@ -177,6 +178,9 @@ rings = 3
 
 [sub_resource type="BoxShape3D" id="cutaway_box"]
 size = Vector3(2.2, 2, 6)
+
+[sub_resource type="BoxShape3D" id="walk_box"]
+size = Vector3(1.2, 2, 6)
 
 [node name="SnowArea" type="Node3D" node_paths=PackedStringArray("HomeDoor", "Hud", "BikeLight")]
 script = ExtResource("1_snow")
@@ -780,6 +784,34 @@ PromptHeight = 2.6
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("hall_back")
 
+[node name="WestEnd" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -27.6)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("11_examine")
+YarnNode = "Night_WestEnd"
+Prompt = "Look ahead"
+PromptHeight = 2.4
+
+[node name="Shape" type="CollisionShape3D" parent="WestEnd"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("spot")
+
+[node name="Campus" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -13.4)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("11_examine")
+YarnNode = "Night_Campus"
+Prompt = "Look at the lecture hall"
+PromptHeight = 2.6
+
+[node name="Shape" type="CollisionShape3D" parent="Campus"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("hall_back")
+
 [node name="UnderpassGate" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, -6)
 script = ExtResource("10_gate")
@@ -824,6 +856,18 @@ PromptHeight = 2.2
 [node name="Shape" type="CollisionShape3D" parent="UnderpassBells"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 shape = SubResource("spot")
+
+[node name="UnderpassWalk" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, -6)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("15_story")
+YarnNode = "Underpass_Walk"
+SeenFlag = "underpass_walked"
+
+[node name="Shape" type="CollisionShape3D" parent="UnderpassWalk"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("walk_box")
 
 [node name="KissaSpot" type="Area3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.8, 0, -9.1)

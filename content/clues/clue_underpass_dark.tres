@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ClueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://ui/notebook/ClueData.cs" id="1_clue"]
+
+[resource]
+script = ExtResource("1_clue")
+Title = "Underpass · Too dark"
+Text = "The underpass under the railway is black. Not dark like night, dark like a hole in the world. One step in, and the legs refuse the second."
+Order = 21
+ByDay = false

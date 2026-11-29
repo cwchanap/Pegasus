@@ -24,10 +24,13 @@ public sealed class LanternPath
 
     public void Snuff(int i) => Lit[i] = false;
 
+    /// <summary>True if a lantern before <paramref name="i"/> (nearer the gate) is still dark.</summary>
+    public bool DarkBefore(int i) => Lit.Take(i).Any(l => !l);
+
     /// <summary>Light lantern <paramref name="i"/> (0 is by the gate). False if it doesn't catch.</summary>
     public bool TryLight(int i)
     {
-        if (Lit[i] || Lit.Take(i).Any(l => !l) || Lit.Skip(i + 1).Any(l => l)) return false;
+        if (Lit[i] || DarkBefore(i) || Lit.Skip(i + 1).Any(l => l)) return false;
         Lit[i] = true;
         return true;
     }

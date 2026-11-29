@@ -13,8 +13,8 @@ namespace Pegasus.Puzzles;
 /// middle with arrows to turn, his items along the bottom (pick one, then a hotspot to use
 /// it there, or another item to combine) and Warmth, paused, at night. It holds the input
 /// lock while open, so night Warmth stops; Esc asks the puzzle to step back, which by
-/// default drops any partial progress. Mouse and keyboard both
-/// work: arrows move focus, E, Space or Enter press, Esc leaves.
+/// default drops any partial progress, and Tab opens the menu for the notebook (ui/menu). Mouse
+/// and keyboard both work: arrows move focus, E, Space or Enter press, Esc leaves.
 /// </summary>
 public partial class CloseUp : CanvasLayer
 {
@@ -135,7 +135,7 @@ public partial class CloseUp : CanvasLayer
     /// <summary>The title bar, Esc hint, arrows and item bar around the painted view.</summary>
     private void ShowChrome(bool on)
     {
-        foreach (var path in new[] { "Frame/Back", "Frame/TitleRow", "Frame/Bottom", "%Prev", "%Next" })
+        foreach (var path in new[] { "Frame/Back", "Frame/Notes", "Frame/TitleRow", "Frame/Bottom", "%Prev", "%Next" })
             GetNode<Control>(path).Visible = on;
     }
 
