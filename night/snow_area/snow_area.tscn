@@ -830,6 +830,7 @@ Size = Vector2(100, 52)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, 0, -10)
 Speed = 3.2
 Step = 4
+SeeThrough = true
 
 [node name="BikeLight" type="OmniLight3D" parent="Player"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0.4)

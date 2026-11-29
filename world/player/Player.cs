@@ -19,6 +19,12 @@ public partial class Player : CharacterBody3D
     [Export] public SpriteSet? Coat { get; set; }
     /// <summary>Footstep sound for this ground (floor by day, snow at night).</summary>
     [Export] public Sfx Step { get; set; } = Sfx.StepFloor;
+    /// <summary>
+    /// Show a faint copy of him through whatever stands between him and the camera (roofs, trees),
+    /// for scenes where he can walk behind scenery. See world/player/see_through.gdshader.
+    /// </summary>
+    [Export] public bool SeeThrough { get; set; }
+    [Export] public ShaderMaterial? SeeThroughMaterial { get; set; }
 
     private const float StepLength = 1.4f;
     private const float BobHeight = 0.05f;
@@ -37,6 +43,7 @@ public partial class Player : CharacterBody3D
         _outfit = Wardrobe.Wears(Game.State) == Outfit.Coat ? Coat : Summer;
         if (Sprite == null) return;
         _spriteY = Sprite.Position.Y;
+        if (SeeThrough) Sprite.MaterialOverlay = SeeThroughMaterial;
         Face(Facing.Front, left: false);
     }
 
@@ -92,6 +99,8 @@ public partial class Player : CharacterBody3D
             _ => _outfit.Side,
         };
         Sprite.FlipH = facing == Facing.Side && left;
+        // The overlay is a custom shader, so it gets the texture by hand (the flip is in the mesh).
+        if (SeeThrough) SeeThroughMaterial?.SetShaderParameter("sprite", Sprite.Texture);
     }
 
     private void Footsteps(float dt)
