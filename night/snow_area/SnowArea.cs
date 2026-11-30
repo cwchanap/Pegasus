@@ -66,6 +66,7 @@ public partial class SnowArea : Node3D
         {
             AudioService.PlaySfx(Sfx.WarmthLow);
             Hud?.WarnLow();
+            (GetTree().GetFirstNodeInGroup(Player.Group) as Player)?.SetCold(true);
         }
         Hud?.SetWarmth(_warmth, _max);
         if (_warmth <= 0)

@@ -1,7 +1,8 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://world/npc/Npc.cs" id="1_npc"]
 [ext_resource type="Script" path="res://world/interaction/Interactable.cs" id="2_interactable"]
+[ext_resource type="Script" path="res://world/CharacterSprite.cs" id="3_sprite"]
 
 [sub_resource type="CapsuleShape3D" id="body"]
 radius = 0.5
@@ -27,6 +28,7 @@ pixel_size = 0.003125
 billboard = 2
 shaded = true
 alpha_cut = 1
+script = ExtResource("3_sprite")
 
 [node name="Talk" type="Area3D" parent="."]
 collision_layer = 4

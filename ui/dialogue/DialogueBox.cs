@@ -20,13 +20,27 @@ public partial class DialogueBox : Control, DialoguePresenterBase
 {
     private const float CharsPerSecond = 60f;
 
+    // Portrait motion: starting values to tune in game.
+    private const float EnterSlide = 40f;
+    private const float EnterSeconds = 0.25f;
+    private const float PopScale = 1.03f;
+    private const float PopSeconds = 0.15f;
+    private const float BlinkSeconds = 0.12f;
+    private const float BlinkGapMin = 3f, BlinkGapMax = 6f;
+    // Where the portrait rests (its offsets, which the slide-in moves).
+    private const float PortraitLeft = 80f, PortraitRight = 330f;
+
     public List<IActionMarkupHandler> ActionMarkupHandlers { get; } = new();
 
     private TextureRect _portrait = null!;
     private PanelContainer _plate = null!;
     private Label _name = null!, _subtitle = null!, _text = null!, _hint = null!;
     private VBoxContainer _options = null!;
-    private Tween? _reveal;
+    private Tween? _reveal, _enter, _pop;
+    // Who the portrait shows and which picture (eyes open) is up, for enter, pop and blink.
+    private CharacterProfile? _speaker;
+    private Texture2D? _art;
+    private float _blinkLeft, _untilBlink = BlinkGapMax;
     private TaskCompletionSource? _advance;
     private TaskCompletionSource<DialogueOption?>? _choice;
     private readonly List<(Button Button, DialogueOption Option)> _buttons = new();
@@ -44,6 +58,7 @@ public partial class DialogueBox : Control, DialoguePresenterBase
     public YarnTask OnDialogueStartedAsync()
     {
         _text.Text = "";
+        _speaker = null; // the first speaker of a conversation comes in
         Visible = true;
         return YarnTask.CompletedTask;
     }
@@ -173,8 +188,9 @@ public partial class DialogueBox : Control, DialoguePresenterBase
 
     private void ShowSpeaker(CharacterProfile? profile, string? name, Mood mood)
     {
-        _portrait.Texture = profile?.PortraitFor(mood);
-        _portrait.Visible = _portrait.Texture != null;
+        var art = profile?.PortraitFor(mood);
+        MovePortrait(profile, art);
+        _portrait.Visible = art != null;
         _plate.Visible = name != null;
         _name.Text = profile?.DisplayName ?? name ?? "";
         var details = new List<string>();
@@ -192,6 +208,63 @@ public partial class DialogueBox : Control, DialoguePresenterBase
         // Text starts right of the portrait when there is one.
         _text.OffsetLeft = _portrait.Visible ? 340 : 40;
         _plate.OffsetLeft = _portrait.Visible ? 300 : 24;
+    }
+
+    /// <summary>
+    /// A new speaker's portrait slides in and fades up; the same speaker in a new mood pops and
+    /// settles; a narrator line (no portrait) leaves nothing to move.
+    /// </summary>
+    private void MovePortrait(CharacterProfile? speaker, Texture2D? art)
+    {
+        var changed = art != _art;
+        var entering = art != null && (speaker != _speaker || _art == null);
+        _speaker = art == null ? null : speaker;
+        _art = art;
+        _portrait.Texture = art;
+        _blinkLeft = 0;
+        if (art == null) return;
+
+        if (entering)
+        {
+            _untilBlink = (float)GD.RandRange(BlinkGapMin, BlinkGapMax);
+            _enter?.Kill();
+            _pop?.Kill();
+            _portrait.Scale = Vector2.One;
+            _portrait.Modulate = _portrait.Modulate with { A = 0 };
+            _portrait.OffsetLeft = PortraitLeft - EnterSlide;
+            _portrait.OffsetRight = PortraitRight - EnterSlide;
+            _enter = CreateTween().SetParallel().SetTrans(Tween.TransitionType.Cubic).SetEase(Tween.EaseType.Out);
+            _enter.TweenProperty(_portrait, "modulate:a", 1f, EnterSeconds);
+            _enter.TweenProperty(_portrait, "offset_left", PortraitLeft, EnterSeconds);
+            _enter.TweenProperty(_portrait, "offset_right", PortraitRight, EnterSeconds);
+        }
+        else if (changed)
+        {
+            _pop?.Kill();
+            _portrait.Scale = new Vector2(PopScale, PopScale);
+            _pop = CreateTween().SetTrans(Tween.TransitionType.Cubic).SetEase(Tween.EaseType.Out);
+            _pop.TweenProperty(_portrait, "scale", Vector2.One, PopSeconds);
+        }
+    }
+
+    // Blink: now and then the portrait shows its eyes-shut picture for a moment, when it has one.
+    public override void _Process(double delta)
+    {
+        if (!Visible || !_portrait.Visible || _art == null) return;
+        var dt = (float)delta;
+        if (_blinkLeft > 0)
+        {
+            _blinkLeft -= dt;
+            if (_blinkLeft <= 0) _portrait.Texture = _art;
+            return;
+        }
+        _untilBlink -= dt;
+        if (_untilBlink > 0) return;
+        _untilBlink = (float)GD.RandRange(BlinkGapMin, BlinkGapMax);
+        if (_enter is { } enter && enter.IsRunning()) return;
+        if (CharacterProfile.BlinkOf(_art) is not { } blink) return;
+        _portrait.Texture = blink;
+        _blinkLeft = BlinkSeconds;
     }
 
     private Button AddOption(int number, DialogueOption option)
@@ -299,7 +372,8 @@ public partial class DialogueBox : Control, DialoguePresenterBase
             TextureFilter = TextureFilterEnum.LinearWithMipmaps,
         };
         _portrait.AnchorTop = 1; _portrait.AnchorBottom = 1;
-        _portrait.OffsetLeft = 80; _portrait.OffsetRight = 330; _portrait.OffsetTop = -560; _portrait.OffsetBottom = 0;
+        _portrait.OffsetLeft = PortraitLeft; _portrait.OffsetRight = PortraitRight; _portrait.OffsetTop = -560; _portrait.OffsetBottom = 0;
+        _portrait.PivotOffsetRatio = new Vector2(0.5f, 1); // the pop grows from the feet of the picture
         AddChild(_portrait);
     }
 }

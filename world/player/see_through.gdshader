@@ -1,7 +1,8 @@
 // The player seen through whatever hides him: a copy of his sprite with a warm rim, drawn only
 // where something nearer fills the depth buffer (a roof, a tree, a wall between him and the
 // camera). It is the Sprite3D's material overlay, so it billboards around Y and takes the
-// texture itself (Player.Face keeps it in step with the real sprite).
+// texture itself (CharacterSprite keeps it in step with the real sprite), and keeps the node's
+// scale, so it breathes, nods and flips with him.
 shader_type spatial;
 render_mode unshaded, depth_test_disabled, depth_draw_never, cull_disabled, fog_disabled, shadows_disabled;
 
@@ -20,7 +21,7 @@ uniform float always : hint_range(0.0, 1.0) = 0.0;
 
 void vertex() {
 	MODELVIEW_MATRIX = VIEW_MATRIX * mat4(
-		INV_VIEW_MATRIX[0],
+		INV_VIEW_MATRIX[0] * length(MODEL_MATRIX[0].xyz),
 		MODEL_MATRIX[1],
 		vec4(normalize(cross(INV_VIEW_MATRIX[0].xyz, MODEL_MATRIX[1].xyz)), 0.0),
 		MODEL_MATRIX[3]);

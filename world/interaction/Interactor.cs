@@ -13,6 +13,9 @@ public partial class Interactor : Area3D
 {
     [Signal] public delegate void FocusChangedEventHandler(Interactable? focused);
 
+    /// <summary>E on this one, just before it acts (the player turns to face it).</summary>
+    [Signal] public delegate void InteractingEventHandler(Interactable target);
+
     public Interactable? Focused { get; private set; }
 
     private readonly List<Interactable> _inRange = new();
@@ -43,6 +46,7 @@ public partial class Interactor : Area3D
         // turned its target off or freed it before the next frame.
         if (Focused is not { } target || !IsInstanceValid(target) || !target.Enabled || !_inRange.Contains(target)) return;
         GetViewport().SetInputAsHandled();
+        EmitSignal(SignalName.Interacting, target);
         target.Interact();
     }
 }

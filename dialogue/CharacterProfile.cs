@@ -1,4 +1,5 @@
 using Godot;
+using Pegasus.Core;
 
 namespace Pegasus.Dialogue;
 
@@ -23,6 +24,13 @@ public partial class CharacterProfile : Resource
     [Export] public Texture2D? Sprite { get; set; }
     /// <summary>Show bond pips in the name plate.</summary>
     [Export] public bool HasBond { get; set; } = true;
+
+    /// <summary>
+    /// The same portrait with its eyes shut, if one is drawn: found by name beside it
+    /// (<c>aoi_portrait_smile.png</c> gives <c>aoi_portrait_smile_blink.png</c>). A portrait whose
+    /// eyes are already closed has none, and never blinks.
+    /// </summary>
+    public static Texture2D? BlinkOf(Texture2D? portrait) => OptionalArt.Beside(portrait, "_blink");
 
     public Texture2D? PortraitFor(Mood mood) => mood switch
     {
