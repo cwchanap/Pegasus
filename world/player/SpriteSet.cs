@@ -1,14 +1,14 @@
 using Godot;
-using Pegasus.Core;
 
 namespace Pegasus.World;
 
 /// <summary>
 /// One outfit's billboard sprites: front (walking toward the camera), back (walking away)
 /// and side, drawn facing right and flipped for left. Saved under content/characters/.
-/// Each facing may also have a walk, found by name beside its standing image: one strip of the six
-/// frames side by side, left to right (<c>player_summer_side.png</c> gives <c>player_summer_side_walk.png</c>,
-/// six times as wide). A facing without it walks with the standing image and a bob.
+/// The walk is rows of the one sheet every outfit shares (<c>player_walk.png</c>): six frames
+/// side by side, a row per outfit and facing, each frame as big as the standing image. This outfit's
+/// rows start at <see cref="WalkFirstRow"/>, in the order front, side, back. With no sheet he walks
+/// with the standing image and a bob.
 /// </summary>
 [GlobalClass]
 public partial class SpriteSet : Resource
@@ -24,6 +24,17 @@ public partial class SpriteSet : Resource
         _ => Side,
     };
 
-    /// <summary>The strip of six walk frames (<see cref="WalkCycle.Frames"/>, walk1 first) for a facing, or null when it has none.</summary>
-    public Texture2D? Walk(Facing facing) => OptionalArt.Beside(Stand(facing), "_walk");
+    [Export] public Texture2D? WalkSheet { get; set; }
+    [Export] public int WalkFirstRow { get; set; }
+
+    /// <summary>Rows in the sheet: the walk of every outfit and facing, each as tall as the standing image.</summary>
+    public int WalkRows => WalkSheet != null && Front != null ? WalkSheet.GetHeight() / Front.GetHeight() : 0;
+
+    /// <summary>The sheet row with the six frames (<see cref="WalkCycle.Frames"/>, walk1 first) of a facing.</summary>
+    public int WalkRow(Facing facing) => WalkFirstRow + facing switch
+    {
+        Facing.Front => 0,
+        Facing.Side => 1,
+        _ => 2,
+    };
 }

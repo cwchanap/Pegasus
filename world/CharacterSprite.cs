@@ -9,8 +9,8 @@ namespace Pegasus.World;
 /// the node: position and scale, anchored at the feet, so the night see-through copy (a material
 /// overlay on this same node) follows for free.
 /// <list type="bullet">
-/// <item>Walk: the outfit's six frames by distance. A facing without them shows the standing image
-/// and hops once a step, landing with the footstep.</item>
+/// <item>Walk: the six frames of the outfit's row on the walk sheet, by distance. With no sheet it shows
+/// the standing image and hops once a step, landing with the footstep.</item>
 /// <item>Breathing: whoever stands still rises about 1% over about 3 s, each on its own rhythm.</item>
 /// <item>Turn: a paper-flip when the facing changes, so the image swap never pops.</item>
 /// <item>Nod: a quick dip, after any turn it waits for.</item>
@@ -122,7 +122,7 @@ public partial class CharacterSprite : Sprite3D
         height *= Nodding(dt);
 
         // Where no walk frames carry it, a hop on each step stands in for them.
-        var cutout = Walking && _outfit != null && _outfit.Walk(_shownFacing) == null;
+        var cutout = Walking && _outfit != null && _outfit.WalkSheet == null;
         var hop = Mathf.Sin(Mathf.Pi * (Cycle % WalkCycle.StepLength) / WalkCycle.StepLength) * BobHeight;
         _lift = Mathf.MoveToward(_lift, cutout ? hop : 0, BobHeight * 12 * dt);
 
@@ -131,20 +131,21 @@ public partial class CharacterSprite : Sprite3D
         Position = new Vector3(_home.X, _home.Y * height + _lift, _home.Z) + SideOffset(Shivering(dt));
     }
 
-    /// <summary>The picture for the pose on screen: a frame of the walk strip, or the standing image.</summary>
+    /// <summary>The picture for the pose on screen: a frame of the walk sheet, or the standing image.</summary>
     private void Refresh()
     {
         if (_outfit == null) return;
-        var strip = Walking ? _outfit.Walk(_shownFacing) : null;
-        var texture = strip ?? _outfit.Stand(_shownFacing);
+        var walk = Walking && _outfit.WalkSheet != null;
+        var texture = walk ? _outfit.WalkSheet : _outfit.Stand(_shownFacing);
         if (texture == null) return;
         if (texture != Texture)
         {
             Texture = texture;
-            Hframes = strip != null ? WalkCycle.Frames : 1;
+            Hframes = walk ? WalkCycle.Frames : 1;
+            Vframes = walk ? _outfit.WalkRows : 1;
             _overlay?.SetShaderParameter("sprite", texture);
         }
-        Frame = strip != null ? WalkCycle.Frame(Cycle) : 0;
+        Frame = walk ? _outfit.WalkRow(_shownFacing) * WalkCycle.Frames + WalkCycle.Frame(Cycle) : 0;
         FlipH = _shownLeft;
     }
 
