@@ -10,8 +10,7 @@ namespace Pegasus.World;
 /// overlay on this same node) follows for free.
 /// <list type="bullet">
 /// <item>Walk: the outfit's six frames by distance. A facing without them shows the standing image
-/// and walks as a paper cut-out: a hop and a rock onto the landing foot once a step, and in
-/// profile a lean into the way he goes.</item>
+/// and hops once a step, landing with the footstep.</item>
 /// <item>Breathing: whoever stands still rises about 1% over about 3 s, each on its own rhythm.</item>
 /// <item>Turn: a paper-flip when the facing changes, so the image swap never pops.</item>
 /// <item>Nod: a quick dip, after any turn it waits for.</item>
@@ -33,11 +32,9 @@ public partial class CharacterSprite : Sprite3D
     private const float ShiverMetres = 0.016f;
     private const float ShiverSeconds = 0.2f;
     private const float ShiverHertz = 12f;
-    // The walk of a facing with no drawn frames: one hop per step, landing with the footstep, and a
-    // rock from foot to foot. It leans over the feet like a paper cut-out (the image slides, it does not turn).
+    // The walk of a facing with no drawn frames: one hop per step, landing with the footstep. (A lean
+    // does not work: the billboard keeps world up, so the sprite stays upright whatever the node's basis.)
     private const float BobHeight = 0.05f;
-    private const float RockDegrees = 4f;
-    private const float LeanDegrees = 3f;
 
     /// <summary>The outfit's images by facing; null keeps whatever Texture is set (an NPC).</summary>
     public SpriteSet? Outfit
@@ -70,7 +67,7 @@ public partial class CharacterSprite : Sprite3D
     private float _turnTime, _nodTime = -1;
     private float _breathTime, _breathPeriod, _still = 1;
     private float _shiverTime = -1, _shiverGap;
-    private float _lift, _stride;
+    private float _lift;
     private Vector3 _home;
     private ShaderMaterial? _overlay;
 
@@ -124,20 +121,14 @@ public partial class CharacterSprite : Sprite3D
         var height = 1 + BreathHeight * _still * 0.5f * (1 - Mathf.Cos(Mathf.Tau * _breathTime));
         height *= Nodding(dt);
 
-        // Where no walk frames carry it, the hop, the rock and the lean stand in for them.
+        // Where no walk frames carry it, a hop on each step stands in for them.
         var cutout = Walking && _outfit != null && _outfit.Walk(_shownFacing) == null;
-        _stride = Mathf.MoveToward(_stride, cutout ? 1 : 0, dt * 6);
         var hop = Mathf.Sin(Mathf.Pi * (Cycle % WalkCycle.StepLength) / WalkCycle.StepLength) * BobHeight;
         _lift = Mathf.MoveToward(_lift, cutout ? hop : 0, BobHeight * 12 * dt);
-        var lean = _stride * (Mathf.DegToRad(RockDegrees) * Mathf.Cos(Mathf.Tau * Cycle / WalkCycle.Length)
-            + (_shownFacing == Facing.Side ? Mathf.DegToRad(LeanDegrees) * (_shownLeft ? -1 : 1) : 0));
 
-        // Lean is a tilt of the sprite's up about the view axis, with its feet fixed: the middle of
-        // the image (its origin) is 0.7625 m up the tilted axis, so keep the feet where they were.
-        var tilt = new Basis(ViewAxis(), lean);
-        Basis = tilt * Basis.FromScale(new Vector3(width, height, 1));
-        var side = SideOffset(Shivering(dt));
-        Position = new Vector3(_home.X, 0, _home.Z) + tilt * new Vector3(0, _home.Y * height, 0) + side + new Vector3(0, _lift, 0);
+        // Scale about the feet: the middle of the image (its origin) is _home.Y up, so it rises with the height.
+        Basis = Basis.FromScale(new Vector3(width, height, 1));
+        Position = new Vector3(_home.X, _home.Y * height + _lift, _home.Z) + SideOffset(Shivering(dt));
     }
 
     /// <summary>The picture for the pose on screen.</summary>
@@ -218,14 +209,6 @@ public partial class CharacterSprite : Sprite3D
             return 0;
         }
         return ShiverMetres * Mathf.Sin(Mathf.Tau * ShiverHertz * _shiverTime) * (1 - 0.5f * _shiverTime / ShiverSeconds);
-    }
-
-    /// <summary>The way the camera looks, flat on the ground, in the parent's space: tilting about it leans the sprite sideways on screen.</summary>
-    private Vector3 ViewAxis()
-    {
-        var forward = GetViewport().GetCamera3D()?.GlobalBasis.Z * -1 ?? Vector3.Forward;
-        if (GetParent() is Node3D parent) forward = parent.GlobalBasis.Inverse() * forward;
-        return (forward with { Y = 0 }).Normalized();
     }
 
     /// <summary>A move along the screen's right, in the parent's space (the sprite is billboarded, so its own X is not it).</summary>
