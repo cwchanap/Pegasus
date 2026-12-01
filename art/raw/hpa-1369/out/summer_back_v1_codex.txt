@@ -1,0 +1,3 @@
+Generated one sprite sheet and saved the original PNG unchanged at [summer_back_v1.png](/Users/chanwaichan/workspace/Pegasus-hpa1369/art/raw/hpa-1369/out/summer_back_v1.png).
+
+**Size:** 1448 × 1086 px · **Format:** RGBA PNG.
