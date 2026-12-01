@@ -131,17 +131,20 @@ public partial class CharacterSprite : Sprite3D
         Position = new Vector3(_home.X, _home.Y * height + _lift, _home.Z) + SideOffset(Shivering(dt));
     }
 
-    /// <summary>The picture for the pose on screen.</summary>
+    /// <summary>The picture for the pose on screen: a frame of the walk strip, or the standing image.</summary>
     private void Refresh()
     {
         if (_outfit == null) return;
-        var frames = Walking ? _outfit.Walk(_shownFacing) : null;
-        var texture = frames != null ? frames[WalkCycle.Frame(Cycle)] : _outfit.Stand(_shownFacing);
-        if (texture != null && texture != Texture)
+        var strip = Walking ? _outfit.Walk(_shownFacing) : null;
+        var texture = strip ?? _outfit.Stand(_shownFacing);
+        if (texture == null) return;
+        if (texture != Texture)
         {
             Texture = texture;
+            Hframes = strip != null ? WalkCycle.Frames : 1;
             _overlay?.SetShaderParameter("sprite", texture);
         }
+        Frame = strip != null ? WalkCycle.Frame(Cycle) : 0;
         FlipH = _shownLeft;
     }
 

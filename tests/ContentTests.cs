@@ -130,6 +130,33 @@ public class ContentTests
         Assert.Empty(missing.Select(id => $"content/items/{id}.tres: no Icon at content/art/ui/icons/items/{id}.png"));
     }
 
+    /// <summary>Width and height from a PNG's header (the IHDR chunk), so no image library is needed.</summary>
+    private static (int Width, int Height) PngSize(string path)
+    {
+        var head = new byte[24];
+        using (var stream = File.OpenRead(path)) stream.ReadExactly(head);
+        int Read(int at) => (head[at] << 24) | (head[at + 1] << 16) | (head[at + 2] << 8) | head[at + 3];
+        return (Read(16), Read(20));
+    }
+
+    [Fact]
+    public void Every_walk_strip_is_its_standing_image_repeated_for_each_frame()
+    {
+        var strips = Directory.EnumerateFiles(Path.Combine(Root, "content", "characters"), "*_walk.png").ToList();
+        Assert.NotEmpty(strips);
+        var bad = strips.Select(strip =>
+        {
+            var stand = strip[..^"_walk.png".Length] + ".png";
+            if (!File.Exists(stand)) return $"{Path.GetFileName(strip)}: no standing image {Path.GetFileName(stand)}";
+            var (sw, sh) = PngSize(stand);
+            var (w, h) = PngSize(strip);
+            return w == sw * Pegasus.World.WalkCycle.Frames && h == sh
+                ? ""
+                : $"{Path.GetFileName(strip)} is {w}x{h}, want {sw * Pegasus.World.WalkCycle.Frames}x{sh} ({Pegasus.World.WalkCycle.Frames} frames of {sw}x{sh})";
+        });
+        Assert.Empty(bad.Where(b => b != ""));
+    }
+
     [Fact]
     public void Recipes_use_real_items_and_have_a_line()
     {
