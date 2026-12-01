@@ -16,6 +16,7 @@ namespace Pegasus.Dev;
 ///   --click=X,Y@A         left-click at viewport position X,Y on frame A (repeatable)
 ///   --at=X,Z              put the player at X,Z on frame 2 (skip the walk to a spot; needs a
 ///                         gameplay scene, exits 1 if there is no player)
+///   --yarn=Node@A         start the Yarn node as a conversation on frame A (any scene)
 ///   --talk[=F]            advance any conversation by itself (picks the focused, first open choice), until frame F if given
 /// Frames count while the tree is paused too (fades, the Tab menu), so a shot can catch them.
 /// </summary>
@@ -29,6 +30,8 @@ public partial class DevDriver : Node
     private readonly List<(Key Key, int Frame)> _keys = new();
     private string? _puzzle;
     private Vector3? _at;
+    private string? _yarn;
+    private int _yarnFrame;
     private bool _talk;
     private int _talkUntil = int.MaxValue;
 
@@ -62,6 +65,12 @@ public partial class DevDriver : Node
                     break;
                 }
                 case "--open": _puzzle = value; break;
+                case "--yarn":
+                {
+                    var (node, at) = Split(value, '@');
+                    (_yarn, _yarnFrame) = (node, int.Parse(at));
+                    break;
+                }
                 case "--talk": _talk = true; if (value != "") _talkUntil = int.Parse(value); break;
                 case "--at":
                 {
@@ -90,7 +99,7 @@ public partial class DevDriver : Node
                 }
             }
         }
-        SetPhysicsProcess(_shotPath != null || _inputs.Count > 0 || _keys.Count > 0 || _clicks.Count > 0 || _puzzle != null || _at != null || _talk);
+        SetPhysicsProcess(_shotPath != null || _inputs.Count > 0 || _keys.Count > 0 || _clicks.Count > 0 || _puzzle != null || _at != null || _yarn != null || _talk);
     }
 
     public override void _PhysicsProcess(double delta)
@@ -117,6 +126,7 @@ public partial class DevDriver : Node
                 return;
             }
         }
+        if (_frame == _yarnFrame && _yarn != null) Pegasus.Dialogue.Conversation.Start(_yarn);
         if (_frame == 5 && _puzzle != null)
         {
             Pegasus.Puzzles.CloseUp.Open(GD.Load<PackedScene>(_puzzle));
