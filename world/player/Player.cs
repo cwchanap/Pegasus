@@ -104,7 +104,17 @@ public partial class Player : CharacterBody3D
 
     private void Face(Vector2 onScreen) => Sprite?.Face(Facings.From(onScreen.X, onScreen.Y, out var left), left);
 
-    private bool IsWalking => IsOnFloor() && new Vector2(Velocity.X, Velocity.Z).Length() >= 0.5f;
+    /// <summary>
+    /// Metres per second he actually moved along the ground in the last physics step: not the velocity
+    /// asked for, because a wall takes some of it (Velocity after a slide is projected, not measured).
+    /// </summary>
+    private float GroundSpeed()
+    {
+        var real = GetRealVelocity();
+        return new Vector2(real.X, real.Z).Length();
+    }
+
+    private bool IsWalking => IsOnFloor() && GroundSpeed() >= 0.5f;
 
     /// <summary>
     /// Walking advances the cycle the sprite draws its frame from, and a footstep plays each time it
@@ -114,8 +124,7 @@ public partial class Player : CharacterBody3D
     private void Footsteps(float dt)
     {
         if (!IsWalking) { _cycle = WalkCycle.Start; return; }
-        var speed = new Vector2(Velocity.X, Velocity.Z).Length();
-        _cycle = WalkCycle.Advance(_cycle, speed * dt, out var contacts);
+        _cycle = WalkCycle.Advance(_cycle, GroundSpeed() * dt, out var contacts);
         if (contacts > 0) AudioService.PlaySfx(Step, StepPitchSpread);
     }
 
