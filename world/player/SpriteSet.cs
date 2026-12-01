@@ -31,10 +31,10 @@ public partial class SpriteSet : Resource
     public int WalkRows => WalkSheet != null && Front != null ? WalkSheet.GetHeight() / Front.GetHeight() : 0;
 
     /// <summary>The sheet row with the six frames (<see cref="WalkCycle.Frames"/>, walk1 first) of a facing.</summary>
-    public int WalkRow(Facing facing) => WalkFirstRow + facing switch
+    public int WalkRow(Facing facing) => WalkFirstRow + (facing switch
     {
         Facing.Front => 0,
         Facing.Side => 1,
         _ => 2,
-    };
+    });
 }

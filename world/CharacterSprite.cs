@@ -106,7 +106,9 @@ public partial class CharacterSprite : Sprite3D
     public void UseOverlay(ShaderMaterial? material)
     {
         MaterialOverlay = _overlay = material;
-        if (Texture != null) _overlay?.SetShaderParameter("sprite", Texture);
+        if (Texture == null) return;
+        _overlay?.SetShaderParameter("sprite", Texture);
+        _overlay?.SetShaderParameter("frames", new Vector2(Hframes, Vframes));
     }
 
     public override void _PhysicsProcess(double delta)
@@ -144,6 +146,7 @@ public partial class CharacterSprite : Sprite3D
             Hframes = walk ? WalkCycle.Frames : 1;
             Vframes = walk ? _outfit.WalkRows : 1;
             _overlay?.SetShaderParameter("sprite", texture);
+            _overlay?.SetShaderParameter("frames", new Vector2(Hframes, Vframes));
         }
         Frame = walk ? _outfit.WalkRow(_shownFacing) * WalkCycle.Frames + WalkCycle.Frame(Cycle) : 0;
         FlipH = _shownLeft;
