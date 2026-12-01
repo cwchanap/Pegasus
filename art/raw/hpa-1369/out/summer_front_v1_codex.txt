@@ -1,0 +1,1 @@
+I called the image generator once, but the save failed because the PNG exceeded the shell’s argument size limit. The requested PNG was not created, and I can’t recover its pixel size. I won’t generate another image because you specified exactly one call.
