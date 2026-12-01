@@ -1,0 +1,5 @@
+Generated once with the built-in imagegen tool and saved unchanged as [coat_back_v1.png](/Users/chanwaichan/workspace/Pegasus-hpa1369/art/raw/hpa-1369/out/coat_back_v1.png).
+
+**Size:** 1448 × 1086 px, RGBA with transparency.
+
+**Prompt summary:** Edit Image 1 by changing only the protagonist’s clothes to the winter outfit in Image 2. Preserve all seven figures’ poses, placement, scale, hair, bag, and transparent background.
