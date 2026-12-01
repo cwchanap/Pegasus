@@ -7,6 +7,9 @@ shader_type spatial;
 render_mode unshaded, depth_test_disabled, depth_draw_never, cull_disabled, fog_disabled, shadows_disabled;
 
 uniform sampler2D sprite : source_color, filter_linear_mipmap, repeat_disable;
+// Columns and rows of frames in the sprite (CharacterSprite's Hframes and Vframes). The rim
+// looks a few texels around each pixel, and on the walk sheet the next cell is another pose.
+uniform vec2 frames = vec2(1.0);
 uniform sampler2D depth_texture : hint_depth_texture, filter_nearest;
 // How solid the copy is. The rim is what finds him on a pale roof or a dark wall: orange, the
 // colour of Warmth and of the lanterns, which neither the snow nor the night palette uses.
@@ -27,12 +30,18 @@ void vertex() {
 		MODEL_MATRIX[3]);
 }
 
+// Alpha of the sprite at uv, where beyond this pixel's own frame counts as empty.
+float alpha_in(vec2 uv, vec2 cell) {
+	return floor(uv * frames) == cell ? texture(sprite, uv).a : 0.0;
+}
+
 void fragment() {
 	vec4 colour = texture(sprite, UV);
 	vec2 d = rim_width / vec2(textureSize(sprite, 0));
+	vec2 cell = floor(UV * frames);
 	float around = max(
-		max(texture(sprite, UV + vec2(d.x, 0.0)).a, texture(sprite, UV - vec2(d.x, 0.0)).a),
-		max(texture(sprite, UV + vec2(0.0, d.y)).a, texture(sprite, UV - vec2(0.0, d.y)).a));
+		max(alpha_in(UV + vec2(d.x, 0.0), cell), alpha_in(UV - vec2(d.x, 0.0), cell)),
+		max(alpha_in(UV + vec2(0.0, d.y), cell), alpha_in(UV - vec2(0.0, d.y), cell)));
 	float rim = smoothstep(0.0, 0.4, around) * (1.0 - colour.a);
 
 	float depth = texture(depth_texture, SCREEN_UV).r;

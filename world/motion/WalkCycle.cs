@@ -8,6 +8,10 @@ namespace Pegasus.World;
 /// </summary>
 public static class WalkCycle
 {
+    // 1.4 m is about three steps a second at the day's 4.5 m/s, a jog's cadence. The drawn feet are only
+    // about 0.3 m apart at a contact, so they glide over the ground whatever this is: 1.0 m and 0.7 m
+    // (compared in day and night footage) still glide over 70% and 57% of it, and make the legs cycle at 13
+    // and 19 frames a second by day instead of 10. Kept.
     /// <summary>Metres per step.</summary>
     public const float StepLength = 1.4f;
 
