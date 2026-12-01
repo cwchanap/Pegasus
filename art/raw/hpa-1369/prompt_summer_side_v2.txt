@@ -1,0 +1,33 @@
+Generate exactly one image with your built-in image generation tool. Call the image tool exactly once: do not retry, do not draw it with code, do not post-process it. Save the result unchanged as a PNG at art/raw/hpa-1369/out/summer_side_v2.png and report its pixel size.
+
+Style: clean TV-anime character art over soft, painted anime-film backgrounds, for a 2.5D game set in a summer Osaka neighbourhood that is buried in snow at 3 AM. Characters: clean dark-brown line art (#3B2418), even line weight with a slightly heavier outer contour, two-tone cel shading (one flat base colour plus one hard-edged shadow tone, one flat highlight band on hair), large simple anime eyes with two flat highlights, simplified hands, about 5 to 6 heads tall, a clear silhouette that still reads at 140 px tall. No gradients, airbrush or texture noise on characters, no baked ground shadow. Backgrounds and props: painted, soft gradients, detailed skies, no hard baked cast shadows (the game lights the scene). No text, logos or watermarks unless the prompt asks for specific short labels. Day palette (warm and bright): cream #FBF1E3, plaster #F5DBC4, sunlit orange #EFA269, timber #9E7F51, leaf green #6A8C41, deep leaf #3B5B32, sky blue #3D98EA, haze blue #BCD6F4. Night palette (cold, the same streets under heavy snow at 3 AM): cold navy #0F1F46, dusk blue #1F3D7B, shade blue #34508C, ice blue #6D90D7, pale ice #99B4ED, snow white #E6EEFF; amber #EDC07F and fire orange #FF8A3D (lantern, window and fire light) are the only warm colours at night, so warmth reads as safety; the only exceptions are two small warm landmarks, the red torii (vermilion #D8432F) and the vending-machine glow. UI match: navy #1C1F3B panels, cream #FBF1E3 dialogue boxes, orange #FF5A3C tags, yellow #FFD24D accents.
+
+Reference images:
+- Image 1 is THE character to draw: the protagonist's approved side-view sprite in his summer outfit, facing right. Copy him exactly.
+- Image 2 is his full character sheet (front, side, back; summer and winter), for extra detail.
+- Image 3 is a pose and layout guide made of grey mannequins.
+
+Draw a walk-cycle sprite sheet of the young man in image 1, seen exactly from the side and facing right.
+
+Stay on model with image 1. This matters most:
+- He is a 20-year-old university student, not a child: slim, about 5.3 heads tall. His head (crown to chin, not counting the cowlick) is only about 18% of his standing height. Do not make the head bigger or rounder than in image 1.
+- Face: copy image 1: slim young-adult face, visible ear, small nose, a gentle half-smile, relaxed slightly sleepy eyes with two small highlights.
+- Hair: short, messy, very dark brown-black (#3F3536) with a soft lighter band of shine, the single cowlick curling up at the crown. Same volume as image 1, not a bigger mop.
+- Clothes and colours exactly as image 1: red-orange tee (#F86A3C, shadow tone a little darker and redder), light khaki cropped chinos (#D8C098), white sneakers, skin #F8D8B0. The navy canvas bag always hangs behind his hip on the strap that crosses his chest; it sways only slightly and never swings in front of his body.
+- Same dark-brown line art and two-tone cel shading as image 1.
+
+Canvas: 1448x1086, landscape, fully transparent background (true alpha).
+
+Seven full-body figures of this one character at the same scale, in two rows, each standing exactly where a grey mannequin stands in image 3 (four in the top row, three in the bottom row). Copy each mannequin's pose, stride width and scale exactly. The dark grey limbs are his LEFT arm and leg (the near side, in front); the light grey limbs are his RIGHT arm and leg (the far side, partly hidden behind his body). Each figure is about 490 px tall when standing straight. Keep each figure's feet on its row's ground level exactly as the mannequins do, so the figures bob up and down only because their knees bend.
+
+Top row, left to right:
+1. Standing still: feet together, arms relaxed at his sides, exactly the pose of image 1.
+2. Contact: left leg forward with the heel just landing, right leg back on its toes; right arm a little forward, left arm a little back.
+3. Down: weight on the left foot, left knee bent, body at its lowest; the right foot lifts off behind.
+4. Passing: left leg nearly straight under him, right leg bent and swinging forward past it with the foot just off the ground; body at its highest; arms close to his sides.
+Bottom row, left to right:
+5. Contact on the other foot: right leg forward with the heel just landing, left leg back on its toes; left arm a little forward, right arm a little back.
+6. Down: weight on the right foot, right knee bent, body at its lowest; the left foot lifts off behind.
+7. Passing: right leg nearly straight under him, left leg bent and swinging forward past it.
+
+A relaxed, unhurried walk, not a run: a modest stride no wider than the mannequins', arms swinging only a little with the elbows slightly bent, head level and looking straight ahead. All seven figures are identical in face, hair, clothes, bag, colours, line weight and size; only the arms and legs move. Do not draw the mannequins, ground lines, shadows, grid, numbers, labels or any text. The figures do not overlap each other and do not touch the canvas edge.
