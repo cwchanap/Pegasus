@@ -3,7 +3,7 @@ namespace Pegasus.World;
 /// <summary>
 /// The protagonist's walk, as a distance and not a clock: one cycle is two steps, six drawn frames
 /// (walk1 to walk3 on one foot, walk4 to walk6 on the other: contact, down, passing). Distance walked
-/// picks the frame, so the feet never skate, and the footstep sound is the cycle crossing a contact
+/// picks the frame, so he never walks on the spot, and the footstep sound is the cycle crossing a contact
 /// frame (walk1 or walk4), so the sound lands as the foot does. Pure, so tests/ can compile it.
 /// </summary>
 public static class WalkCycle
