@@ -1,0 +1,1 @@
+Generated one blink portrait and saved it unchanged as [aoi_portrait_neutral_blink_face.png](/Users/chanwaichan/workspace/Pegasus-hpa1369/art/raw/hpa-1369/out/blink/aoi_portrait_neutral_blink_face.png). It is **1254 × 1254 px**; the generator returned that size, so I left it unchanged.
