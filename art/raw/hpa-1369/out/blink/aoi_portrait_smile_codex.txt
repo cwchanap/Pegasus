@@ -1,0 +1,5 @@
+Saved the single built-in imagegen result unchanged: [aoi_portrait_smile_blink_face.png](/Users/chanwaichan/workspace/Pegasus-hpa1369/art/raw/hpa-1369/out/blink/aoi_portrait_smile_blink_face.png).
+
+It is **1254×1254 px**. The tool returned that size instead of the reference’s 1024×1024, and the redraw has slight detail drift; I left it untouched as requested.
+
+Prompt: Close both eyes in a relaxed blink and preserve the portrait’s other details.
