@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cke7ampoxdgal"
-path="res://.godot/imported/player_summer_side_walk.png-af927a24f9e175f0f4ddbb990497bbf6.ctex"
+uid="uid://cbp0a87ta1inn"
+path="res://.godot/imported/player_walk.png-37182652bee2460feab48816ffac6a3b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://content/characters/player_summer_side_walk.png"
-dest_files=["res://.godot/imported/player_summer_side_walk.png-af927a24f9e175f0f4ddbb990497bbf6.ctex"]
+source_file="res://content/characters/player_walk.png"
+dest_files=["res://.godot/imported/player_walk.png-37182652bee2460feab48816ffac6a3b.ctex"]
 
 [params]
 

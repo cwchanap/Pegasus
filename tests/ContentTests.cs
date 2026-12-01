@@ -140,21 +140,27 @@ public class ContentTests
     }
 
     [Fact]
-    public void Every_walk_strip_is_its_standing_image_repeated_for_each_frame()
+    public void The_walk_sheet_has_six_frames_of_each_outfit_and_facing()
     {
-        var strips = Directory.EnumerateFiles(Path.Combine(Root, "content", "characters"), "*_walk.png").ToList();
-        Assert.NotEmpty(strips);
-        var bad = strips.Select(strip =>
-        {
-            var stand = strip[..^"_walk.png".Length] + ".png";
-            if (!File.Exists(stand)) return $"{Path.GetFileName(strip)}: no standing image {Path.GetFileName(stand)}";
-            var (sw, sh) = PngSize(stand);
-            var (w, h) = PngSize(strip);
-            return w == sw * Pegasus.World.WalkCycle.Frames && h == sh
-                ? ""
-                : $"{Path.GetFileName(strip)} is {w}x{h}, want {sw * Pegasus.World.WalkCycle.Frames}x{sh} ({Pegasus.World.WalkCycle.Frames} frames of {sw}x{sh})";
-        });
-        Assert.Empty(bad.Where(b => b != ""));
+        var dir = Path.Combine(Root, "content", "characters");
+        var outfits = Directory.EnumerateFiles(dir, "player_*.tres").ToList();
+        Assert.NotEmpty(outfits);
+        var (sw, sh) = PngSize(Path.Combine(dir, "player_summer_front.png"));
+        var stands = Directory.EnumerateFiles(dir, "player_*.png")
+            .Where(f => Path.GetFileName(f) != "player_walk.png")
+            .Where(f => PngSize(f) != (sw, sh))
+            .Select(Path.GetFileName);
+        Assert.Empty(stands); // every standing image is one frame's size
+
+        var frames = Pegasus.World.WalkCycle.Frames;
+        var (w, h) = PngSize(Path.Combine(dir, "player_walk.png"));
+        Assert.Equal((sw * frames, sh * 3 * outfits.Count), (w, h)); // three facings a row each, per outfit
+
+        // Each outfit starts at its own block of three rows.
+        var starts = outfits
+            .Select(o => int.Parse(Regex.Match(File.ReadAllText(o), @"WalkFirstRow = (\d+)").Groups[1].Value))
+            .OrderBy(r => r);
+        Assert.Equal(Enumerable.Range(0, outfits.Count).Select(i => i * 3), starts);
     }
 
     [Fact]
