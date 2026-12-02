@@ -142,6 +142,10 @@ Building fronts live in `content/art/fronts/` (its README lists each front's siz
 - A straight side view of a torii needs spelling out (one pillar, a T on top, nothing sticking out), or the beam ends come out lopsided.
 - In a side view of the right side, the front is on the right of the image. The bicycle's prompt put the basket on the left, which drew a mirrored bike, so the image was flipped (it has no text).
 
+## Side-view grounds and layers (2.5D trial)
+
+The side-view arcade adds two kinds of painting: grounds seen from straight above (`content/art/grounds/`) and cut-out layers that stand by themselves (`content/art/layers/`: a roof line, a far skyline, foreground pieces). Each folder's README lists sizes and how its pieces were made and cleaned up.
+
 ## Prompt preamble
 
 Paste this block first in every Codex art prompt, then the item-specific text.

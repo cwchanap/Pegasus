@@ -51,10 +51,10 @@ shader_parameter/albedo = Color(0.8, 0.76, 0.7, 1)
 shader = ExtResource("toon")
 shader_parameter/albedo_texture = ExtResource("g_paving")
 shader_parameter/use_texture = true
-shader_parameter/uv_scale = Vector2(11, 4.25)
+shader_parameter/uv_scale = Vector2(14, 5)
 
 [sub_resource type="PlaneMesh" id="paving_mesh"]
-size = Vector2(44, 17)
+size = Vector2(44.8, 16)
 
 [sub_resource type="ShaderMaterial" id="shop_mat"]
 shader = ExtResource("toon")
@@ -140,12 +140,23 @@ material = SubResource("shop_mat")
 script = ExtResource("front")
 Texture = ExtResource("f_gear")
 
-[node name="ShopRoofs" type="MeshInstance3D" parent="Geometry"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -2.98)
+[node name="ShopRoofsW" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 4, -2.98)
 script = ExtResource("layer")
 Texture = ExtResource("l_roofs")
-Width = 5.5
-Repeat = 3
+Width = 5.4
+
+[node name="ShopRoofsMid" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -2.98)
+script = ExtResource("layer")
+Texture = ExtResource("l_roofs")
+Width = 5.4
+
+[node name="ShopRoofsE" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 4, -2.98)
+script = ExtResource("layer")
+Texture = ExtResource("l_roofs")
+Width = 5.4
 
 [node name="HousesW" type="CSGBox3D" parent="Geometry"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.6, 3, -4.9)
@@ -202,18 +213,18 @@ Width = 36.0
 Repeat = 2
 
 [node name="LampFront" type="MeshInstance3D" parent="Geometry"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0, 2.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, -0.1, 2.5)
 script = ExtResource("layer")
 Texture = ExtResource("l_lamp")
-Width = 1.1
-Tint = Color(0.5, 0.48, 0.56, 1)
+Width = 0.6
+Tint = Color(0.62, 0.6, 0.68, 1)
 
 [node name="PlanterFront" type="MeshInstance3D" parent="Geometry"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.6, 0, 2.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, -0.25, 2.5)
 script = ExtResource("layer")
 Texture = ExtResource("l_planter")
-Width = 2.4
-Tint = Color(0.5, 0.48, 0.56, 1)
+Width = 3.0
+Tint = Color(0.62, 0.6, 0.68, 1)
 
 [node name="CounterKissa" parent="Geometry" instance=ExtResource("p_counter")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0, -2.5)
@@ -260,11 +271,11 @@ Size = Vector2(18.4, 3)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4, 0, -0.6)
 
 [node name="Camera" type="Camera3D" parent="."]
-fov = 34.0
+fov = 36.0
 script = ExtResource("3_camera")
 Distance = 8.0
-Height = 1.7
-LookHeight = 1.7
+Height = 1.85
+LookHeight = 1.85
 Side = true
 SideDepth = -0.5
 SideLimits = Vector2(-6, 6)
