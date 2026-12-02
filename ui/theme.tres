@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=87 format=3]
+[gd_resource type="Theme" load_steps=88 format=3]
 
 [sub_resource type="StyleBoxEmpty" id="empty"]
 
@@ -12,6 +12,18 @@ corner_radius_top_left = 14
 corner_radius_top_right = 14
 corner_radius_bottom_right = 14
 corner_radius_bottom_left = 14
+corner_detail = 12
+
+[sub_resource type="StyleBoxFlat" id="sb_strip"]
+content_margin_left = 18.0
+content_margin_top = 9.0
+content_margin_right = 18.0
+content_margin_bottom = 9.0
+bg_color = Color(0.110, 0.122, 0.231, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
 corner_detail = 12
 
 [sub_resource type="StyleBoxFlat" id="sb_2"]
@@ -1288,6 +1300,8 @@ corner_detail = 12
 default_font_size = 16
 NavyPanel/base_type = &"PanelContainer"
 NavyPanel/styles/panel = SubResource("sb_1")
+NavyStrip/base_type = &"PanelContainer"
+NavyStrip/styles/panel = SubResource("sb_strip")
 CreamPanel/base_type = &"PanelContainer"
 CreamPanel/styles/panel = SubResource("sb_2")
 CreamBox/base_type = &"Panel"

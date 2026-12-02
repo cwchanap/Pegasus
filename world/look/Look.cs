@@ -17,6 +17,7 @@ public static class Look
     private static Shader? _toon;
     private static Shader? _toonDoubleSided;
     private static Shader? _toonFade;
+    private static Shader? _toonCutOut;
     private static readonly Dictionary<Material, ShaderMaterial> Converted = new();
 
     public static Shader Toon => _toon ??= GD.Load<Shader>("res://world/look/toon.gdshader");
@@ -27,6 +28,9 @@ public static class Look
     /// <summary>The toon shader with back faces drawn, for a model with open surfaces (the cedar's foliage).</summary>
     public static Shader ToonDoubleSided =>
         _toonDoubleSided ??= GD.Load<Shader>("res://world/look/toon_double_sided.gdshader");
+
+    /// <summary>The toon shader that cuts away a painting's see-through pixels (PaintedLayer).</summary>
+    public static Shader ToonCutOut => _toonCutOut ??= GD.Load<Shader>("res://world/look/toon_cutout.gdshader");
 
     /// <summary>Snow on every toon surface's upward faces, from 0 (summer) to 1 (deep snow).</summary>
     public static void SetSnow(float amount) => RenderingServer.GlobalShaderParameterSet(SnowAmount, amount);
@@ -72,10 +76,13 @@ public static class Look
         return node.GetMeta(key).AsColor();
     }
 
-    /// <summary>A toon material showing a painting (a front, a wall) repeated across the surface.</summary>
-    public static ShaderMaterial Painting(Texture2D texture, Vector2 repeat)
+    /// <summary>
+    /// A toon material showing a painting (a front, a wall) repeated across the surface.
+    /// <paramref name="cutOut"/> cuts away its see-through pixels (a roof line, a foreground piece).
+    /// </summary>
+    public static ShaderMaterial Painting(Texture2D texture, Vector2 repeat, bool cutOut = false)
     {
-        var material = new ShaderMaterial { Shader = Toon };
+        var material = new ShaderMaterial { Shader = cutOut ? ToonCutOut : Toon };
         material.SetShaderParameter("albedo_texture", texture);
         material.SetShaderParameter("use_texture", true);
         material.SetShaderParameter("uv_scale", repeat);

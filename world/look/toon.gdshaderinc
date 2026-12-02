@@ -1,5 +1,5 @@
-// The toon shading shared by toon.gdshader, toon_double_sided.gdshader and toon_fade.gdshader
-// (which defines FADE). See "Look" in CLAUDE.md.
+// The toon shading shared by toon.gdshader, toon_double_sided.gdshader, toon_fade.gdshader
+// (which defines FADE) and toon_cutout.gdshader (which defines CUTOUT). See "Look" in CLAUDE.md.
 
 // 0 by day, 1 at night; set per scene by the scene root (SnowArea), see Look.cs.
 global uniform float snow_amount;
@@ -65,6 +65,12 @@ void fragment() {
 	EMISSION += colour * self_lit;
 #ifdef FADE
 	ALPHA = fade_alpha;
+#endif
+#ifdef CUTOUT
+	// The painting's own outline: cut where it is see-through, solid (and in the depth
+	// buffer, so the outline pass draws its edge) everywhere else.
+	ALPHA = base.a;
+	ALPHA_SCISSOR_THRESHOLD = 0.5;
 #endif
 }
 
