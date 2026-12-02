@@ -6,108 +6,107 @@
 [ext_resource type="Texture2D" path="res://content/art/ui/icons/stats/fitness.png" id="2_fitness"]
 
 [node name="StatsPanel" type="PanelContainer"]
-custom_minimum_size = Vector2(300, 0)
-anchors_preset = 3
+anchors_preset = 1
 anchor_left = 1.0
-anchor_top = 1.0
 anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -328.0
-offset_top = -186.0
+offset_left = -628.0
+offset_top = 28.0
 offset_right = -28.0
-offset_bottom = -28.0
+offset_bottom = 74.0
 grow_horizontal = 0
-grow_vertical = 0
 mouse_filter = 2
-theme_type_variation = &"NavyPanel"
+theme_type_variation = &"NavyStrip"
 script = ExtResource("1_stats")
 
-[node name="Col" type="VBoxContainer" parent="."]
+[node name="Row" type="HBoxContainer" parent="."]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 8
 
-[node name="Grid" type="GridContainer" parent="Col"]
+[node name="KnowledgeIcon" type="TextureRect" parent="Row"]
+custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
-mouse_filter = 2
-theme_override_constants/h_separation = 8
-theme_override_constants/v_separation = 8
-columns = 3
-
-[node name="KnowledgeIcon" type="TextureRect" parent="Col/Grid"]
-custom_minimum_size = Vector2(26, 26)
-layout_mode = 2
+size_flags_vertical = 4
 mouse_filter = 2
 texture = ExtResource("2_knowledge")
 expand_mode = 1
 
-[node name="KnowledgeName" type="Label" parent="Col/Grid"]
+[node name="KnowledgeName" type="Label" parent="Row"]
 layout_mode = 2
-size_flags_horizontal = 3
 theme_type_variation = &"HudLabel"
 text = "Knowledge"
 
-[node name="Knowledge" type="HBoxContainer" parent="Col/Grid"]
+[node name="Knowledge" type="HBoxContainer" parent="Row"]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 6
+theme_override_constants/separation = 4
 
-[node name="GutsIcon" type="TextureRect" parent="Col/Grid"]
-custom_minimum_size = Vector2(26, 26)
+[node name="Gap0" type="Control" parent="Row"]
+custom_minimum_size = Vector2(10, 0)
 layout_mode = 2
+mouse_filter = 2
+
+[node name="GutsIcon" type="TextureRect" parent="Row"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_vertical = 4
 mouse_filter = 2
 texture = ExtResource("2_guts")
 expand_mode = 1
 
-[node name="GutsName" type="Label" parent="Col/Grid"]
+[node name="GutsName" type="Label" parent="Row"]
 layout_mode = 2
-size_flags_horizontal = 3
 theme_type_variation = &"HudLabel"
 text = "Guts"
 
-[node name="Guts" type="HBoxContainer" parent="Col/Grid"]
+[node name="Guts" type="HBoxContainer" parent="Row"]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 6
+theme_override_constants/separation = 4
 
-[node name="FitnessIcon" type="TextureRect" parent="Col/Grid"]
-custom_minimum_size = Vector2(26, 26)
+[node name="Gap1" type="Control" parent="Row"]
+custom_minimum_size = Vector2(10, 0)
 layout_mode = 2
+mouse_filter = 2
+
+[node name="FitnessIcon" type="TextureRect" parent="Row"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_vertical = 4
 mouse_filter = 2
 texture = ExtResource("2_fitness")
 expand_mode = 1
 
-[node name="FitnessName" type="Label" parent="Col/Grid"]
+[node name="FitnessName" type="Label" parent="Row"]
 layout_mode = 2
-size_flags_horizontal = 3
 theme_type_variation = &"HudLabel"
 text = "Fitness"
 
-[node name="Fitness" type="HBoxContainer" parent="Col/Grid"]
+[node name="Fitness" type="HBoxContainer" parent="Row"]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 6
+theme_override_constants/separation = 4
 
-[node name="Rule" type="Panel" parent="Col"]
-custom_minimum_size = Vector2(0, 2)
+[node name="Gap2" type="Control" parent="Row"]
+custom_minimum_size = Vector2(4, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Rule" type="Panel" parent="Row"]
+custom_minimum_size = Vector2(2, 0)
 layout_mode = 2
 mouse_filter = 2
 theme_type_variation = &"Rule"
 
-[node name="MoneyRow" type="HBoxContainer" parent="Col"]
+[node name="Gap3" type="Control" parent="Row"]
+custom_minimum_size = Vector2(4, 0)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="MoneyName" type="Label" parent="Col/MoneyRow"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_type_variation = &"HudLabel"
-text = "Money"
-
-[node name="Money" type="Label" parent="Col/MoneyRow"]
+[node name="Money" type="Label" parent="Row"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"MoneyLabel"

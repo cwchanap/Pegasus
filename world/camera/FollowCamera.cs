@@ -3,9 +3,11 @@ using Godot;
 namespace Pegasus.World;
 
 /// <summary>
-/// Tilted follow camera. Its rotation is fixed per scene (from Distance, Height and
+/// Follow camera. Its rotation is fixed per scene (from Distance, Height and
 /// Yaw), so movement directions stay steady; only the position follows the target,
 /// using the target's interpolated transform so it stays smooth on high-refresh screens.
+/// By default it is tilted and follows him everywhere. With <see cref="Side"/> it is the
+/// camera of a side-view place: it follows him sideways only, along the strip.
 /// </summary>
 public partial class FollowCamera : Camera3D
 {
@@ -15,6 +17,16 @@ public partial class FollowCamera : Camera3D
     [Export] public float YawDegrees { get; set; } = 0f;
     [Export] public float LookHeight { get; set; } = 1f;
     [Export] public float Smoothing { get; set; } = 8f;
+    /// <summary>
+    /// A side-view place: follow him along X only, from in front of the walk band, so stepping
+    /// toward or away from the camera does not move the picture. Set Height equal to LookHeight
+    /// for a level view, in which every painting facing the camera shows undistorted.
+    /// </summary>
+    [Export] public bool Side { get; set; }
+    /// <summary>World Z of the middle of the walk band (the depth the camera frames).</summary>
+    [Export] public float SideDepth { get; set; }
+    /// <summary>The camera stops here (X from, X to), so it never shows past the ends of the strip. Equal values: no stop.</summary>
+    [Export] public Vector2 SideLimits { get; set; }
 
     private Vector3 Offset => new Vector3(0, Height, Distance).Rotated(Vector3.Up, Mathf.DegToRad(YawDegrees));
 
@@ -42,5 +54,11 @@ public partial class FollowCamera : Camera3D
         LookAt(target + Vector3.Up * LookHeight);
     }
 
-    private Vector3 TargetPosition() => Target!.GetGlobalTransformInterpolated().Origin;
+    private Vector3 TargetPosition()
+    {
+        var at = Target!.GetGlobalTransformInterpolated().Origin;
+        if (!Side) return at;
+        var x = SideLimits.X < SideLimits.Y ? Mathf.Clamp(at.X, SideLimits.X, SideLimits.Y) : at.X;
+        return new Vector3(x, 0, SideDepth);
+    }
 }

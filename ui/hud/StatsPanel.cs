@@ -3,7 +3,7 @@ using Pegasus.Core;
 
 namespace Pegasus.UI;
 
-/// <summary>Stats panel from the HUD mockup: a pip per stat level, then money. It sits bottom right, because at the top it covered the shop signs.</summary>
+/// <summary>The stats strip: a pip per stat level, then money, on one line at the top right. It is slim so it clears the shop signs, and it stays off the bottom of the screen, where people stand in a side-view place.</summary>
 public partial class StatsPanel : PanelContainer
 {
     public override void _Ready()
@@ -12,7 +12,7 @@ public partial class StatsPanel : PanelContainer
         {
             var pips = GetNode<HBoxContainer>($"%{stat}");
             for (var i = 0; i < GameState.MaxStat; i++)
-                pips.AddChild(new Panel { CustomMinimumSize = new Vector2(30, 10), SizeFlagsVertical = SizeFlags.ShrinkCenter, MouseFilter = MouseFilterEnum.Ignore });
+                pips.AddChild(new Panel { CustomMinimumSize = new Vector2(16, 9), SizeFlagsVertical = SizeFlags.ShrinkCenter, MouseFilter = MouseFilterEnum.Ignore });
         }
         Game.Changed += Rebuild;
         Rebuild();
