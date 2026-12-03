@@ -278,7 +278,7 @@ Height = 1.85
 LookHeight = 1.85
 Side = true
 SideDepth = -0.5
-SideLimits = Vector2(-6, 6)
+SideLimits = Vector2(-8, 8)
 
 [node name="Outline" parent="Camera" instance=ExtResource("outline")]
 
