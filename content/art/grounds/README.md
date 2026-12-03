@@ -6,6 +6,17 @@ Ground paintings for the side-view places: seen from straight above, tileable in
 |---|---|---|---|
 | `arcade_paving_summer` | 3.2 × 3.2 m (8 × 8 pavers of 0.4 m) | 1024×1024 | day arcade |
 
+## Night (snow) grounds
+
+| Ground | One tile covers | Pixels | Used in |
+|---|---|---|---|
+| `street_snow` | 4 × 4 m | 1024×1024 | night main street: trodden snow with tyre ruts and footprints running left to right |
+| `arcade_paving_snow` | 3.2 × 3.2 m (8 × 8 pavers) | 1024×1024 | night arcade: edit of `arcade_paving_summer`, same pavers under a thin trodden layer of snow |
+| `shrine_ground_snow` | 4 × 4 m | 1024×1024 | shrine grounds: deep untrodden snow |
+| `shrine_path_snow` | 5.4 m long × 1.8 m wide | 2172×724 | shrine slab path under a thin trodden layer of snow. Repeats along its length only |
+
+The squares were painted at about 1254 px, tiled with a 7% cross-fade in both directions and scaled to 1024; `arcade_paving_snow` is the summer paving edited, so it was only trimmed by 1 px (the joint at each edge) and scaled. `shrine_path_snow` is the painting as it came, three slabs with a joint at each end, so it repeats as it is. The edits were kept very pale because people stand on them; a second paving try came back darker and was not used.
+
 How `arcade_paving_summer` was made (Codex, one image, with `art/style/parts/mood_day.png` and a shop front as style references):
 
 - The brief asked for an orthographic top-down patch filled edge to edge with square pavers on an exact grid, the image edges falling on joints, evenly lit, no shadows or objects. It came back 1254×1254 with 8 pavers across (10 were asked for), so one tile is mapped to 3.2 m.
