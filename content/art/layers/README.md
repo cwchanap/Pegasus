@@ -20,8 +20,8 @@ The night street, the lane to the shrine and the shrine, under snow at 3 AM. Sam
 | `house_row_low_roofs_snow` | 2172×390 | 8 m per repeat | Four snowed tile roofs for the 8 × 3 m `house_row_low_snow` front: firewalls fall over its posts (29%, 54%, 77% and the tile edge, which is cut in half across the repeat). Icicles along the eave. |
 | `shrine_hall_roof_snow` | 2161×704 | 7 m | Edit of `shrine_hall_roof_summer`: same canvas, so the two swap. Sits on top of the 5 × 2.6 m `shrine_hall_snow` front. |
 | `shrine_grove_snow` | 2020×717 | 24 m per repeat | Edit of `shrine_grove_summer`: same canvas. Clumps of cedar with a clearing between repeats; the snowy shrub line along the bottom runs through. |
-| `lane_to_shrine_snow` | 1024×1526 | 4 m | Two houses with the lane opening between them (transparent), a small stone marker and one amber lantern. |
-| `railway_abutment_snow` | 1619×959 | 10 m | End of the railway embankment seen straight-on: stone abutment, bridge deck and railing, one overhead-line mast, snowy banks. |
+| `lane_to_shrine_snow` | 1024×1522 | 4 m | Two houses with the lane opening between them (transparent), a small stone marker and one amber lantern. |
+| `railway_abutment_snow` | 1619×957 | 10 m | End of the railway embankment seen straight-on: stone abutment, bridge deck and railing, one overhead-line mast, snowy banks. |
 | `snow_bank_long` | 2020×314 | 6 m per repeat | Low bank of ploughed snow. Repeats. |
 | `snow_drift_a` | 1261×282 | 3.0 m | Long low drift. |
 | `snow_drift_b` | 765×437 | 1.5 m | Small round drift. |
@@ -29,7 +29,7 @@ The night street, the lane to the shrine and the shrine, under snow at 3 AM. Sam
 | `arcade_fg_lamp_snow` | 382×2163 | 0.6 m | Edit of `arcade_fg_lamp`: lamp lit amber, snow on the globe, bracket and basket. Same canvas. |
 | `arcade_fg_planter_snow` | 1683×783 | 3.0 m | Edit of `arcade_fg_planter`: planter and bicycle buried in snow. Same canvas. |
 | `fg_branch_snow` | 1659×874 | 3 m | Foreground: bare snow-laden branch hanging from the top edge. |
-| `fg_fence_snow` | 2172×527 | 3 m | Foreground: low guard rail with snow on it, cut off at the bottom edge. |
+| `fg_fence_snow` | 2172×526 | 3 m | Foreground: low guard rail with snow on it, cut off at the bottom edge. |
 
 How the night pieces were made (Codex, one image each, `art/style/parts/mood_night.png` as the night reference; the drifts took a second try):
 
@@ -37,6 +37,7 @@ How the night pieces were made (Codex, one image each, `art/style/parts/mood_nig
 - The skyline edit came back with a painted-in checkerboard instead of alpha. Alpha was recovered from chroma, with every warm pixel (the lit windows) kept solid.
 - Repeating strips were cut to the repeat and the seam cross-faded (7%). `house_row_low_roofs_snow` took a second try: the first came back with sloped hip ends that could not repeat, so the second was asked to run to both edges with a firewall cut in half by the canvas edge.
 - The first drifts came back as curling waves on a white background; the second try, with the finished snow bank as a style reference, gave soft puffy heaps.
+- Last pass over every snow layer, after any scaling or seam work: alpha under 24 to 0 and over 240 to 255 again (resizing the lamp and planter onto the summer canvases had brought the haze back, and the grove and bank had it too), the ragged last rows of the lane, abutment and fence trimmed, and the grove's soft last two rows replaced by the solid row above so it keeps the summer canvas. The snow bank's left end had a translucent grey lip, and its alpha there was set to 0 or 255 around 100.
 
 How they were made (Codex, one image each, with `art/style/parts/mood_day.png` and `content/art/fronts/kissa_mori_summer.png` as style references, all five right on the first try):
 
