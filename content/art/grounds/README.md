@@ -24,3 +24,15 @@ How `arcade_paving_summer` was made (Codex, one image, with `art/style/parts/moo
 - As painted it read as a pink checkerboard under the characters, so each paver's tone was pulled 45% toward the average and the saturation cut to 80%. Ask for less contrast between pavers next time.
 
 Import with mipmaps on (`mipmaps/generate=true`, `detect_3d/compress_to=0`): the ground is seen at a flat angle and shimmers without them.
+
+## Day: shrine, apartment and university grounds
+
+| Ground | One tile covers | Pixels | Used in |
+|---|---|---|---|
+| `shrine_ground_summer` | 4 × 4 m | 1024×1024 | shrine grounds: raked gravel and packed earth |
+| `shrine_path_summer` | 5.4 m long × 1.8 m wide | 2172×724 | shrine stone slab path, lying on top of the ground. Repeats along its length only |
+| `apartment_floor` | 4 × 4 m | 1024×1024 | his room: worn wood boards running left to right |
+| `library_floor` | 4 × 4 m | 1024×1024 | university library: polished dark boards |
+| `gym_floor` | 4 × 4 m | 1024×1024 | university gym: pale sprung wood, no court lines (they would repeat) |
+
+Painted at about 1254 px and tiled with a 7% cross-fade in both directions, then scaled to 1024. `shrine_ground_summer` took three tries: the first two came back with polka-dot patches that read as a repeat, so the third asked for no isolated features. `shrine_path_summer` is the painting as it came, three slabs with a joint at each end, so it repeats as it is.

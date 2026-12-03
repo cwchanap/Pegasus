@@ -46,3 +46,27 @@ How they were made (Codex, one image each, with `art/style/parts/mood_day.png` a
 - Clean-up on every cut-out: alpha under 24 set to 0 and over 240 to 255 (the image tool leaves near-zero haze and 252 where it should be solid), then cropped to the painted area.
 
 Import with mipmaps on, as for the other paintings. A snow version of a layer is an edit of the summer one ("change nothing else"), as for the fronts.
+
+## Day: shrine, apartment and university layers
+
+The other three day places, painted in the same way. Sizes are the width each is meant to be shown at.
+
+| Layer | Pixels | Shown at | Notes |
+|---|---|---|---|
+| `shrine_hall_roof_summer` | 2161×704 | 7 m | The shrine hall's sweeping roof with deep eaves, to sit on the 5 × 2.6 m `shrine_hall_summer` front. Shares its canvas with `shrine_hall_roof_snow`. |
+| `shrine_grove_summer` | 2020×717 | 24 m per repeat | Far row of tall cedars in summer green with a clearing between repeats; the shrub line along the bottom runs through. Shares its canvas with `shrine_grove_snow`. |
+| `apartment_entry` | 410×768 | 1.6 m | The front door facing us with an umbrella on a hook and a shoe shelf, continuing `apartment_room_wall`. |
+| `university_entry` | 614×1024 | 2.4 m | A double door with glass panes and a transom, continuing `university_library_wall`. |
+| `apartment_room_edge` | 102×768 | 0.4 m | Cut end of the room's wall: a timber post with plaster either side. |
+| `university_room_edge` | 102×1024 | 0.4 m | Cut end of the library wall: a dark post, wainscot below, plaster above, cornice on top. |
+| `university_pillar` | 154×1024 | 0.6 m | Floor-to-ceiling timber pillar with a stepped capital and base, to hide the join between the library and gym walls. |
+| `shrine_fg_branch_summer` | 1748×865 | 3 m | Foreground: leafy maple branch hanging from the top edge. |
+| `apartment_fg` | 1463×772 | 2 m | Foreground: floor cushion with a stack of books, cut off at the bottom edge. |
+| `university_fg` | 1378×1094 | 1.5 m | Foreground: library book trolley, cut off at the bottom edge. |
+
+How the day pieces were made (Codex, one image each, `art/style/parts/mood_day.png` plus the wall painting each piece sits next to as the style references):
+
+- The entries and room pieces were painted with the wall they continue as a reference, so the plaster, wainscot, rail and cornice heights match. The entries were cropped and scaled to 256 px per metre.
+- The room edges and the pillar are narrower than the tool allows, so they were painted on a 1:3 canvas with flat grey around them. The grey was removed (for the pillar, wherever it touches the canvas border, so the stepped capital and base keep their width), the room edges were cut to their ratio around the post and everything was scaled to 256 px per metre.
+- The maple branch came back on a white background on the second try (the first was a tall tuft that did not fill the canvas); the white was keyed out and the leaf colour recovered from it.
+- The hall roof and grove were painted first and the snow versions are edits of them, so the pairs swap on the same canvas.
