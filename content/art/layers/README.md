@@ -32,7 +32,7 @@ The other three day places, painted in the same way. Sizes are the width each is
 | `university_pillar` | 154×1024 | 0.6 m | Floor-to-ceiling timber pillar with a stepped capital and base, to hide the join between the library and gym walls. |
 | `shrine_fg_branch_summer` | 1748×865 | 3 m | Foreground: leafy maple branch hanging from the top edge. |
 | `apartment_fg` | 1463×772 | 2 m | Foreground: floor cushion with a stack of books, cut off at the bottom edge. |
-| `university_fg` | 1378×1094 | 1.5 m | Foreground: library book trolley, cut off at the bottom edge. |
+| `university_fg` | 1378×1094 | 1.5 m | Foreground: library book trolley standing on the bottom edge (its wheels touch it; nothing is cropped). |
 
 How the day pieces were made (Codex, one image each, `art/style/parts/mood_day.png` plus the wall painting each piece sits next to as the style references):
 
@@ -40,3 +40,4 @@ How the day pieces were made (Codex, one image each, `art/style/parts/mood_day.p
 - The room edges and the pillar are narrower than the tool allows, so they were painted on a 1:3 canvas with flat grey around them. The grey was removed (for the pillar, wherever it touches the canvas border, so the stepped capital and base keep their width), the room edges were cut to their ratio around the post and everything was scaled to 256 px per metre.
 - The maple branch came back on a white background on the second try (the first was a tall tuft that did not fill the canvas); the white was keyed out and the leaf colour recovered from it.
 - The hall roof and grove were painted first and the snow versions are edits of them, so the pairs swap on the same canvas.
+- Clean-up on the day pieces as on the arcade ones: alpha under 24 to 0 and over 240 to 255 as the last step, after any scaling (scaling brought the haze back on the pillar). The pillar's right edge came with a dithered dark rim, so its alpha was set to 0 or 255 around 100.
