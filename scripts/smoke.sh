@@ -6,8 +6,8 @@
 #  2. An ended save: entering the world shows the end card again.
 #  3. The night lane: from the street he goes down the lane and stands in the shrine strip.
 #  4. Down the lane and back, then east under the open bridge (Guts 2): the first-walk line plays
-#     and sets `underpass_walked`, and he ends past the bridge. A failed lane leaves him walking
-#     in the shrine strip, so this fails too.
+#     and sets `underpass_walked`, and he ends clear of the deck (X 23 to 27) on the far side.
+#     A failed lane leaves him walking in the shrine strip, so this fails too.
 # Click positions are in the 1280x720 viewport; move them if the close-up layout changes.
 set -uo pipefail
 cd "$(dirname "$0")/.."
@@ -47,9 +47,9 @@ run ended_save res://ui/ending/end_card.tscn ended \
 night=res://night/snow_area/snow_area.tscn
 run_x lane_to_shrine 185 215 "" \
   $night 150 --state="$PWD/tests/smoke/night_lane.json" --at=9,-1 --tap=interact@10
-run_x lane_back_and_under_the_bridge 24 40 underpass_walked \
-  $night 620 --state="$PWD/tests/smoke/night_lane.json" --at=9,-1 --tap=interact@10 --tap=interact@130 \
-  --hold=move_right@220-600 --talk
+run_x lane_back_and_under_the_bridge 28 40 underpass_walked \
+  $night 700 --state="$PWD/tests/smoke/night_lane.json" --at=9,-1 --tap=interact@10 --tap=interact@130 \
+  --hold=move_right@220-680 --talk
 
 rm -rf "$out"
 exit $fail
