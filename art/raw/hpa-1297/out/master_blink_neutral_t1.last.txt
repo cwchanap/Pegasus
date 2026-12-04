@@ -1,0 +1,1 @@
+I couldn’t save the generated image: the transfer failed, and the requested file is not present. I did not retry, as instructed.
