@@ -15,8 +15,8 @@ public class ShopAndWarmthTests
     [Fact]
     public void BuyingTakesMoneyOnceAndNeedsEnough()
     {
-        var s = new GameState { Money = 10000 };
-        Assert.True(s.TryBuy("down_coat", 9800));
+        var s = new GameState { Money = 8000 };
+        Assert.True(s.TryBuy("down_coat", 7800));
         Assert.Equal(200, s.Money);
         Assert.True(s.HasItem("down_coat"));
         Assert.False(s.TryBuy("down_coat", 0));

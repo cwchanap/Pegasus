@@ -135,6 +135,8 @@ monitoring = false
 script = ExtResource("4_interactable")
 Prompt = "Sleep"
 PromptHeight = 1.4
+Requires = "item:down_coat"
+LockedYarnNode = "Mission_NotNow"
 
 [node name="Shape" type="CollisionShape3D" parent="Bed"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -148,6 +150,8 @@ monitoring = false
 script = ExtResource("spot_script")
 Activity = ExtResource("act_horror_film")
 PromptHeight = 1.6
+Requires = "item:down_coat"
+LockedYarnNode = "Mission_NotNow"
 
 [node name="Shape" type="CollisionShape3D" parent="Desk"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)

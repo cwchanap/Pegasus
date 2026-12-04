@@ -50,6 +50,19 @@ public class ClockTests
     }
 
     [Fact]
+    public void ThePrologueIsTheNightBeforeDayOne()
+    {
+        var s = new GameState { Day = Clock.PrologueDay, Slot = TimeSlot.Night };
+        Assert.True(Clock.IsPrologue(s));
+        Assert.DoesNotContain("Night 0", Clock.Describe(s));
+        Assert.Equal(Clock.Date(1), Clock.Date(s)); // 3 AM on Monday 13 July
+        Clock.Wake(s);
+        Assert.Equal((1, TimeSlot.Afternoon), (s.Day, s.Slot));
+        Assert.False(Clock.IsPrologue(s));
+        Assert.Equal("Day 1 · Afternoon", Clock.Describe(s));
+    }
+
+    [Fact]
     public void DayTwoIsTuesdayFourteenthOfJuly()
     {
         var date = Clock.Date(2);

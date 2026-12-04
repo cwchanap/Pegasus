@@ -4,7 +4,7 @@ using Pegasus.Day;
 namespace Pegasus.UI;
 
 /// <summary>
-/// The daytime HUD, instanced once in every day place: header, stats, key hints,
+/// The daytime HUD, instanced once in every day place: header, goal line, stats, key hints,
 /// the interact prompt, the activity confirm panel and the shop panel. The stats and hints
 /// step aside while a panel is open, so the panel has the screen to itself.
 /// </summary>

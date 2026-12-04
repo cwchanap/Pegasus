@@ -1,0 +1,14 @@
+[remap]
+
+importer="yarnscript"
+type="Resource"
+uid="uid://diase1ks04blh"
+path="res://.godot/imported/intro.yarn-75d3c4642e00422b47d357a59f189bba.tres"
+
+[deps]
+
+source_file="res://content/dialogue/intro.yarn"
+dest_files=["res://.godot/imported/intro.yarn-75d3c4642e00422b47d357a59f189bba.tres"]
+
+[params]
+

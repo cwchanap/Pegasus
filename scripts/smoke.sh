@@ -11,6 +11,11 @@
 #  5. Kissa Mori in Japanese and in Traditional Chinese: the frame's key hint shows translated and
 #     the opening line, not translated yet (HPA-1294), falls back to English. The dev driver prints
 #     each shown label as "Text: ...".
+#  6. The prologue: he walks east in the T-shirt until the closed lane ends the night, and wakes in
+#     his room on Day 1 with the goal "Find a winter coat".
+#  7. The first shift: Work at Kissa Mori plays the story scene once and sets `first_shift`.
+#  8. The coat sale: with the pay in hand, the Winter Gear counter sells him the coat.
+#  9. The free evening: with the coat, the bed opens Night 1.
 # Click positions are in the 1280x720 viewport; move them if the close-up layout changes.
 set -uo pipefail
 cd "$(dirname "$0")/.."
@@ -70,6 +75,16 @@ for lang in ja zh_Hant; do
   case $lang in ja) next="次へ" ;; zh_Hant) next="繼續" ;; esac
   run_text "cafe_in_$lang" "$next" "The bell over the door rings as you step inside." "${cafe[@]}" --lang=$lang
 done
+
+day=res://day/locations/arcade.tscn
+run prologue_to_morning res://day/apartment/apartment.tscn "Find a winter coat" \
+  $night 1900 --state="$PWD/tests/smoke/prologue.json" --talk --hold=move_right@440-1400
+run first_shift $day first_shift \
+  $day 1500 --state="$PWD/tests/smoke/day1_afternoon.json" --at=-1.6,-0.6 --tap=interact@20 --tap=interact@50 --talk
+run coat_sale $day down_coat \
+  $day 500 --state="$PWD/tests/smoke/day1_paid.json" --at=6,-0.6 --tap=interact@20 --talk
+run evening_to_night_one $night Night \
+  res://day/apartment/apartment.tscn 400 --state="$PWD/tests/smoke/day1_evening.json" --at=-3.6,-0.6 --tap=interact@20 --talk
 
 rm -rf "$out"
 exit $fail

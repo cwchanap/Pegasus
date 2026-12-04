@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://dialogue/Conversation.cs" id="1_conv"]
 [ext_resource type="Script" path="res://addons/YarnSpinner-Godot/Runtime/DialogueRunner.cs" id="2_runner"]
@@ -6,17 +6,31 @@
 [ext_resource type="Script" path="res://ui/dialogue/DialogueBox.cs" id="4_box"]
 [ext_resource type="Resource" path="res://content/characters/aoi.tres" id="5_aoi"]
 [ext_resource type="Resource" path="res://content/characters/kenta.tres" id="6_kenta"]
+[ext_resource type="Resource" path="res://content/characters/master.tres" id="7_master"]
+[ext_resource type="Resource" path="res://content/characters/kuroda.tres" id="8_kuroda"]
+[ext_resource type="Resource" path="res://content/characters/shopkeeper.tres" id="9_shopkeeper"]
+[ext_resource type="Script" path="res://ui/dialogue/StoryStill.cs" id="10_still"]
 
 [node name="Conversation" type="CanvasLayer" node_paths=PackedStringArray("Runner")]
 layer = 20
 script = ExtResource("1_conv")
 Runner = NodePath("Runner")
-Characters = [ExtResource("5_aoi"), ExtResource("6_kenta")]
+Characters = [ExtResource("5_aoi"), ExtResource("6_kenta"), ExtResource("7_master"), ExtResource("8_kuroda"), ExtResource("9_shopkeeper")]
 
 [node name="Runner" type="Node" parent="." node_paths=PackedStringArray("dialoguePresenters")]
 script = ExtResource("2_runner")
 yarnProject = ExtResource("3_project")
 dialoguePresenters = [NodePath("../DialogueBox")]
+
+[node name="Still" type="TextureRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+script = ExtResource("10_still")
 
 [node name="DialogueBox" type="Control" parent="."]
 layout_mode = 3

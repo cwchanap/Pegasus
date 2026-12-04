@@ -1,7 +1,7 @@
 title: Aoi_Hangout1
 ---
-Aoi: Oh, a visitor. Most people only come here at New Year. #line:Aoi_Hangout1-1
-Aoi: I'm writing up the lantern festival for the folklore club. Nobody else signed up, so I am the whole club. #mood:smile #line:Aoi_Hangout1-2
+Aoi: You came! The new one from Kissa Mori. Most people only come up here at New Year. #mood:smile #line:Aoi_Hangout1-1
+Aoi: I'm writing up the lantern festival for the club. Still the whole club, in case you wondered. #line:Aoi_Hangout1-2
 Aoi: They light the lanterns from the gate inward, one each night of the festival. The order never changes. #line:Aoi_Hangout1-3
 <<flag clue_lantern_order>>
 -> What's so special about the order? #line:Aoi_Hangout1-4

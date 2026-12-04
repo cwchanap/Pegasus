@@ -9,3 +9,5 @@ Title = "Part-time job at Kissa Mori"
 Verb = "Work"
 Outcome = "Coffee, dishes, and a regular who never smiles."
 Money = 5000
+StoryScene = "Kissa_FirstShift"
+StoryFlag = "first_shift"

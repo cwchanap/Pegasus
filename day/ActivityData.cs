@@ -10,6 +10,8 @@ namespace Pegasus.Day;
 /// offers it, and the place's LocationData lists it for the city map.
 /// A hangout names a character (With) and a Yarn scene: it plays node
 /// "{YarnScene}{level}" for bond levels 1 to 3, then "{YarnScene}Again".
+/// A story scene plays before the time passes until it sets its flag: the first shift at
+/// Kissa Mori is the normal Work, played once as the intro's beat.
 /// </summary>
 [GlobalClass]
 public partial class ActivityData : Resource
@@ -34,6 +36,11 @@ public partial class ActivityData : Resource
     /// <summary>Yarn node prefix, e.g. "Aoi_Hangout".</summary>
     [Export] public string YarnScene { get; set; } = "";
 
+    [ExportGroup("Story")]
+    /// <summary>Yarn node played instead of any other scene until <see cref="StoryFlag"/> is set (the node sets it).</summary>
+    [Export] public string StoryScene { get; set; } = "";
+    [Export] public string StoryFlag { get; set; } = "";
+
     public Gains Gains => new(Knowledge, Guts, Fitness, Money, With?.Id ?? "", Bond);
 
     public string Describe(GameState s) => Gains.Describe(s, With?.DisplayName);
@@ -41,8 +48,12 @@ public partial class ActivityData : Resource
     /// <summary>The Yarn node to play now, or "" for a plain activity.</summary>
     public string SceneFor(GameState s)
     {
+        if (IsStory(s)) return StoryScene;
         if (YarnScene == "") return "";
         var level = (With == null ? 0 : s.GetBond(With.Id)) + 1;
         return level <= GameState.MaxBond ? $"{YarnScene}{level}" : $"{YarnScene}Again";
     }
+
+    /// <summary>The story scene is still to come.</summary>
+    public bool IsStory(GameState s) => StoryScene != "" && !s.HasFlag(StoryFlag);
 }

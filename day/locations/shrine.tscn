@@ -222,6 +222,8 @@ monitoring = false
 script = ExtResource("spot_script")
 Activity = ExtResource("act_hangout_aoi")
 PromptHeight = 2.0
+Requires = "item:down_coat"
+LockedYarnNode = "Mission_NotNow"
 
 [node name="Shape" type="CollisionShape3D" parent="HangOutAoi"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)

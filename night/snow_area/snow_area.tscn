@@ -191,6 +191,9 @@ size = Vector3(1.6, 1.2, 3.2)
 [sub_resource type="BoxShape3D" id="walk_box"]
 size = Vector3(2.4, 2, 3)
 
+[sub_resource type="BoxShape3D" id="lane_mouth"]
+size = Vector3(5, 2, 3)
+
 [sub_resource type="BoxMesh" id="tunnel_dark"]
 material = SubResource("dark_mat")
 size = Vector3(4, 2.23, 4.05)
@@ -211,11 +214,13 @@ height = 0.07
 radial_segments = 6
 rings = 3
 
-[node name="SnowArea" type="Node3D" node_paths=PackedStringArray("HomeDoor", "Hud", "BikeLight")]
+[node name="SnowArea" type="Node3D" node_paths=PackedStringArray("HomeDoor", "Hud", "BikeLight", "Lane", "LaneMouth")]
 script = ExtResource("snow")
 HomeDoor = NodePath("HomeDoor")
 Hud = NodePath("Hud")
 BikeLight = NodePath("Player/BikeLight")
+Lane = NodePath("Lane")
+LaneMouth = NodePath("LaneMouth")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("env")
@@ -957,6 +962,16 @@ CameraLimits = Vector2(191.4, 208.6)
 [node name="Shape" type="CollisionShape3D" parent="Lane"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 shape = SubResource("spot")
+
+[node name="LaneMouth" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -0.5)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="Shape" type="CollisionShape3D" parent="LaneMouth"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("lane_mouth")
 
 [node name="LaneBack" type="Area3D" parent="." node_paths=PackedStringArray("To")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 190.8, 0, -0.5)
