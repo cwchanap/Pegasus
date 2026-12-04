@@ -66,7 +66,7 @@ public partial class Player : CharacterBody3D
         Velocity = Vector3.Zero;
         ResetPhysicsInterpolation();
         Interactor?.Clear();
-        foreach (var particles in FindChildren("*", nameof(CpuParticles3D), true, false).OfType<CpuParticles3D>()) particles.Restart();
+        foreach (var particles in FindChildren("*", "", true, false).OfType<CpuParticles3D>()) particles.Restart();
     }
 
     public override void _PhysicsProcess(double delta)
