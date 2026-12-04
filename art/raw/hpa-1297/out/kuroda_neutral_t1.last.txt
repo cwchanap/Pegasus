@@ -1,0 +1,1 @@
+I couldn’t save the generated image: the shell rejected the image data as too large. The requested PNG is missing, and I did not retry.
