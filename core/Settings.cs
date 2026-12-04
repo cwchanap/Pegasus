@@ -3,7 +3,7 @@ using Godot;
 namespace Pegasus.Core;
 
 /// <summary>
-/// Player settings: volumes and fullscreen. Kept in user://settings.cfg, apart from the save,
+/// Player settings: volumes, fullscreen and the language. Kept in user://settings.cfg, apart from the save,
 /// so they survive a new game. Loaded and applied at boot (by <see cref="AudioService"/>);
 /// every change applies at once; <see cref="Save"/> writes them (the settings panel calls it
 /// when a drag ends or the panel closes, not on every slider tick).
@@ -14,11 +14,22 @@ public static class Settings
     public static readonly string[] Buses = { "Master", "Music", "SFX" };
 
     private static readonly ConfigFile File = new();
+    private static string? _language;
 
     /// <summary>Volume of a bus, 0 to 1.</summary>
     public static float Volume(string bus) => (float)File.GetValue("volume", bus, 0.8f);
 
     public static bool Fullscreen => (bool)File.GetValue("display", "fullscreen", false);
+
+    /// <summary>One of <see cref="Core.Language.All"/>; until one is picked, the system's.</summary>
+    public static string Language => (string)File.GetValue("display", "language", Core.Language.FromSystem());
+
+    public static void SetLanguage(string code)
+    {
+        File.SetValue("display", "language", code);
+        Apply();
+        Save();
+    }
 
     public static void SetVolume(string bus, float value)
     {
@@ -43,6 +54,7 @@ public static class Settings
 
     private static void Apply()
     {
+        if (_language != Language) Core.Language.Use(_language = Language); // a slider tick leaves it be
         foreach (var bus in Buses)
         {
             var index = AudioServer.GetBusIndex(bus);

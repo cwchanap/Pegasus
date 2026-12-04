@@ -29,6 +29,7 @@ SolvedFlag = "cafe_fire_lit"
 Music = 4
 
 [node name="Counter" type="Control" parent="."]
+metadata/title = "Counter"
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -85,6 +86,7 @@ Label = "Charcoal sack"
 YarnNode = "Cafe_Charcoal"
 
 [node name="Stove" type="Control" parent="."]
+metadata/title = "Stove"
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -389,6 +391,7 @@ Label = "Armchair"
 YarnNode = "Cafe_Armchair"
 
 [node name="Door" type="Control" parent="."]
+metadata/title = "Door"
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -436,6 +439,7 @@ Label = "Front door"
 YarnNode = "Cafe_Door"
 
 [node name="Booth" type="Control" parent="."]
+metadata/title = "Booth"
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

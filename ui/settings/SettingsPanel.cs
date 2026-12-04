@@ -3,7 +3,7 @@ using Pegasus.Core;
 
 namespace Pegasus.UI;
 
-/// <summary>Volumes and fullscreen, shared by the title screen and the menu's System page.
+/// <summary>Volumes, the language and fullscreen, shared by the title screen and the menu's System page.
 /// Each row is named for its audio bus. Changes apply at once (core/Settings) and are written
 /// when a drag ends or the panel is hidden or freed.</summary>
 public partial class SettingsPanel : VBoxContainer
@@ -22,6 +22,19 @@ public partial class SettingsPanel : VBoxContainer
             slider.FocusEntered += () => label.ThemeTypeVariation = "BodyTextOn";
             slider.FocusExited += () => label.ThemeTypeVariation = "BodyText";
         }
+        // The language row: left and right (or a press) step through the languages, each named in its own script.
+        var picker = GetNode<Button>("%Picker");
+        var pickerLabel = GetNode<Label>("Language/Label");
+        picker.Pressed += () => StepLanguage(1);
+        picker.GuiInput += e =>
+        {
+            var step = e.IsActionPressed("ui_left") ? -1 : e.IsActionPressed("ui_right") ? 1 : 0;
+            if (step == 0) return;
+            picker.AcceptEvent();
+            StepLanguage(step);
+        };
+        picker.FocusEntered += () => pickerLabel.ThemeTypeVariation = "BodyTextOn";
+        picker.FocusExited += () => pickerLabel.ThemeTypeVariation = "BodyText";
         var fullscreen = GetNode<Button>("%Fullscreen");
         fullscreen.Toggled += on =>
         {
@@ -42,8 +55,17 @@ public partial class SettingsPanel : VBoxContainer
         else if (what == NotificationExitTree) Settings.Save();
     }
 
+    private void StepLanguage(int step)
+    {
+        var all = Language.All;
+        var at = System.Array.FindIndex(all, l => l.Code == Settings.Language);
+        Settings.SetLanguage(all[(at + step + all.Length) % all.Length].Code);
+        Refresh(); // scene text follows the switch by itself; this panel's own code-set text does not
+    }
+
     private void Refresh()
     {
+        GetNode<Label>("%Name").Text = Language.Name(Settings.Language);
         foreach (var bus in Settings.Buses)
             GetNode<HSlider>($"{bus}/Slider").SetValueNoSignal(Settings.Volume(bus));
         var fullscreen = GetNode<Button>("%Fullscreen");
@@ -51,5 +73,6 @@ public partial class SettingsPanel : VBoxContainer
         ShowFullscreen(fullscreen);
     }
 
-    private static void ShowFullscreen(Button button) => button.Text = $"Fullscreen: {(button.ButtonPressed ? "On" : "Off")}";
+    private static void ShowFullscreen(Button button) =>
+        button.Text = button.ButtonPressed ? L10n.Tr("Fullscreen: On") : L10n.Tr("Fullscreen: Off");
 }

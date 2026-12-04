@@ -38,7 +38,7 @@ public partial class Toast : CanvasLayer
 
     public override void _ExitTree() => Game.SaveFailed -= WarnSaveFailed;
 
-    private static void WarnSaveFailed() => Show("Couldn't save. Progress since the last save isn't kept.");
+    private static void WarnSaveFailed() => Show(L10n.Tr("Couldn't save. Progress since the last save isn't kept."));
 
     private void Enqueue(string text)
     {

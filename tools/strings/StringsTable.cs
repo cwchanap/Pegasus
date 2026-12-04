@@ -24,7 +24,7 @@ public static class StringsTable
 
     /// <summary>Scene and resource properties that hold text the player reads.</summary>
     public static readonly string[] Properties =
-        { "text", "tooltip_text", "placeholder_text", "Prompt", "Label", "Title", "Spot", "DisplayName", "Subtitle", "Description", "Text", "Verb", "Outcome", "Blurb" };
+        { "text", "tooltip_text", "placeholder_text", "Prompt", "Label", "Title", "Spot", "DisplayName", "Subtitle", "Description", "Text", "Verb", "Outcome", "Blurb", "metadata/title" };
 
     private static readonly string[] SkippedDirs = { "addons", ".godot", ".git", "tests", "tools", "bin", "obj", "dev", "sandbox" };
     private const string SkippedYarn = "sandbox.yarn";
@@ -114,7 +114,8 @@ public static class StringsTable
             .Where(f => !f.Split('/').Any(SkippedDirs.Contains) && Path.GetFileName(f) != SkippedYarn)
             .OrderBy(f => f, StringComparer.Ordinal);
 
-    private static bool HasWords(string s) => s.Any(char.IsLetter);
+    /// <summary>Words or a template ("{0}/{1}"); a bare key name or number is the same in every language.</summary>
+    private static bool HasWords(string s) => s.Any(char.IsLetter) || Regex.IsMatch(s, @"\{\d+\}");
 
     /// <summary>Every string the game shows, in table order (interface first, Yarn lines last), each key once.</summary>
     public static List<Source> Sources(string root)
@@ -143,7 +144,8 @@ public static class StringsTable
         // A key seen in the interface anywhere is interface text, even if a story file shares it.
         var ui = found.Where(s => !s.Story).Select(s => s.Key).ToHashSet();
         return found.Where(s => HasWords(s.English)).GroupBy(s => s.Key)
-            .Select(g => g.First() with { Story = !ui.Contains(g.Key) }).ToList();
+            .Select(g => g.First() with { Story = !ui.Contains(g.Key) })
+            .OrderBy(s => s.Story).ToList(); // the interface first, then content, then Yarn lines
     }
 
     /// <summary>Unescapes a quoted string as Godot resources and C# write it.</summary>

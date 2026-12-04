@@ -1,4 +1,3 @@
-using System.Globalization;
 using System.Linq;
 using Godot;
 using Pegasus.Core;
@@ -34,7 +33,7 @@ public partial class Menu : CanvasLayer
         {
             if (!_noted) return;
             _noted = false;
-            Toast.Show("Notebook updated");
+            Toast.Show(L10n.Tr("Notebook updated"));
             AudioService.PlaySfx(Sfx.Notebook);
         };
         GetNode<Button>("%Resume").Pressed += Close;
@@ -91,11 +90,11 @@ public partial class Menu : CanvasLayer
         _system = system;
         GetNode<Control>("%Columns").Visible = !system;
         GetNode<Control>("%System").Visible = system;
-        GetNode<Label>("%TabHint").Text = system ? "Status" : "Close";
-        GetNode<Label>("%EscHint").Text = system ? "Resume" : "Pause and settings";
+        GetNode<Label>("%TabHint").Text = system ? L10n.Tr("Status") : L10n.Tr("Close");
+        GetNode<Label>("%EscHint").Text = system ? L10n.Tr("Resume") : L10n.Tr("Pause and settings");
         GetNode<Label>("%QuitNote").Text = Game.State.Slot == TimeSlot.Night
-            ? "Tonight's progress is lost. You'll start again at 3 AM."
-            : "Today's progress is lost. You'll start the day again.";
+            ? L10n.Tr("Tonight's progress is lost. You'll start again at 3 AM.")
+            : L10n.Tr("Today's progress is lost. You'll start the day again.");
         if (system) GetNode<Button>("%Resume").GrabFocus();
         else
         {
@@ -120,10 +119,10 @@ public partial class Menu : CanvasLayer
     {
         var s = Game.State;
         GetNode<Label>("%Title").Text = Clock.Describe(s);
-        GetNode<Label>("%Date").Text = Clock.Date(s).ToString("dddd, MMMM d", CultureInfo.InvariantCulture);
+        GetNode<Label>("%Date").Text = Clock.Long(Clock.Date(s));
         GetNode<Label>("%Warmth").Text = Items.MaxWarmth().ToString();
         var why = Warmth.Describe(s, Items.WarmthOf);
-        GetNode<Label>("%WarmthWhy").Text = why == "" ? "No winter gear yet" : why;
+        GetNode<Label>("%WarmthWhy").Text = why == "" ? L10n.Tr("No winter gear yet") : why;
         BuildBonds(s);
         BuildItems(s);
         GetNode<Notebook>("%Notes").Rebuild();
@@ -137,8 +136,8 @@ public partial class Menu : CanvasLayer
             var row = new HBoxContainer();
             var names = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
             names.AddThemeConstantOverride("separation", 0);
-            names.AddChild(new Label { Text = who.DisplayName, ThemeTypeVariation = "BodyText" });
-            names.AddChild(new Label { Text = who.Subtitle, ThemeTypeVariation = "MenuMuted" });
+            names.AddChild(new Label { Text = L10n.Tr(who.DisplayName), ThemeTypeVariation = "BodyText" });
+            names.AddChild(new Label { Text = L10n.Tr(who.Subtitle), ThemeTypeVariation = "MenuMuted" });
             row.AddChild(names);
             var bond = s.GetBond(who.Id);
             row.AddChild(new Label
@@ -170,10 +169,10 @@ public partial class Menu : CanvasLayer
 
     private void ShowDetail(ItemData? item)
     {
-        GetNode<Label>("%DetailName").Text = item?.DisplayName ?? "Empty pockets";
+        GetNode<Label>("%DetailName").Text = item == null ? L10n.Tr("Empty pockets") : L10n.Tr(item.DisplayName);
         GetNode<Label>("%Worn").Visible = item is { Warmth: > 0 };
-        GetNode<Label>("%Worn").Text = $"WORN AT NIGHT · WARMTH +{item?.Warmth}";
-        GetNode<Label>("%DetailText").Text = item?.Description ?? "Things you buy or are given show up here.";
+        GetNode<Label>("%Worn").Text = L10n.Tr("WORN AT NIGHT · WARMTH +{0}", item?.Warmth ?? 0);
+        GetNode<Label>("%DetailText").Text = item == null ? L10n.Tr("Things you buy or are given show up here.") : L10n.Tr(item.Description);
     }
 
     private static T Clear<T>(T container) where T : Node

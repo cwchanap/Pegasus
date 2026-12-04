@@ -27,7 +27,7 @@ public partial class CityMap : Control
     {
         AudioService.PlayMusic(Music);
         AudioService.PlayAmbience(Ambience);
-        GetNode<DayHeader>("Header").Place = "City map";
+        GetNode<DayHeader>("Header").Place = L10n.Key("City map");
         foreach (var location in Locations) AddMarker(location);
         GetNode<Button>("%Go").Pressed += () => { if (_selected != null) Travel(_selected); };
         var start = _markers.FirstOrDefault(m => m.Value.Id == DayLocation.Here).Key ?? _markers.Keys.First();
@@ -54,9 +54,9 @@ public partial class CityMap : Control
     private void Select(LocationData location)
     {
         _selected = location;
-        GetNode<Label>("%Title").Text = location.DisplayName;
-        GetNode<Label>("%Blurb").Text = location.Blurb;
-        GetNode<Label>("%GoText").Text = location.Id == DayLocation.Here ? "Go back" : "Go there";
+        GetNode<Label>("%Title").Text = L10n.Tr(location.DisplayName);
+        GetNode<Label>("%Blurb").Text = L10n.Tr(location.Blurb);
+        GetNode<Label>("%GoText").Text = location.Id == DayLocation.Here ? L10n.Tr("Go back") : L10n.Tr("Go there");
         ListActivities(location);
         foreach (var (button, data) in _markers)
             button.ThemeTypeVariation = data == location ? "MapMarkerSelected" : "MapMarker";
@@ -72,16 +72,16 @@ public partial class CityMap : Control
         {
             var person = activity.With;
             if (!slotsLeft)
-                list.AddChild(Row("NO SLOTS LEFT", "TagSlate", person?.DisplayName ?? activity.Title,
-                    "Come back tomorrow", "MutedLabel"));
+                list.AddChild(Row(L10n.Tr("NO SLOTS LEFT"), "TagSlate", L10n.Tr(person?.DisplayName ?? activity.Title),
+                    L10n.Tr("Come back tomorrow"), "MutedLabel"));
             else list.AddChild(person == null
-                ? Row("1 SLOT", "TagOrange", activity.Title, activity.Describe(Game.State))
-                : Row("HERE TODAY", "TagPurple", person.DisplayName,
-                    $"Hang out · spends a slot · Bond {Game.State.GetBond(person.Id)} of {GameState.MaxBond}"));
+                ? Row(L10n.Tr("1 SLOT"), "TagOrange", L10n.Tr(activity.Title), activity.Describe(Game.State))
+                : Row(L10n.Tr("HERE TODAY"), "TagPurple", L10n.Tr(person.DisplayName),
+                    L10n.Tr("Hang out · spends a slot · Bond {0} of {1}", Game.State.GetBond(person.Id), GameState.MaxBond)));
         }
         foreach (var shop in location.Shops)
-            list.AddChild(Row("FREE", "TagTeal", shop.Title,
-                string.Join(" · ", shop.Stock.Select(i => $"{i.DisplayName} {Format.Yen(i.Price)}"))));
+            list.AddChild(Row(L10n.Tr("FREE"), "TagTeal", L10n.Tr(shop.Title),
+                string.Join(" · ", shop.Stock.Select(i => $"{L10n.Tr(i.DisplayName)} {Format.Yen(i.Price)}"))));
     }
 
     private static VBoxContainer Row(string tag, string tagStyle, string title, string detail, string titleStyle = "DarkTitle")
@@ -114,7 +114,7 @@ public partial class CityMap : Control
 
         var name = new Label
         {
-            Text = location.DisplayName,
+            Text = L10n.Tr(location.DisplayName),
             ThemeTypeVariation = "TagNavy",
             HorizontalAlignment = HorizontalAlignment.Center,
             Position = location.MapPosition + new Vector2(-70, 32),
@@ -125,7 +125,7 @@ public partial class CityMap : Control
         {
             var here = new Label
             {
-                Text = "YOU ARE HERE",
+                Text = L10n.Tr("YOU ARE HERE"),
                 ThemeTypeVariation = "TagTeal",
                 HorizontalAlignment = HorizontalAlignment.Center,
                 Position = location.MapPosition + new Vector2(-60, -62),

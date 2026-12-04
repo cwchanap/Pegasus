@@ -1,4 +1,5 @@
 using Godot;
+using Pegasus.Core;
 using Pegasus.World;
 
 namespace Pegasus.Day;
@@ -8,5 +9,5 @@ public partial class ShopSpot : Interactable
 {
     [Export] public ShopData? Shop { get; set; }
 
-    public override void _Ready() => Prompt = "Browse";
+    public override void _Ready() => Prompt = L10n.Key("Browse");
 }

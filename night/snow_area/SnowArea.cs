@@ -54,7 +54,7 @@ public partial class SnowArea : Node3D
     {
         if (Game.State.HasFlag(Flags.NightSeen)) return;
         Game.State.SetFlag(Flags.NightSeen);
-        Conversation.Start("Night_First", () => Toast.Show("The cold drains Warmth, even standing still"));
+        Conversation.Start("Night_First", () => Toast.Show(L10n.Tr("The cold drains Warmth, even standing still")));
     }
 
     public override void _Process(double delta)
@@ -73,7 +73,7 @@ public partial class SnowArea : Node3D
         {
             Game.State.SetFlag(Flags.WhitedOut);
             AudioService.PlaySfx(Sfx.Whiteout);
-            End("Too cold. Everything goes white.");
+            End(L10n.Tr("Too cold. Everything goes white."));
         }
     }
 

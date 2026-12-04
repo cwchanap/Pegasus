@@ -1,4 +1,178 @@
 keys,_en,ja,zh_Hant
+" and "," and ",、,、
+" or "," or ",または,或
+3:00 AM,3:00 AM,午前3時,凌晨3點
+Night {0},Night {0},{0}日目の夜,第{0}夜
+Day {0} · Late evening,Day {0} · Late evening,{0}日目・夜更け,第{0}天・深夜
+Day {0} · Evening,Day {0} · Evening,{0}日目・夕方,第{0}天・傍晚
+Day {0} · Afternoon,Day {0} · Afternoon,{0}日目・午後,第{0}天・下午
+Sunday,Sunday,日曜日,星期日
+Monday,Monday,月曜日,星期一
+Tuesday,Tuesday,火曜日,星期二
+Wednesday,Wednesday,水曜日,星期三
+Thursday,Thursday,木曜日,星期四
+Friday,Friday,金曜日,星期五
+Saturday,Saturday,土曜日,星期六
+SUN,SUN,日,週日
+MON,MON,月,週一
+TUE,TUE,火,週二
+WED,WED,水,週三
+THU,THU,木,週四
+FRI,FRI,金,週五
+SAT,SAT,土,週六
+January,January,1月,1月
+February,February,2月,2月
+March,March,3月,3月
+April,April,4月,4月
+May,May,5月,5月
+June,June,6月,6月
+July,July,7月,7月
+August,August,8月,8月
+September,September,9月,9月
+October,October,10月,10月
+November,November,11月,11月
+December,December,12月,12月
+{0}/{1},{0}/{1},{0}/{1},{0}/{1}
+"{0}, {1} {2}","{0}, {1} {2}",{1}{2}日（{0}）,{1}{2}日（{0}）
+Money {0},Money {0},所持金 {0},金錢 {0}
+{0} (max),{0} (max),{0}（最大）,{0}（已滿）
+Bond,Bond,絆,羈絆
+Bond with {0},Bond with {0},{0}との絆,與{0}的羈絆
+Nothing,Nothing,なし,無
+Knowledge,Knowledge,知識,知識
+Guts,Guts,度胸,膽量
+Fitness,Fitness,体力,體力
+Not now,Not now,今はやめる,現在不要
+Browse,Browse,見る,逛逛
+WASD or the arrow keys to walk,WASD or the arrow keys to walk,WASD か矢印キーで歩く,WASD 或方向鍵移動
+"E or Space to look, talk and use","E or Space to look, talk and use",E かスペースで調べる・話す・使う,E 或空白鍵查看、交談、使用
+It's too early to sleep.,It's too early to sleep.,寝るにはまだ早い。,現在睡覺還太早。
+City map,City map,街の地図,城市地圖
+Go back,Go back,戻る,回去
+Go there,Go there,行く,前往
+NO SLOTS LEFT,NO SLOTS LEFT,空き時間なし,沒有空檔
+Come back tomorrow,Come back tomorrow,また明日,明天再來
+1 SLOT,1 SLOT,1コマ,1個時段
+HERE TODAY,HERE TODAY,今日はここに,今天在這裡
+Hang out · spends a slot · Bond {0} of {1},Hang out · spends a slot · Bond {0} of {1},一緒に過ごす・1コマ使う・絆 {0}/{1},一起消磨時間・花一個時段・羈絆 {0}/{1}
+FREE,FREE,無料,免費
+YOU ARE HERE,YOU ARE HERE,現在地,目前位置
+"The cold drains Warmth, even standing still","The cold drains Warmth, even standing still",寒さで体温が減っていく。立ち止まっていても,寒冷會消耗體溫，站著不動也一樣
+Too cold. Everything goes white.,Too cold. Everything goes white.,寒すぎる。すべてが白くなる。,太冷了。眼前一片白。
+"Pick an item, then a hotspot.","Pick an item, then a hotspot.",アイテムを選んで、使う場所へ。,先選道具，再選要用的地方。
+Use it on a hotspot or an item.,Use it on a hotspot or an item.,調べる場所かアイテムに使う。,用在某個地方或道具上。
+Couldn't save. Progress since the last save isn't kept.,Couldn't save. Progress since the last save isn't kept.,セーブできなかった。前回のセーブ以降の進行は残らない。,無法存檔。上次存檔後的進度不會保留。
+Next,Next,次へ,繼續
+Choose,Choose,選ぶ,選擇
+Close,Close,閉じる,關閉
+{0} {1} of {2},{0} {1} of {2},{0} {1}/{2},{0} {1}/{2}
+You found your way out of the cold in {0} day.,You found your way out of the cold in {0} day.,{0}日で寒さから抜け出した。,你在{0}天內走出了寒冷。
+You found your way out of the cold in {0} days.,You found your way out of the cold in {0} days.,{0}日で寒さから抜け出した。,你在{0}天內走出了寒冷。
+It's late. Nothing left today but sleep.,It's late. Nothing left today but sleep.,もう遅い。今日はもう寝るだけだ。,已經很晚了。今天只剩下睡覺。
+Afternoon slot,Afternoon slot,午後,下午
+Evening slot,Evening slot,夕方,傍晚
+AFTERNOON,AFTERNOON,午後,下午
+EVENING,EVENING,夕方,傍晚
+Bought: {0},Bought: {0},購入：{0},已購買：{0}
+WARMTH +{0},WARMTH +{0},体温 +{0},體溫 +{0}
+Owned,Owned,所持済み,已擁有
+Need {0},Need {0},{0} 必要,需要 {0}
+Notebook updated,Notebook updated,手帳を更新した,筆記已更新
+Status,Status,ステータス,狀態
+Resume,Resume,再開,繼續
+Pause and settings,Pause and settings,ポーズと設定,暫停與設定
+Tonight's progress is lost. You'll start again at 3 AM.,Tonight's progress is lost. You'll start again at 3 AM.,今夜の進行は失われる。午前3時からやり直しになる。,今晚的進度會消失。將從凌晨3點重新開始。
+Today's progress is lost. You'll start the day again.,Today's progress is lost. You'll start the day again.,今日の進行は失われる。この日の始めからやり直しになる。,今天的進度會消失。將從這天開始重來。
+No winter gear yet,No winter gear yet,防寒具はまだない,還沒有禦寒裝備
+Empty pockets,Empty pockets,ポケットは空っぽ,口袋空空的
+WORN AT NIGHT · WARMTH +{0},WORN AT NIGHT · WARMTH +{0},夜に着る・体温 +{0},夜晚穿著・體溫 +{0}
+Things you buy or are given show up here.,Things you buy or are given show up here.,買った物やもらった物はここに入る。,買到或收到的東西會出現在這裡。
+Fullscreen: On,Fullscreen: On,フルスクリーン：オン,全螢幕：開
+Fullscreen: Off,Fullscreen: Off,フルスクリーン：オフ,全螢幕：關
+Examine,Examine,調べる,查看
+Newspaper,Newspaper,新聞,報紙
+Shrine,Shrine,神社,神社
+Sleep,Sleep,寝る,睡覺
+Go out,Go out,出かける,出門
+SELECTED,SELECTED,選択中,已選擇
+Moving between places is free. Activities spend a slot.,Moving between places is free. Activities spend a slot.,移動は自由。行動すると1コマ使う。,移動不花時間。活動會花一個時段。
+Leave,Leave,出る,離開
+Look at the lanterns,Look at the lanterns,灯籠を見る,看石燈籠
+Library & gym,Library & gym,図書館とジム,圖書館與健身房
+Go back to bed,Go back to bed,ベッドに戻る,回床上睡
+Look ahead,Look ahead,先を見る,往前看
+Look at the lecture hall,Look at the lecture hall,講堂を見る,看講堂
+Go down the lane,Go down the lane,小道を進む,走進小巷
+Back to the street,Back to the street,通りに戻る,回到街上
+Enter the hall,Enter the hall,拝殿に入る,進入拜殿
+Look into the underpass,Look into the underpass,ガード下をのぞく,往地下道裡看
+Listen,Listen,耳をすます,傾聽
+Go inside,Go inside,中に入る,進去
+Kissa Mori,Kissa Mori,喫茶モリ,森咖啡館
+Counter,Counter,カウンター,吧台
+Menu board,Menu board,メニューボード,菜單板
+Coffee siphon,Coffee siphon,コーヒーサイフォン,虹吸咖啡壺
+Till,Till,レジ,收銀機
+Charcoal sack,Charcoal sack,炭の袋,木炭袋
+Stove,Stove,ストーブ,暖爐
+Dial,Dial,ダイヤル,轉盤
+Brass plate,Brass plate,真鍮の板,黃銅板
+Firebox,Firebox,火室,爐膛
+Armchair,Armchair,ひじ掛け椅子,扶手椅
+Door,Door,扉,門口
+Window,Window,窓,窗戶
+Bell,Bell,ドアベル,門鈴
+Front door,Front door,入口の扉,大門
+Booth,Booth,ボックス席,卡座
+Photo,Photo,写真,照片
+Step back,Step back,離れる,退後
+Notebook,Notebook,手帳,筆記
+Using,Using,使用中,使用中
+WARMTH PAUSED,WARMTH PAUSED,体温は減らない,體溫暫停
+Lantern path,Lantern path,灯籠の参道,石燈籠參道
+Stone lantern,Stone lantern,石灯籠,石燈籠
+Offering box,Offering box,賽銭箱,香油錢箱
+Main hall,Main hall,拝殿,拜殿
+Carved sign,Carved sign,刻まれた印,刻著的符號
+GATE,GATE,門,門
+COLD,COLD,寒さ,寒冷
+SLEEP,SLEEP,眠り,沉睡
+FIRE,FIRE,火,火
+WAKE,WAKE,目覚め,喚醒
+To be continued,To be continued,つづく,未完待續
+Back to title,Back to title,タイトルへ,回到標題
+SPENDS,SPENDS,使う,花費
+GAIN,GAIN,得る,獲得
+Menu,Menu,メニュー,選單
+You can't feel your fingers. Not long now.,You can't feel your fingers. Not long now.,指の感覚がない。もう長くはもたない。,手指已經沒有感覺了。撐不了多久。
+WARMTH,WARMTH,体温,體溫
+YOU HAVE,YOU HAVE,所持金,持有
+Buy,Buy,買う,購買
+STATUS,STATUS,ステータス,狀態
+Warmth,Warmth,体温,體溫
+BONDS,BONDS,絆,羈絆
+ITEMS,ITEMS,アイテム,道具
+PAUSED,PAUSED,ポーズ中,已暫停
+Quit to title,Quit to title,タイトルに戻る,回到標題
+NOTEBOOK,NOTEBOOK,手帳,筆記
+What you find is written here.,What you find is written here.,見つけたことはここに書き留められる。,你發現的事會記在這裡。
+SETTINGS,SETTINGS,設定,設定
+Volume,Volume,全体音量,總音量
+Music,Music,音楽,音樂
+Sound effects,Sound effects,効果音,音效
+Language,Language,言語,語言
+Summer in Osaka. Snow at three in the morning.,Summer in Osaka. Snow at three in the morning.,大阪の夏。午前三時に、雪。,大阪的夏天。凌晨三點，下雪。
+Continue,Continue,つづきから,繼續遊戲
+New game,New game,はじめから,新遊戲
+Settings,Settings,設定,設定
+Quit,Quit,終了,離開
+Start over? Your saved game will be replaced.,Start over? Your saved game will be replaced.,はじめからにする？ セーブデータは上書きされる。,要重新開始嗎？存檔會被覆蓋。
+Start over,Start over,はじめから,重新開始
+Cancel,Cancel,キャンセル,取消
+Back,Back,戻る,返回
+Talk,Talk,話す,交談
+You fell asleep in the cold.,You fell asleep in the cold.,寒さの中で眠ってしまった。,你在寒冷中睡著了。
+You wake to cicadas. It's summer again.,You wake to cicadas. It's summer again.,蝉の声で目が覚める。また夏だ。,你在蟬鳴中醒來。又是夏天了。
 Hang out with Aoi,Hang out with Aoi,,
 Hang out,Hang out,,
 The hours slip away under the shrine trees.,The hours slip away under the shrine trees.,,
@@ -64,132 +238,15 @@ Kindling,Kindling,,
 "Charcoal twisted up in newspaper. The paper should catch, and the charcoal after it.","Charcoal twisted up in newspaper. The paper should catch, and the charcoal after it.",,
 Matchbox,Matchbox,,
 "Found in the shrine's offering box under the snow. Dry, somehow. Plenty of matches left.","Found in the shrine's offering box under the snow. Dry, somehow. Plenty of matches left.",,
-Newspaper,Newspaper,,
 From the booth at Kissa Mori. The date is torn off. Dry enough to burn.,From the booth at Kissa Mori. The date is torn off. Dry enough to burn.,,
 Apartment,Apartment,,
 "Your one-room flat. The bed is here, and the window that shows the snow.","Your one-room flat. The bed is here, and the window that shows the snow.",,
 Shopping arcade,Shopping arcade,,
 A covered street of small shops. Someone is always hiring.,A covered street of small shops. Someone is always hiring.,,
-Shrine,Shrine,,
 "A quiet neighbourhood shrine by the river, five stone lanterns along the path.","A quiet neighbourhood shrine by the river, five stone lanterns along the path.",,
 University,University,,
 Lectures are out for summer. The library and the gym stay open.,Lectures are out for summer. The library and the gym stay open.,,
 Winter gear shop,Winter gear shop,,
-Sleep,Sleep,,
-Go out,Go out,,
-SELECTED,SELECTED,,
-Place,Place,,
-Blurb,Blurb,,
-E,E,,
-Go there,Go there,,
-Moving between places is free. Activities spend a slot.,Moving between places is free. Activities spend a slot.,,
-Leave,Leave,,
-Look at the lanterns,Look at the lanterns,,
-Library & gym,Library & gym,,
-Go back to bed,Go back to bed,,
-Look ahead,Look ahead,,
-Look at the lecture hall,Look at the lecture hall,,
-Go down the lane,Go down the lane,,
-Back to the street,Back to the street,,
-Enter the hall,Enter the hall,,
-Look into the underpass,Look into the underpass,,
-Listen,Listen,,
-Go inside,Go inside,,
-Kissa Mori,Kissa Mori,,
-Menu board,Menu board,,
-Coffee siphon,Coffee siphon,,
-Till,Till,,
-Charcoal sack,Charcoal sack,,
-Dial,Dial,,
-Brass plate,Brass plate,,
-Firebox,Firebox,,
-Armchair,Armchair,,
-Window,Window,,
-Bell,Bell,,
-Front door,Front door,,
-Photo,Photo,,
-Esc,Esc,,
-Step back,Step back,,
-Tab,Tab,,
-Notebook,Notebook,,
-SHRINE · LANTERN PATH,SHRINE · LANTERN PATH,,
-Using,Using,,
-Nothing,Nothing,,
-"Pick an item, then a hotspot.","Pick an item, then a hotspot.",,
-WARMTH PAUSED,WARMTH PAUSED,,
-Hotspot,Hotspot,,
-Stone lantern,Stone lantern,,
-Offering box,Offering box,,
-Carved sign,Carved sign,,
-GATE,GATE,,
-COLD,COLD,,
-SLEEP,SLEEP,,
-FIRE,FIRE,,
-WAKE,WAKE,,
-SNOW DREAM,SNOW DREAM,,
-To be continued,To be continued,,
-You found your way out of the cold in 5 days.,You found your way out of the cold in 5 days.,,
-Back to title,Back to title,,
-Activity,Activity,,
-SPENDS,SPENDS,,
-Afternoon slot,Afternoon slot,,
-GAIN,GAIN,,
-Knowledge +1,Knowledge +1,,
-Do it,Do it,,
-Not now,Not now,,
-MON,MON,,
-AFTERNOON,AFTERNOON,,
-EVENING,EVENING,,
-M,M,,
-City map,City map,,
-Menu,Menu,,
-You can't feel your fingers. Not long now.,You can't feel your fingers. Not long now.,,
-WARMTH,WARMTH,,
-BIKE LIGHT,BIKE LIGHT,,
-F,F,,
-Shop,Shop,,
-YOU HAVE,YOU HAVE,,
-Buy,Buy,,
-Knowledge,Knowledge,,
-Guts,Guts,,
-Fitness,Fitness,,
-Examine,Examine,,
-Day 1 · Afternoon,Day 1 · Afternoon,,
-"Monday, July 13","Monday, July 13",,
-STATUS,STATUS,,
-Warmth,Warmth,,
-No winter gear yet,No winter gear yet,,
-BONDS,BONDS,,
-ITEMS,ITEMS,,
-Item,Item,,
-WORN AT NIGHT,WORN AT NIGHT,,
-PAUSED,PAUSED,,
-Resume,Resume,,
-Quit to title,Quit to title,,
-Progress since you last slept is lost.,Progress since you last slept is lost.,,
-Close,Close,,
-Pause and settings,Pause and settings,,
-SHRINE · LANTERNS,SHRINE · LANTERNS,,
-Five stone lanterns from the gate to the hall.,Five stone lanterns from the gate to the hall.,,
-NOTEBOOK,NOTEBOOK,,
-What you find is written here.,What you find is written here.,,
-SETTINGS,SETTINGS,,
-Volume,Volume,,
-Music,Music,,
-Sound effects,Sound effects,,
-Fullscreen: Off,Fullscreen: Off,,
-Summer in Osaka. Snow at three in the morning.,Summer in Osaka. Snow at three in the morning.,,
-Continue,Continue,,
-New game,New game,,
-Settings,Settings,,
-Quit,Quit,,
-Start over? Your saved game will be replaced.,Start over? Your saved game will be replaced.,,
-Start over,Start over,,
-Cancel,Cancel,,
-Back,Back,,
-Talk,Talk,,
-You fell asleep in the cold.,You fell asleep in the cold.,,
-You wake to cicadas. It's summer again.,You wake to cicadas. It's summer again.,,
 line:Aoi_Hangout1-1,"Aoi: Oh, a visitor. Most people only come here at New Year.",,
 line:Aoi_Hangout1-2,"Aoi: I'm writing up the lantern festival for the folklore club. Nobody else signed up, so I am the whole club.",,
 line:Aoi_Hangout1-3,"Aoi: They light the lanterns from the gate inward, one each night of the festival. The order never changes.",,

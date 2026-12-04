@@ -20,6 +20,10 @@ import: build
 run: import
     {{godot}} --path .
 
+# Tag new Yarn lines and rebuild content/i18n/strings.csv
+strings:
+    dotnet run --project tools/strings
+
 # Run the unit tests
 test:
     dotnet test Pegasus.sln

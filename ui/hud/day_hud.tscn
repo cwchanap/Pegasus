@@ -34,6 +34,7 @@ mouse_filter = 2
 theme_override_constants/separation = 10
 
 [node name="MapKey" type="Label" parent="Hints/Row"]
+auto_translate_mode = 2
 layout_mode = 2
 theme_type_variation = &"KeyCap"
 text = "M"
@@ -51,6 +52,7 @@ layout_mode = 2
 mouse_filter = 2
 
 [node name="MenuKey" type="Label" parent="Hints/Row"]
+auto_translate_mode = 2
 layout_mode = 2
 theme_type_variation = &"KeyCap"
 text = "Tab"

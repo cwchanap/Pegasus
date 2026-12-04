@@ -23,12 +23,13 @@ public partial class DayHeader : Control
     private void Rebuild()
     {
         var s = Game.State;
-        var date = Clock.Date(s);
-        GetNode<Label>("%Date").Text = $"{date.Month}/{date.Day}";
-        GetNode<Label>("%Weekday").Text = date.DayOfWeek.ToString()[..3].ToUpperInvariant();
-        SetPill(GetNode<RichTextLabel>("%Afternoon"), "AFTERNOON", TimeSlot.Afternoon, s.Slot);
-        SetPill(GetNode<RichTextLabel>("%Evening"), "EVENING", TimeSlot.Evening, s.Slot);
-        GetNode<Label>("%Place").Text = _spot == "" ? _place : $"{_place} · {_spot}";
+        var (date, weekday) = Clock.Short(Clock.Date(s));
+        GetNode<Label>("%Date").Text = date;
+        GetNode<Label>("%Weekday").Text = weekday;
+        SetPill(GetNode<RichTextLabel>("%Afternoon"), L10n.Tr("AFTERNOON"), TimeSlot.Afternoon, s.Slot);
+        SetPill(GetNode<RichTextLabel>("%Evening"), L10n.Tr("EVENING"), TimeSlot.Evening, s.Slot);
+        // Place and spot come in English (a location's name, a scene's Spot) and are translated here.
+        GetNode<Label>("%Place").Text = _spot == "" ? L10n.Tr(_place) : $"{L10n.Tr(_place)} · {L10n.Tr(_spot)}";
     }
 
     private static void SetPill(RichTextLabel pill, string text, TimeSlot slot, TimeSlot now)
