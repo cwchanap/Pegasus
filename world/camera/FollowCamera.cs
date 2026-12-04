@@ -43,20 +43,22 @@ public partial class FollowCamera : Camera3D
     {
         if (Target == null) return;
         var weight = 1f - Mathf.Exp(-Smoothing * (float)delta);
-        GlobalPosition = GlobalPosition.Lerp(TargetPosition() + Offset, weight);
+        GlobalPosition = GlobalPosition.Lerp(TargetPosition(Target.GetGlobalTransformInterpolated().Origin) + Offset, weight);
     }
 
-    /// <summary>Jump straight to the follow position and set the fixed rotation, e.g. after a scene change.</summary>
+    /// <summary>
+    /// Jump straight to the follow position and set the fixed rotation, e.g. after a scene change or
+    /// after he is moved (his interpolated position still shows where he was until the next frame).
+    /// </summary>
     public void Snap()
     {
-        var target = TargetPosition();
+        var target = TargetPosition(Target!.GlobalPosition);
         GlobalPosition = target + Offset;
         LookAt(target + Vector3.Up * LookHeight);
     }
 
-    private Vector3 TargetPosition()
+    private Vector3 TargetPosition(Vector3 at)
     {
-        var at = Target!.GetGlobalTransformInterpolated().Origin;
         if (!Side) return at;
         var x = SideLimits.X < SideLimits.Y ? Mathf.Clamp(at.X, SideLimits.X, SideLimits.Y) : at.X;
         return new Vector3(x, 0, SideDepth);

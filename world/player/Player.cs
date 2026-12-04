@@ -57,13 +57,15 @@ public partial class Player : CharacterBody3D
 
     /// <summary>
     /// Put him somewhere else in the scene at once (a <see cref="Passage"/> to another strip): no
-    /// interpolated slide across, and what he carries (the night's snowfall) starts again there.
+    /// interpolated slide across, nothing left in reach from where he was, and what he carries
+    /// (the night's snowfall) starts again there.
     /// </summary>
     public void Place(Vector3 at)
     {
         GlobalPosition = at;
         Velocity = Vector3.Zero;
         ResetPhysicsInterpolation();
+        Interactor?.Clear();
         foreach (var particles in FindChildren("*", nameof(CpuParticles3D), true, false).OfType<CpuParticles3D>()) particles.Restart();
     }
 
