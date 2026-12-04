@@ -15,6 +15,7 @@ public static class Settings
 
     private static readonly ConfigFile File = new();
     private static string? _language;
+    private static string? _preview; // a language shown for this run only (the dev driver's --lang)
 
     /// <summary>Volume of a bus, 0 to 1.</summary>
     public static float Volume(string bus) => (float)File.GetValue("volume", bus, 0.8f);
@@ -22,10 +23,18 @@ public static class Settings
     public static bool Fullscreen => (bool)File.GetValue("display", "fullscreen", false);
 
     /// <summary>One of <see cref="Core.Language.All"/>; until one is picked, the system's.</summary>
-    public static string Language => (string)File.GetValue("display", "language", Core.Language.FromSystem());
+    public static string Language => _preview ?? (string)File.GetValue("display", "language", Core.Language.FromSystem());
+
+    /// <summary>Shows <paramref name="code"/> for this run without saving it; picking one in the panel ends it.</summary>
+    public static void Preview(string code)
+    {
+        _preview = code;
+        Apply();
+    }
 
     public static void SetLanguage(string code)
     {
+        _preview = null;
         File.SetValue("display", "language", code);
         Apply();
         Save();

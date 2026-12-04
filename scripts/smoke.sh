@@ -8,6 +8,9 @@
 #  4. Down the lane and back, then east under the open bridge (Guts 2): the first-walk line plays
 #     and sets `underpass_walked`, and he ends clear of the deck (X 23 to 27) on the far side.
 #     A failed lane leaves him walking in the shrine strip, so this fails too.
+#  5. Kissa Mori in Japanese and in Traditional Chinese: the frame's key hint shows translated and
+#     the opening line, not translated yet (HPA-1294), falls back to English. The dev driver prints
+#     each shown label as "Text: ...".
 # Click positions are in the 1280x720 viewport; move them if the close-up layout changes.
 set -uo pipefail
 cd "$(dirname "$0")/.."
@@ -50,6 +53,23 @@ run_x lane_to_shrine 185 215 "" \
 run_x lane_back_and_under_the_bridge 28 40 underpass_walked \
   $night 700 --state="$PWD/tests/smoke/night_lane.json" --at=9,-1 --tap=interact@10 --tap=interact@130 \
   --hold=move_right@220-680 --talk
+
+run_text() { # name, two texts that must show, shot args...
+  local name=$1 a=$2 b=$3; shift 3
+  local log status
+  log=$(SHOT_SIZE=1280x720 scripts/shot.sh "$out/$name.png" "$@" 2>&1); status=$?
+  if [ $status -eq 0 ] && grep -qxF "Text: $a" <<<"$log" && grep -qxF "Text: $b" <<<"$log"; then
+    echo "PASS $name"
+  else
+    echo "FAIL $name (exit $status; wanted \"$a\" and \"$b\" on screen)"; grep "^Text:" <<<"$log"; fail=1
+  fi
+}
+
+cafe=(res://night/snow_area/snow_area.tscn 80 --state="$PWD/tests/smoke/night_lane.json" --open=res://puzzles/cafe/cafe.tscn)
+for lang in ja zh_Hant; do
+  case $lang in ja) next="次へ" ;; zh_Hant) next="繼續" ;; esac
+  run_text "cafe_in_$lang" "$next" "The bell over the door rings as you step inside." "${cafe[@]}" --lang=$lang
+done
 
 rm -rf "$out"
 exit $fail

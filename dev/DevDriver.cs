@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Godot;
 
 namespace Pegasus.Dev;
@@ -48,7 +49,7 @@ public partial class DevDriver : Node
             {
                 case "--shot": _shotPath = value; break;
                 case "--shot-frames": _shotFrame = int.Parse(value); break;
-                case "--lang": Pegasus.Core.Language.Use(value); break;
+                case "--lang": Pegasus.Core.Settings.Preview(value); break;
                 case "--state":
                     try { Pegasus.Core.Game.Load(Pegasus.Core.SaveData.FromJson(System.IO.File.ReadAllText(value))); }
                     catch (System.Exception e) when (e is System.IO.IOException or System.Text.Json.JsonException)
@@ -157,6 +158,9 @@ public partial class DevDriver : Node
         if (GetTree().GetFirstNodeInGroup("player") is Node3D player)
             GD.Print($"Player at {player.GlobalPosition}");
         GD.Print($"Scene: {GetTree().CurrentScene?.SceneFilePath}");
+        // What each shown label reads, as translated on screen (a scene label's Text stays its English key).
+        foreach (var label in GetTree().Root.FindChildren("*", "Label", true, false).OfType<Label>())
+            if (label.IsVisibleInTree() && label.Text != "") GD.Print($"Text: {label.Atr(label.Text).ReplaceLineEndings(" ")}");
         GD.Print($"Audio: music={Pegasus.Core.AudioService.Current} ambience={Pegasus.Core.AudioService.CurrentAmbience}");
         GD.Print($"State: {Pegasus.Core.SaveData.ToJson(Pegasus.Core.Game.State).ReplaceLineEndings("")}");
         GetTree().Quit();
