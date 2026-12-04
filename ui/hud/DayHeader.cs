@@ -20,6 +20,11 @@ public partial class DayHeader : Control
 
     public override void _ExitTree() => Game.Changed -= Rebuild;
 
+    public override void _Notification(int what)
+    {
+        if (what == NotificationTranslationChanged && IsNodeReady()) Rebuild();
+    }
+
     private void Rebuild()
     {
         var s = Game.State;

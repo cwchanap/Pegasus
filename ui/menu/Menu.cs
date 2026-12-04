@@ -85,16 +85,20 @@ public partial class Menu : CanvasLayer
         ShowPage(system);
     }
 
+    // A switch on the System page relabels the code-set text there and on the status page.
+    public override void _Notification(int what)
+    {
+        if (what != NotificationTranslationChanged || !Visible) return;
+        Rebuild();
+        ShowHints();
+    }
+
     private void ShowPage(bool system)
     {
         _system = system;
         GetNode<Control>("%Columns").Visible = !system;
         GetNode<Control>("%System").Visible = system;
-        GetNode<Label>("%TabHint").Text = system ? L10n.Tr("Status") : L10n.Tr("Close");
-        GetNode<Label>("%EscHint").Text = system ? L10n.Tr("Resume") : L10n.Tr("Pause and settings");
-        GetNode<Label>("%QuitNote").Text = Game.State.Slot == TimeSlot.Night
-            ? L10n.Tr("Tonight's progress is lost. You'll start again at 3 AM.")
-            : L10n.Tr("Today's progress is lost. You'll start the day again.");
+        ShowHints();
         if (system) GetNode<Button>("%Resume").GrabFocus();
         else
         {
@@ -103,6 +107,16 @@ public partial class Menu : CanvasLayer
                 ?? GetNode<Notebook>("%Notes").FirstCard();
             first?.GrabFocus();
         }
+    }
+
+    private void ShowHints()
+    {
+        var system = _system;
+        GetNode<Label>("%TabHint").Text = system ? L10n.Tr("Status") : L10n.Tr("Close");
+        GetNode<Label>("%EscHint").Text = system ? L10n.Tr("Resume") : L10n.Tr("Pause and settings");
+        GetNode<Label>("%QuitNote").Text = Game.State.Slot == TimeSlot.Night
+            ? L10n.Tr("Tonight's progress is lost. You'll start again at 3 AM.")
+            : L10n.Tr("Today's progress is lost. You'll start the day again.");
     }
 
     private void Close()

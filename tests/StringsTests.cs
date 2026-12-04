@@ -41,4 +41,19 @@ public class StringsTests(ITestOutputHelper output)
         Assert.Equal("Snow. #line:Shrine_Gate-4 // falling", lines[5]);
         Assert.Equal(new[] { "A gate.", "Go in.", "Snow." }, StringsTable.YarnLines(lines).Select(l => l.Text));
     }
+
+    [Fact]
+    public void A_line_id_in_a_comment_does_not_count()
+    {
+        var lines = new[] { "title: Gate", "---", "Snow. // old #line:Gate-1", "===" }.ToList();
+        Assert.Null(StringsTable.YarnLines(lines).Single().Id);
+        Assert.Equal(1, StringsTable.TagLines(lines, new()));
+    }
+
+    [Fact]
+    public void Doubled_braces_are_no_placeholder()
+    {
+        Assert.Equal(new[] { "{0}" }, StringsTable.Placeholders("Night {0}"));
+        Assert.Empty(StringsTable.Placeholders("{{0}}日目の夜"));
+    }
 }
