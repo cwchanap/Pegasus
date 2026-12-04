@@ -1,103 +1,103 @@
 title: Prologue
 ---
-Three in the morning. The seventh night in a row.
-Osaka, July. The fan still turns, and the sheets are damp with heat.
-And outside the window, snow. Deep and silent, all the way down the street.
-The first night, you thought you were dreaming.
-The second, you left a glass of water on the sill. By morning it was ice, sitting in a puddle of summer.
-You took photos. Every one of them shows a summer street.
-Six nights you pressed your palm to the glass, went back to bed, and told nobody.
-Tonight there is something new under the streetlight. Footprints.
-Fresh ones, leading away down the street.
-Someone else is out there.
-You don't stop for a jacket. You don't own one.
+Three in the morning. The seventh night in a row. #line:Prologue-1
+Osaka, July. The fan still turns, and the sheets are damp with heat. #line:Prologue-2
+And outside the window, snow. Deep and silent, all the way down the street. #line:Prologue-3
+The first night, you thought you were dreaming. #line:Prologue-4
+The second, you left a glass of water on the sill. By morning it was ice, sitting in a puddle of summer. #line:Prologue-5
+You took photos. Every one of them shows a summer street. #line:Prologue-6
+Six nights you pressed your palm to the glass, went back to bed, and told nobody. #line:Prologue-7
+Tonight there is something new under the streetlight. Footprints. #line:Prologue-8
+Fresh ones, leading away down the street. #line:Prologue-9
+Someone else is out there. #line:Prologue-10
+You don't stop for a jacket. You don't own one. #line:Prologue-11
 <<clear_still>>
-You open the door, and the cold hits like a wall.
-The street is buried. Not a sound, not even wind.
-The footprints run east past the houses, further than you can see.
+You open the door, and the cold hits like a wall. #line:Prologue-12
+The street is buried. Not a sound, not even wind. #line:Prologue-13
+The footprints run east past the houses, further than you can see. #line:Prologue-14
 ===
 title: Prologue_Lane
 ---
-The footprints turn off the street here, into a narrow lane by an amber lantern.
-You try to follow. Your legs won't.
-You can't feel your feet. The lantern light swims, and the snow comes up to meet you.
+The footprints turn off the street here, into a narrow lane by an amber lantern. #line:Prologue_Lane-1
+You try to follow. Your legs won't. #line:Prologue_Lane-2
+You can't feel your feet. The lantern light swims, and the snow comes up to meet you. #line:Prologue_Lane-3
 <<wake_up "Too cold to follow. Everything goes white.">>
 ===
 title: Morning_After
 ---
-Noon. The cicadas are already screaming, and the room is an oven.
-Your fingers are still numb. Pressed together, the tips feel like someone else's.
-By the door there's a puddle of meltwater. Your sneakers are soaked through.
-So it was real. Wherever that street was, you were in it.
-In a T-shirt, you lasted less than a minute.
-You need a coat. A real winter coat, in July.
-Your wallet says three thousand yen.
-If anywhere in Osaka still sells a winter coat in summer, it's the old shopping arcade.
+Noon. The cicadas are already screaming, and the room is an oven. #line:Morning_After-1
+Your fingers are still numb. Pressed together, the tips feel like someone else's. #line:Morning_After-2
+By the door there's a puddle of meltwater. Your sneakers are soaked through. #line:Morning_After-3
+So it was real. Wherever that street was, you were in it. #line:Morning_After-4
+In a T-shirt, you lasted less than a minute. #line:Morning_After-5
+You need a coat. A real winter coat, in July. #line:Morning_After-6
+Your wallet says three thousand yen. #line:Morning_After-7
+If anywhere in Osaka still sells a winter coat in summer, it's the old shopping arcade. #line:Morning_After-8
 <<goal "Find a winter coat">>
 <<save>>
 ===
 title: Mission_NotNow
 ---
-Not now. The coat comes first.
+Not now. The coat comes first. #line:Mission_NotNow-1
 ===
 title: Kenta_Window
 ---
-In the Winter Gear window, a red down coat hangs on a dummy, as if summer never happened.
-Kenta: Hey! You're in my seminar, right? The one who always looks half asleep. #mood:smile
-Kenta: What are you staring at? ...A down coat. In July. Okay, now I have to know.
--> It's for a trip.
-    Kenta: Where, the freezer aisle? It's thirty-three degrees. #mood:smile
--> I get cold at night.
-    Kenta: Nobody gets cold in Osaka in July. Nobody. #mood:worried
-Kenta: I collect urban legends, you know. And you smell like one. #mood:smile
+In the Winter Gear window, a red down coat hangs on a dummy, as if summer never happened. #line:Kenta_Window-1
+Kenta: Hey! You're in my seminar, right? The one who always looks half asleep. #mood:smile #line:Kenta_Window-2
+Kenta: What are you staring at? ...A down coat. In July. Okay, now I have to know. #line:Kenta_Window-3
+-> It's for a trip. #line:Kenta_Window-4
+    Kenta: Where, the freezer aisle? It's thirty-three degrees. #mood:smile #line:Kenta_Window-5
+-> I get cold at night. #line:Kenta_Window-6
+    Kenta: Nobody gets cold in Osaka in July. Nobody. #mood:worried #line:Kenta_Window-7
+Kenta: I collect urban legends, you know. And you smell like one. #mood:smile #line:Kenta_Window-8
 <<if met("flag:first_shift")>>
-Kenta: Wait. You smell like charcoal coffee too. Did the Master at Kissa Mori actually hire you? #mood:worried
-Kenta: He never hires anyone. This gets better and better. #mood:smile
+Kenta: Wait. You smell like charcoal coffee too. Did the Master at Kissa Mori actually hire you? #mood:worried #line:Kenta_Window-9
+Kenta: He never hires anyone. This gets better and better. #mood:smile #line:Kenta_Window-10
 <<else>>
-Kenta: If it's money, Kissa Mori's hiring. There's a card in the window. The Master pays cash.
+Kenta: If it's money, Kissa Mori's hiring. There's a card in the window. The Master pays cash. #line:Kenta_Window-11
 <<endif>>
--> Thanks.
-    Kenta: Don't thank me. Tell me the story when you've got one. #mood:smile
--> Why do you care?
-    Kenta: A guy buying a down coat in July? Best thing I've seen all summer. #mood:smile
+-> Thanks. #line:Kenta_Window-12
+    Kenta: Don't thank me. Tell me the story when you've got one. #mood:smile #line:Kenta_Window-13
+-> Why do you care? #line:Kenta_Window-14
+    Kenta: A guy buying a down coat in July? Best thing I've seen all summer. #mood:smile #line:Kenta_Window-15
 <<save>>
 ===
 title: WinterGear_Counter
 ---
 <<if not met("flag:coat_price_heard")>>
-    The shop is the coolest room in the arcade. Wool, down, and a fan turning slowly on the counter.
-    Shopkeeper: Let me guess. The coat in the window?
-    -> How did you know?
-        Shopkeeper: In July, nobody comes in here for anything else.
-    -> Just looking.
-        Shopkeeper: Everyone says that. Then they ask about the coat.
-    Shopkeeper: Seven thousand eight hundred. You're the third this month.
-    Shopkeeper: I don't ask why. A few people around here buy a coat every summer. It's how this shop stays open.
+    The shop is the coolest room in the arcade. Wool, down, and a fan turning slowly on the counter. #line:WinterGear_Counter-1
+    Shopkeeper: Let me guess. The coat in the window? #line:WinterGear_Counter-2
+    -> How did you know? #line:WinterGear_Counter-3
+        Shopkeeper: In July, nobody comes in here for anything else. #line:WinterGear_Counter-4
+    -> Just looking. #line:WinterGear_Counter-5
+        Shopkeeper: Everyone says that. Then they ask about the coat. #line:WinterGear_Counter-6
+    Shopkeeper: Seven thousand eight hundred. You're the third this month. #line:WinterGear_Counter-7
+    Shopkeeper: I don't ask why. A few people around here buy a coat every summer. It's how this shop stays open. #line:WinterGear_Counter-8
     <<flag coat_price_heard>>
     <<if met("money >= 7800")>>
         <<jump WinterGear_Sale>>
     <<endif>>
-    You count your money. Not even half.
-    Shopkeeper: I'll hold it for you until closing. Not a minute after.
+    You count your money. Not even half. #line:WinterGear_Counter-9
+    Shopkeeper: I'll hold it for you until closing. Not a minute after. #line:WinterGear_Counter-10
     <<goal "Afford the ¥7,800 coat">>
     <<save>>
 <<elseif met("money >= 7800")>>
-    Shopkeeper: Back before closing. I had a feeling.
+    Shopkeeper: Back before closing. I had a feeling. #line:WinterGear_Counter-11
     <<jump WinterGear_Sale>>
 <<else>>
-    Shopkeeper: Still seven thousand eight hundred. Still yours until closing.
+    Shopkeeper: Still seven thousand eight hundred. Still yours until closing. #line:WinterGear_Counter-12
 <<endif>>
 ===
 title: WinterGear_Sale
 ---
-You count it out on the counter. Seven thousand eight hundred yen.
--> Can I wear it now?
-    Shopkeeper: Out there? You'd faint before the station.
--> Who else buys a coat in July?
-    Shopkeeper: I don't ask. They all come back for boots.
+You count it out on the counter. Seven thousand eight hundred yen. #line:WinterGear_Sale-1
+-> Can I wear it now? #line:WinterGear_Sale-2
+    Shopkeeper: Out there? You'd faint before the station. #line:WinterGear_Sale-3
+-> Who else buys a coat in July? #line:WinterGear_Sale-4
+    Shopkeeper: I don't ask. They all come back for boots. #line:WinterGear_Sale-5
 <<buy down_coat>>
-She folds it into a paper bag with the shop's name on the side.
-It's the heaviest thing you own. You carry it out into the heat anyway.
+She folds it into a paper bag with the shop's name on the side. #line:WinterGear_Sale-6
+It's the heaviest thing you own. You carry it out into the heat anyway. #line:WinterGear_Sale-7
 <<clear_goal>>
 <<toast "The evening is yours">>
 <<save>>
@@ -105,57 +105,57 @@ It's the heaviest thing you own. You carry it out into the heat anyway.
 title: Kissa_FirstShift
 ---
 <<still kissa_day_counter>>
-The bell over the door rings as you step inside.
-Kissa Mori smells of charcoal and old wood. A sticker on the till says KISSA MORI, SINCE 1971.
-Behind the counter, a man in a brown apron is wiping a siphon. He doesn't look up.
-Master: You're here about the card in the window.
-Master: Three questions. Can you carry four cups without a tray?
-You nod. He watches you a moment longer than you'd like.
-Master: Can you keep quiet when a customer wants quiet?
-You nod again, and keep quiet about it.
-Master: Last one. Nobody walks in off the street on a Monday wanting to start today. Why the hurry?
--> I need a coat.
-    Master: A coat. In July. I've heard worse reasons. Apron's on the hook. #mood:smile
--> The rent is due.
-    Master: It always is. Apron's on the hook.
--> It snows outside my window at three. #needs:guts>=1
-    Master: ...I didn't hear that. Apron's on the hook.
-The afternoon goes by in cups and saucers.
+The bell over the door rings as you step inside. #line:Kissa_FirstShift-1
+Kissa Mori smells of charcoal and old wood. A sticker on the till says KISSA MORI, SINCE 1971. #line:Kissa_FirstShift-2
+Behind the counter, a man in a brown apron is wiping a siphon. He doesn't look up. #line:Kissa_FirstShift-3
+Master: You're here about the card in the window. #line:Kissa_FirstShift-4
+Master: Three questions. Can you carry four cups without a tray? #line:Kissa_FirstShift-5
+You nod. He watches you a moment longer than you'd like. #line:Kissa_FirstShift-6
+Master: Can you keep quiet when a customer wants quiet? #line:Kissa_FirstShift-7
+You nod again, and keep quiet about it. #line:Kissa_FirstShift-8
+Master: Last one. Nobody walks in off the street on a Monday wanting to start today. Why the hurry? #line:Kissa_FirstShift-9
+-> I need a coat. #line:Kissa_FirstShift-10
+    Master: A coat. In July. I've heard worse reasons. Apron's on the hook. #mood:smile #line:Kissa_FirstShift-11
+-> The rent is due. #line:Kissa_FirstShift-12
+    Master: It always is. Apron's on the hook. #line:Kissa_FirstShift-13
+-> It snows outside my window at three. #needs:guts>=1 #line:Kissa_FirstShift-14
+    Master: ...I didn't hear that. Apron's on the hook. #line:Kissa_FirstShift-15
+The afternoon goes by in cups and saucers. #line:Kissa_FirstShift-16
 <<still kissa_day_stove>>
-In the corner stands an iron stove in a brick surround, three brass dials above its firebox. Cold.
-In July, of course it's cold. But there isn't even ash in it.
-Facing it, in a worn armchair, sits an old man with his shirt buttoned to the collar.
-Master: Mr. Kuroda. He looks after the shrine. Takes his coffee black and never smiles. Don't take it personally.
-Above the stove hangs a photo. An old man by this same stove, laughing, a match in his hand.
-Master: My father. He lit that stove every winter morning for forty years.
-Master: Since he died, it won't light. Not for me, not for the repairman.
-Master: He used to say it only listens to the old rule. He never told me what the old rule was.
--> What's the old rule?
-    Master: If I knew, it would be lit.
--> Maybe it's just broken.
-    Master: That's what the repairman said. Twice.
-You set Mr. Kuroda's coffee on the arm of his chair. His eyes go to your hands.
-Kuroda: Cold hands, for July. Keep them covered.
-He goes back to watching the cold stove, as if it might say something.
+In the corner stands an iron stove in a brick surround, three brass dials above its firebox. Cold. #line:Kissa_FirstShift-17
+In July, of course it's cold. But there isn't even ash in it. #line:Kissa_FirstShift-18
+Facing it, in a worn armchair, sits an old man with his shirt buttoned to the collar. #line:Kissa_FirstShift-19
+Master: Mr. Kuroda. He looks after the shrine. Takes his coffee black and never smiles. Don't take it personally. #line:Kissa_FirstShift-20
+Above the stove hangs a photo. An old man by this same stove, laughing, a match in his hand. #line:Kissa_FirstShift-21
+Master: My father. He lit that stove every winter morning for forty years. #line:Kissa_FirstShift-22
+Master: Since he died, it won't light. Not for me, not for the repairman. #line:Kissa_FirstShift-23
+Master: He used to say it only listens to the old rule. He never told me what the old rule was. #line:Kissa_FirstShift-24
+-> What's the old rule? #line:Kissa_FirstShift-25
+    Master: If I knew, it would be lit. #line:Kissa_FirstShift-26
+-> Maybe it's just broken. #line:Kissa_FirstShift-27
+    Master: That's what the repairman said. Twice. #line:Kissa_FirstShift-28
+You set Mr. Kuroda's coffee on the arm of his chair. His eyes go to your hands. #line:Kissa_FirstShift-29
+Kuroda: Cold hands, for July. Keep them covered. #line:Kissa_FirstShift-30
+He goes back to watching the cold stove, as if it might say something. #line:Kissa_FirstShift-31
 <<still kissa_day_counter>>
-Near closing, the bell rings again. Someone comes in out of the heat with a stack of flyers.
-Aoi: Afternoon, Mr. Kuroda. Master, can I put one up?
-The Master nods at the corkboard. She pins one up, then holds another out to you.
-Aoi: Folklore club. Members wanted. Current members, one. #mood:smile
--> What does a folklore club do?
-    Aoi: Writes down what the old people at the shrine remember, before they forget. #mood:smile
--> I'll think about it.
-    Aoi: That's what the last three said. #mood:worried
-Aoi: I'm at the shrine most afternoons. Mr. Kuroda knows where. #mood:smile
-Master: Five thousand. Cash, the way my father paid. #mood:smile
-Master: Winter Gear is two doors down. Whatever you told me, Mr. Kuroda says it's a coat you need. He's never wrong about the cold.
+Near closing, the bell rings again. Someone comes in out of the heat with a stack of flyers. #line:Kissa_FirstShift-32
+Aoi: Afternoon, Mr. Kuroda. Master, can I put one up? #line:Kissa_FirstShift-33
+The Master nods at the corkboard. She pins one up, then holds another out to you. #line:Kissa_FirstShift-34
+Aoi: Folklore club. Members wanted. Current members, one. #mood:smile #line:Kissa_FirstShift-35
+-> What does a folklore club do? #line:Kissa_FirstShift-36
+    Aoi: Writes down what the old people at the shrine remember, before they forget. #mood:smile #line:Kissa_FirstShift-37
+-> I'll think about it. #line:Kissa_FirstShift-38
+    Aoi: That's what the last three said. #mood:worried #line:Kissa_FirstShift-39
+Aoi: I'm at the shrine most afternoons. Mr. Kuroda knows where. #mood:smile #line:Kissa_FirstShift-40
+Master: Five thousand. Cash, the way my father paid. #mood:smile #line:Kissa_FirstShift-41
+Master: Winter Gear is two doors down. Whatever you told me, Mr. Kuroda says it's a coat you need. He's never wrong about the cold. #line:Kissa_FirstShift-42
 <<flag first_shift>>
 <<goal "Buy the coat before the shop closes">>
 ===
 title: Night_One
 ---
-Three in the morning. This time, you're dressed for it.
-The coat holds off the worst of it. Your face and hands still sting.
-The footprints are still there, half filled with new snow.
-They run east along the street and turn into the lane by the amber lantern.
+Three in the morning. This time, you're dressed for it. #line:Night_One-1
+The coat holds off the worst of it. Your face and hands still sting. #line:Night_One-2
+The footprints are still there, half filled with new snow. #line:Night_One-3
+They run east along the street and turn into the lane by the amber lantern. #line:Night_One-4
 ===
