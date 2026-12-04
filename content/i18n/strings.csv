@@ -2,6 +2,7 @@ keys,_en,ja,zh_Hant
 " and "," and ",、,、
 " or "," or ",または,或
 3:00 AM,3:00 AM,午前3時,凌晨3點
+The night before Day 1,The night before Day 1,1日目の前夜,第1天的前一夜
 Night {0},Night {0},{0}日目の夜,第{0}夜
 Day {0} · Late evening,Day {0} · Late evening,{0}日目・夜更け,第{0}天・深夜
 Day {0} · Evening,Day {0} · Evening,{0}日目・夕方,第{0}天・傍晚
@@ -44,8 +45,6 @@ Guts,Guts,度胸,膽量
 Fitness,Fitness,体力,體力
 Not now,Not now,今はやめる,現在不要
 Browse,Browse,見る,逛逛
-WASD or the arrow keys to walk,WASD or the arrow keys to walk,WASD か矢印キーで歩く,WASD 或方向鍵移動
-"E or Space to look, talk and use","E or Space to look, talk and use",E かスペースで調べる・話す・使う,E 或空白鍵查看、交談、使用
 It's too early to sleep.,It's too early to sleep.,寝るにはまだ早い。,現在睡覺還太早。
 City map,City map,街の地図,城市地圖
 Go back,Go back,戻る,回去
@@ -57,6 +56,8 @@ HERE TODAY,HERE TODAY,今日はここに,今天在這裡
 Hang out · spends a slot · Bond {0} of {1},Hang out · spends a slot · Bond {0} of {1},一緒に過ごす・1コマ使う・絆 {0}/{1},一起消磨時間・花一個時段・羈絆 {0}/{1}
 FREE,FREE,無料,免費
 YOU ARE HERE,YOU ARE HERE,現在地,目前位置
+WASD or the arrow keys to walk,WASD or the arrow keys to walk,WASD か矢印キーで歩く,WASD 或方向鍵移動
+"E or Space to look, talk and use","E or Space to look, talk and use",E かスペースで調べる・話す・使う,E 或空白鍵查看、交談、使用
 "The cold drains Warmth, even standing still","The cold drains Warmth, even standing still",寒さで体温が減っていく。立ち止まっていても,寒冷會消耗體溫，站著不動也一樣
 Too cold. Everything goes white.,Too cold. Everything goes white.,寒すぎる。すべてが白くなる。,太冷了。眼前一片白。
 "Pick an item, then a hotspot.","Pick an item, then a hotspot.",アイテムを選んで、使う場所へ。,先選道具，再選要用的地方。
@@ -82,6 +83,7 @@ Status,Status,ステータス,狀態
 Resume,Resume,再開,繼續
 Pause and settings,Pause and settings,ポーズと設定,暫停與設定
 Tonight's progress is lost. You'll start again at 3 AM.,Tonight's progress is lost. You'll start again at 3 AM.,今夜の進行は失われる。午前3時からやり直しになる。,今晚的進度會消失。將從凌晨3點重新開始。
+"You'll start again in your room, with the coat hunt where you left it.","You'll start again in your room, with the coat hunt where you left it.",自分の部屋からやり直しになる。コート探しは中断したところから続く。,將從自己的房間重新開始，找外套的進度會保留。
 Today's progress is lost. You'll start the day again.,Today's progress is lost. You'll start the day again.,今日の進行は失われる。この日の始めからやり直しになる。,今天的進度會消失。將從這天開始重來。
 No winter gear yet,No winter gear yet,防寒具はまだない,還沒有禦寒裝備
 Empty pockets,Empty pockets,ポケットは空っぽ,口袋空空的
@@ -90,6 +92,7 @@ Things you buy or are given show up here.,Things you buy or are given show up he
 Fullscreen: On,Fullscreen: On,フルスクリーン：オン,全螢幕：開
 Fullscreen: Off,Fullscreen: Off,フルスクリーン：オフ,全螢幕：關
 Examine,Examine,調べる,查看
+Kissa Mori,Kissa Mori,喫茶モリ,森咖啡館
 Newspaper,Newspaper,新聞,報紙
 Shrine,Shrine,神社,神社
 Sleep,Sleep,寝る,睡覺
@@ -108,7 +111,6 @@ Enter the hall,Enter the hall,拝殿に入る,進入拜殿
 Look into the underpass,Look into the underpass,ガード下をのぞく,往地下道裡看
 Listen,Listen,耳をすます,傾聽
 Go inside,Go inside,中に入る,進去
-Kissa Mori,Kissa Mori,喫茶モリ,森咖啡館
 Counter,Counter,カウンター,吧台
 Menu board,Menu board,メニューボード,菜單板
 Coffee siphon,Coffee siphon,コーヒーサイフォン,虹吸咖啡壺
@@ -144,6 +146,8 @@ Back to title,Back to title,タイトルへ,回到標題
 SPENDS,SPENDS,使う,花費
 GAIN,GAIN,得る,獲得
 Menu,Menu,メニュー,選單
+GOAL,GOAL,目標,目標
+New,New,更新,更新
 You can't feel your fingers. Not long now.,You can't feel your fingers. Not long now.,指の感覚がない。もう長くはもたない。,手指已經沒有感覺了。撐不了多久。
 WARMTH,WARMTH,体温,體溫
 YOU HAVE,YOU HAVE,所持金,持有
@@ -172,6 +176,11 @@ Cancel,Cancel,キャンセル,取消
 Back,Back,戻る,返回
 Talk,Talk,話す,交談
 You fell asleep in the cold.,You fell asleep in the cold.,寒さの中で眠ってしまった。,你在寒冷中睡著了。
+Too cold to follow. Everything goes white.,Too cold to follow. Everything goes white.,寒くて、もう追えない。すべてが白くなる。,太冷了，追不下去。眼前一片白。
+Find a winter coat,Find a winter coat,冬物のコートを探す,找一件冬季外套
+"Afford the ¥7,800 coat","Afford the ¥7,800 coat","¥7,800のコート代を稼ぐ","湊齊買外套的¥7,800"
+The evening is yours,The evening is yours,夕方は自由に過ごせる,傍晚可以自由安排
+Buy the coat before the shop closes,Buy the coat before the shop closes,閉店前にコートを買う,在店打烊前買下外套
 You wake to cicadas. It's summer again.,You wake to cicadas. It's summer again.,蝉の声で目が覚める。また夏だ。,你在蟬鳴中醒來。又是夏天了。
 Hang out with Aoi,Hang out with Aoi,,
 Hang out,Hang out,,
@@ -194,6 +203,9 @@ Aoi,Aoi,,
 Folklore club,Folklore club,,
 Kenta,Kenta,,
 Seminar classmate,Seminar classmate,,
+Kuroda,Kuroda,,
+Master,Master,,
+Shopkeeper,Shopkeeper,,
 Kissa Mori · Stove lock,Kissa Mori · Stove lock,,
 "Three dials of the old signs above the firebox. A brass plate under them says ""SPEAK THE OLD RULE, AND I WILL BURN.""","Three dials of the old signs above the firebox. A brass plate under them says ""SPEAK THE OLD RULE, AND I WILL BURN.""",,
 Kissa Mori · Photo,Kissa Mori · Photo,,
@@ -247,8 +259,8 @@ A covered street of small shops. Someone is always hiring.,A covered street of s
 University,University,,
 Lectures are out for summer. The library and the gym stay open.,Lectures are out for summer. The library and the gym stay open.,,
 Winter gear shop,Winter gear shop,,
-line:Aoi_Hangout1-1,"Aoi: Oh, a visitor. Most people only come here at New Year.",,
-line:Aoi_Hangout1-2,"Aoi: I'm writing up the lantern festival for the folklore club. Nobody else signed up, so I am the whole club.",,
+line:Aoi_Hangout1-1,Aoi: You came! The new one from Kissa Mori. Most people only come up here at New Year.,,
+line:Aoi_Hangout1-2,"Aoi: I'm writing up the lantern festival for the club. Still the whole club, in case you wondered.",,
 line:Aoi_Hangout1-3,"Aoi: They light the lanterns from the gate inward, one each night of the festival. The order never changes.",,
 line:Aoi_Hangout1-4,What's so special about the order?,,
 line:Aoi_Hangout1-5,"Aoi: Old Mr. Kuroda says if you light them in the wrong order, winter comes early.",,
@@ -322,9 +334,115 @@ line:Cafe_Newspaper-2,"A newspaper on the table, dry and folded. The date has be
 line:Cafe_Photo-1,"A photo of an old man by this stove, laughing, a match in his hand.",,
 line:Cafe_Photo-2,"Under it, in pen, someone has written ""Mori's stove only listens to the old rule.""",,
 line:Made_kindling-1,You twist the newspaper around a handful of charcoal. Kindling.,,
-line:Kenta_Hangout1-1,"Kenta: Hey! You're in my seminar, right? The one who always looks half asleep.",,
-line:Kenta_Hangout1-2,Kenta: I'm collecting Osaka urban legends. Want to hear about the underpass by the railway?,,
-line:Kenta_Hangout1-3,Sure.,,
+line:Prologue-1,Three in the morning. The seventh night in a row.,,
+line:Prologue-2,"Osaka, July. The fan still turns, and the sheets are damp with heat.",,
+line:Prologue-3,"And outside the window, snow. Deep and silent, all the way down the street.",,
+line:Prologue-4,"The first night, you thought you were dreaming.",,
+line:Prologue-5,"The second, you left a glass of water on the sill. By morning it was ice, sitting in a puddle of summer.",,
+line:Prologue-6,You took photos. Every one of them shows a summer street.,,
+line:Prologue-7,"Six nights you pressed your palm to the glass, went back to bed, and told nobody.",,
+line:Prologue-8,Tonight there is something new under the streetlight. Footprints.,,
+line:Prologue-9,"Fresh ones, leading away down the street.",,
+line:Prologue-10,Someone else is out there.,,
+line:Prologue-11,You don't stop for a jacket. You don't own one.,,
+line:Prologue-12,"You open the door, and the cold hits like a wall.",,
+line:Prologue-13,"The street is buried. Not a sound, not even wind.",,
+line:Prologue-14,"The footprints run east past the houses, further than you can see.",,
+line:Prologue_Lane-1,"The footprints turn off the street here, into a narrow lane by an amber lantern.",,
+line:Prologue_Lane-2,You try to follow. Your legs won't.,,
+line:Prologue_Lane-3,"You can't feel your feet. The lantern light swims, and the snow comes up to meet you.",,
+line:Morning_After-1,"Noon. The cicadas are already screaming, and the room is an oven.",,
+line:Morning_After-2,"Your fingers are still numb. Pressed together, the tips feel like someone else's.",,
+line:Morning_After-3,By the door there's a puddle of meltwater. Your sneakers are soaked through.,,
+line:Morning_After-4,"So it was real. Wherever that street was, you were in it.",,
+line:Morning_After-5,"In a T-shirt, you lasted less than a minute.",,
+line:Morning_After-6,"You need a coat. A real winter coat, in July.",,
+line:Morning_After-7,Your wallet says three thousand yen.,,
+line:Morning_After-8,"If anywhere in Osaka still sells a winter coat in summer, it's the old shopping arcade.",,
+line:Mission_NotNow-1,Not now. The coat comes first.,,
+line:Kenta_Window-1,"In the Winter Gear window, a red down coat hangs on a dummy, as if summer never happened.",,
+line:Kenta_Window-2,"Kenta: Hey! You're in my seminar, right? The one who always looks half asleep.",,
+line:Kenta_Window-3,"Kenta: What are you staring at? ...A down coat. In July. Okay, now I have to know.",,
+line:Kenta_Window-4,It's for a trip.,,
+line:Kenta_Window-5,"Kenta: Where, the freezer aisle? It's thirty-three degrees.",,
+line:Kenta_Window-6,I get cold at night.,,
+line:Kenta_Window-7,Kenta: Nobody gets cold in Osaka in July. Nobody.,,
+line:Kenta_Window-8,"Kenta: I collect urban legends, you know. And you smell like one.",,
+line:Kenta_Window-9,Kenta: Wait. You smell like charcoal coffee too. Did the Master at Kissa Mori actually hire you?,,
+line:Kenta_Window-10,Kenta: He never hires anyone. This gets better and better.,,
+line:Kenta_Window-11,"Kenta: If it's money, Kissa Mori's hiring. There's a card in the window. The Master pays cash.",,
+line:Kenta_Window-12,Thanks.,,
+line:Kenta_Window-13,Kenta: Don't thank me. Tell me the story when you've got one.,,
+line:Kenta_Window-14,Why do you care?,,
+line:Kenta_Window-15,Kenta: A guy buying a down coat in July? Best thing I've seen all summer.,,
+line:WinterGear_Counter-1,"The shop is the coolest room in the arcade. Wool, down, and a fan turning slowly on the counter.",,
+line:WinterGear_Counter-2,Shopkeeper: Let me guess. The coat in the window?,,
+line:WinterGear_Counter-3,How did you know?,,
+line:WinterGear_Counter-4,"Shopkeeper: In July, nobody comes in here for anything else.",,
+line:WinterGear_Counter-5,Just looking.,,
+line:WinterGear_Counter-6,Shopkeeper: Everyone says that. Then they ask about the coat.,,
+line:WinterGear_Counter-7,Shopkeeper: Seven thousand eight hundred. You're the third this month.,,
+line:WinterGear_Counter-8,Shopkeeper: I don't ask why. A few people around here buy a coat every summer. It's how this shop stays open.,,
+line:WinterGear_Counter-9,You count your money. Not even half.,,
+line:WinterGear_Counter-10,Shopkeeper: I'll hold it for you until closing. Not a minute after.,,
+line:WinterGear_Counter-11,Shopkeeper: Back before closing. I had a feeling.,,
+line:WinterGear_Counter-12,Shopkeeper: Still seven thousand eight hundred. Still yours until closing.,,
+line:WinterGear_Sale-1,You count it out on the counter. Seven thousand eight hundred yen.,,
+line:WinterGear_Sale-2,Can I wear it now?,,
+line:WinterGear_Sale-3,Shopkeeper: Out there? You'd faint before the station.,,
+line:WinterGear_Sale-4,Who else buys a coat in July?,,
+line:WinterGear_Sale-5,Shopkeeper: I don't ask. They all come back for boots.,,
+line:WinterGear_Sale-6,She folds it into a paper bag with the shop's name on the side.,,
+line:WinterGear_Sale-7,It's the heaviest thing you own. You carry it out into the heat anyway.,,
+line:Kissa_FirstShift-1,The bell over the door rings as you step inside.,,
+line:Kissa_FirstShift-2,"Kissa Mori smells of charcoal and old wood. A sticker on the till says KISSA MORI, SINCE 1971.",,
+line:Kissa_FirstShift-3,"Behind the counter, a man in a brown apron is wiping a siphon. He doesn't look up.",,
+line:Kissa_FirstShift-4,Master: You're here about the card in the window.,,
+line:Kissa_FirstShift-5,Master: Three questions. Can you carry four cups without a tray?,,
+line:Kissa_FirstShift-6,You nod. He watches you a moment longer than you'd like.,,
+line:Kissa_FirstShift-7,Master: Can you keep quiet when a customer wants quiet?,,
+line:Kissa_FirstShift-8,"You nod again, and keep quiet about it.",,
+line:Kissa_FirstShift-9,Master: Last one. Nobody walks in off the street on a Monday wanting to start today. Why the hurry?,,
+line:Kissa_FirstShift-10,I need a coat.,,
+line:Kissa_FirstShift-11,Master: A coat. In July. I've heard worse reasons. Apron's on the hook.,,
+line:Kissa_FirstShift-12,The rent is due.,,
+line:Kissa_FirstShift-13,Master: It always is. Apron's on the hook.,,
+line:Kissa_FirstShift-14,It snows outside my window at three.,,
+line:Kissa_FirstShift-15,Master: ...I didn't hear that. Apron's on the hook.,,
+line:Kissa_FirstShift-16,The afternoon goes by in cups and saucers.,,
+line:Kissa_FirstShift-17,"In the corner stands an iron stove in a brick surround, three brass dials above its firebox. Cold.",,
+line:Kissa_FirstShift-18,"In July, of course it's cold. But there isn't even ash in it.",,
+line:Kissa_FirstShift-19,"Facing it, in a worn armchair, sits an old man with his shirt buttoned to the collar.",,
+line:Kissa_FirstShift-20,Master: Mr. Kuroda. He looks after the shrine. Takes his coffee black and never smiles. Don't take it personally.,,
+line:Kissa_FirstShift-21,"Above the stove hangs a photo. An old man by this same stove, laughing, a match in his hand.",,
+line:Kissa_FirstShift-22,Master: My father. He lit that stove every winter morning for forty years.,,
+line:Kissa_FirstShift-23,"Master: Since he died, it won't light. Not for me, not for the repairman.",,
+line:Kissa_FirstShift-24,Master: He used to say it only listens to the old rule. He never told me what the old rule was.,,
+line:Kissa_FirstShift-25,What's the old rule?,,
+line:Kissa_FirstShift-26,"Master: If I knew, it would be lit.",,
+line:Kissa_FirstShift-27,Maybe it's just broken.,,
+line:Kissa_FirstShift-28,Master: That's what the repairman said. Twice.,,
+line:Kissa_FirstShift-29,You set Mr. Kuroda's coffee on the arm of his chair. His eyes go to your hands.,,
+line:Kissa_FirstShift-30,"Kuroda: Cold hands, for July. Keep them covered.",,
+line:Kissa_FirstShift-31,"He goes back to watching the cold stove, as if it might say something.",,
+line:Kissa_FirstShift-32,"Near closing, the bell rings again. Someone comes in out of the heat with a stack of flyers.",,
+line:Kissa_FirstShift-33,"Aoi: Afternoon, Mr. Kuroda. Master, can I put one up?",,
+line:Kissa_FirstShift-34,"The Master nods at the corkboard. She pins one up, then holds another out to you.",,
+line:Kissa_FirstShift-35,"Aoi: Folklore club. Members wanted. Current members, one.",,
+line:Kissa_FirstShift-36,What does a folklore club do?,,
+line:Kissa_FirstShift-37,"Aoi: Writes down what the old people at the shrine remember, before they forget.",,
+line:Kissa_FirstShift-38,I'll think about it.,,
+line:Kissa_FirstShift-39,Aoi: That's what the last three said.,,
+line:Kissa_FirstShift-40,Aoi: I'm at the shrine most afternoons. Mr. Kuroda knows where.,,
+line:Kissa_FirstShift-41,"Master: Five thousand. Cash, the way my father paid.",,
+line:Kissa_FirstShift-42,"Master: Winter Gear is two doors down. Whatever you told me, Mr. Kuroda says it's a coat you need. He's never wrong about the cold.",,
+line:Night_One-1,"Three in the morning. This time, you're dressed for it.",,
+line:Night_One-2,The coat holds off the worst of it. Your face and hands still sting.,,
+line:Night_One-3,"The footprints are still there, half filled with new snow.",,
+line:Night_One-4,They run east along the street and turn into the lane by the amber lantern.,,
+line:Kenta_Hangout1-1,"Kenta: Coat guy! You bought it, didn't you. Don't answer, I can tell.",,
+line:Kenta_Hangout1-2,"Kenta: Since you're clearly into weird stuff, I've got one for you. The underpass by the railway.",,
+line:Kenta_Hangout1-3,Go on.,,
 line:Kenta_Hangout1-4,"Kenta: People say if you walk through it at night, you hear bells. In summer. From the far side.",,
 line:Kenta_Hangout1-5,"Kenta: ...You've already been through, haven't you? You've got that look.",,
 line:Kenta_Hangout1-6,"Kenta: Nobody has walked all the way through. Too dark, they say.",,
@@ -388,19 +506,6 @@ line:Tablet_Read-1,The library books were good for something. The last sign give
 line:Tablet_Read-2,"Aoi's notes fill in the last sign. She was right about ""sleep"".",,
 line:Tablet_Rule-1,"Read top to bottom, it is a rule, not a prayer.",,
 line:Tablet_Rule-2,"Through the gate, into the cold, one sleeps. Only a fire wakes the sleeper.",,
-line:Home_Intro-1,"Osaka, July. Even the cicadas sound tired of the heat.",,
-line:Home_Intro-2,"For a week now, you've woken at three in the morning needing the toilet.",,
-line:Home_Intro-3,"And every time, on the way back to bed, there's snow outside the window. Deep, silent snow, in the middle of summer.",,
-line:Home_Intro-4,The glass is cold enough to sting. Your breath fogs in your own room.,,
-line:Home_Intro-5,"By morning it's gone. The street is hot and loud again, and nobody else saw a thing.",,
-line:Home_Intro-6,"Tonight, when it comes back, you're going out there.",,
-line:Night_First-1,"Three in the morning. This time, you open the door.",,
-line:Night_First-2,The new coat holds off the worst of it. Your face and hands still sting.,,
-line:Night_First-3,The cold goes straight through your pyjamas.,,
-line:Night_First-4,"The street is buried. Not a sound, not even wind.",,
-line:Night_First-5,"Past the snow, the road runs on further than you can see.",,
-line:Home_GearHint-1,You wake with your fingers still aching from the cold.,,
-line:Home_GearHint-2,"Pyjamas won't get you far out there. Somewhere in this city, someone must still sell a winter coat in July.",,
 line:Ending-1,"You sink into the armchair. The heat soaks into your hands, your face, your bones.",,
 line:Ending-2,"Through the melting frost, the street is still white.",,
 line:Ending-3,"Someone is standing out there in the snow, under the dead streetlight, facing the window.",,
