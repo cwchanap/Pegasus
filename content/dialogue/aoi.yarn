@@ -1,44 +1,44 @@
 title: Aoi_Hangout1
 ---
-Aoi: Oh, a visitor. Most people only come here at New Year.
-Aoi: I'm writing up the lantern festival for the folklore club. Nobody else signed up, so I am the whole club. #mood:smile
-Aoi: They light the lanterns from the gate inward, one each night of the festival. The order never changes.
+Aoi: Oh, a visitor. Most people only come here at New Year. #line:Aoi_Hangout1-1
+Aoi: I'm writing up the lantern festival for the folklore club. Nobody else signed up, so I am the whole club. #mood:smile #line:Aoi_Hangout1-2
+Aoi: They light the lanterns from the gate inward, one each night of the festival. The order never changes. #line:Aoi_Hangout1-3
 <<flag clue_lantern_order>>
--> What's so special about the order?
-    Aoi: Old Mr. Kuroda says if you light them in the wrong order, winter comes early. #mood:worried
--> Can I help?
-    Aoi: You can hold the notebook. That's a start. #mood:smile
--> Ever had a dream that felt too real? #needs:guts>=1
-    Aoi: ...Snow. I dream about snow. In July. Don't laugh. #mood:worried
+-> What's so special about the order? #line:Aoi_Hangout1-4
+    Aoi: Old Mr. Kuroda says if you light them in the wrong order, winter comes early. #mood:worried #line:Aoi_Hangout1-5
+-> Can I help? #line:Aoi_Hangout1-6
+    Aoi: You can hold the notebook. That's a start. #mood:smile #line:Aoi_Hangout1-7
+-> Ever had a dream that felt too real? #needs:guts>=1 #line:Aoi_Hangout1-8
+    Aoi: ...Snow. I dream about snow. In July. Don't laugh. #mood:worried #line:Aoi_Hangout1-9
     <<flag aoi_snow_dream>>
-Aoi: Come back sometime. The shrine is quieter than it looks. #mood:smile
+Aoi: Come back sometime. The shrine is quieter than it looks. #mood:smile #line:Aoi_Hangout1-10
 ===
 title: Aoi_Hangout2
 ---
-Aoi: There's a stone behind the main hall. Moss on the front, carving on the back.
-Aoi: I made a rubbing. The script is old, but I've worked out most of the signs.
--> Show me.
-    Aoi: This mark is "gate". This one is "cold". This one... I'm still not sure. Maybe "sleep".
--> Is it about the festival?
-    Aoi: Partly. It reads like instructions. For what, I don't know yet. #mood:worried
-Aoi: Here. I copied my notes for you. You look like someone who will need them. #mood:smile
+Aoi: There's a stone behind the main hall. Moss on the front, carving on the back. #line:Aoi_Hangout2-1
+Aoi: I made a rubbing. The script is old, but I've worked out most of the signs. #line:Aoi_Hangout2-2
+-> Show me. #line:Aoi_Hangout2-3
+    Aoi: This mark is "gate". This one is "cold". This one... I'm still not sure. Maybe "sleep". #line:Aoi_Hangout2-4
+-> Is it about the festival? #line:Aoi_Hangout2-5
+    Aoi: Partly. It reads like instructions. For what, I don't know yet. #mood:worried #line:Aoi_Hangout2-6
+Aoi: Here. I copied my notes for you. You look like someone who will need them. #mood:smile #line:Aoi_Hangout2-7
 <<give aoi_notes>>
-You fold Aoi's notes on the old script into your pocket.
+You fold Aoi's notes on the old script into your pocket. #line:Aoi_Hangout2-8
 ===
 title: Aoi_Hangout3
 ---
-Aoi: Can I tell you something odd? My grandmother lived by this shrine. #mood:worried
-Aoi: She said that some summers, a few people in the neighbourhood wake at three and see snow.
-Aoi: She said they always come back. Mostly. #mood:worried
--> I've seen it.
-    Aoi: I know. You have the same look she had. Like you're cold in the middle of July. #mood:worried
--> That's just a story.
-    Aoi: Maybe. Stories are how this town remembers things. #mood:smile
-Aoi: Whatever it is, you're not the only one. Remember that. #mood:smile
+Aoi: Can I tell you something odd? My grandmother lived by this shrine. #mood:worried #line:Aoi_Hangout3-1
+Aoi: She said that some summers, a few people in the neighbourhood wake at three and see snow. #line:Aoi_Hangout3-2
+Aoi: She said they always come back. Mostly. #mood:worried #line:Aoi_Hangout3-3
+-> I've seen it. #line:Aoi_Hangout3-4
+    Aoi: I know. You have the same look she had. Like you're cold in the middle of July. #mood:worried #line:Aoi_Hangout3-5
+-> That's just a story. #line:Aoi_Hangout3-6
+    Aoi: Maybe. Stories are how this town remembers things. #mood:smile #line:Aoi_Hangout3-7
+Aoi: Whatever it is, you're not the only one. Remember that. #mood:smile #line:Aoi_Hangout3-8
 <<flag aoi_knows>>
 ===
 title: Aoi_HangoutAgain
 ---
-Aoi: Back again? Sit. The cicadas are loud today. #mood:smile
-You talk about nothing much until the shadows grow long.
+Aoi: Back again? Sit. The cicadas are loud today. #mood:smile #line:Aoi_HangoutAgain-1
+You talk about nothing much until the shadows grow long. #line:Aoi_HangoutAgain-2
 ===

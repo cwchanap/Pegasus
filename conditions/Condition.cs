@@ -38,7 +38,7 @@ public sealed record Always : Condition
 public sealed record StatAtLeast(Stat Stat, int Level) : Condition
 {
     public override bool IsMet(GameState state) => state.GetStat(Stat) >= Level;
-    public override string Describe() => $"{Stat} {Level}";
+    public override string Describe() => $"{StatNames.Name(Stat)} {Level}";
 }
 
 public sealed record MoneyAtLeast(int Amount) : Condition
@@ -74,13 +74,13 @@ public sealed record Not(Condition Inner) : Condition
 public sealed record AllOf(Condition[] Parts) : Condition
 {
     public override bool IsMet(GameState state) => Parts.All(p => p.IsMet(state));
-    public override string Describe() => Join(Parts, " and ");
+    public override string Describe() => Join(Parts, L10n.Tr(" and "));
 }
 
 public sealed record AnyOf(Condition[] Parts) : Condition
 {
     public override bool IsMet(GameState state) => Parts.Any(p => p.IsMet(state));
-    public override string Describe() => Join(Parts, " or ");
+    public override string Describe() => Join(Parts, L10n.Tr(" or "));
 }
 
 public sealed class ConditionSyntaxException(string message) : Exception(message);

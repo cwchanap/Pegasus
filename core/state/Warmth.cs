@@ -34,14 +34,14 @@ public static class Warmth
     {
         var bonuses = s.Items.Select(item).Where(i => i.Warmth > 0).Select(i => (i.Name, i.Warmth)).ToList();
         var fitness = s.GetStat(Stat.Fitness) * PerFitness;
-        if (fitness > 0) bonuses.Add(("Fitness", fitness));
+        if (fitness > 0) bonuses.Add((StatNames.Name(Stat.Fitness), fitness));
         return bonuses;
     }
 
     public static int Max(GameState s, Func<string, (string Name, int Warmth)> item) =>
         Base + Bonuses(s, item).Sum(b => b.Amount);
 
-    /// <summary>"Down coat +300 · Fitness +100", or "" with nothing extra.</summary>
+    /// <summary>"Down coat +300 · Fitness +100", or "" with nothing extra. Item names are translated here.</summary>
     public static string Describe(GameState s, Func<string, (string Name, int Warmth)> item) =>
-        string.Join(" · ", Bonuses(s, item).Select(b => $"{b.Source} +{b.Amount}"));
+        string.Join(" · ", Bonuses(s, item).Select(b => $"{L10n.Tr(b.Source)} +{b.Amount}"));
 }

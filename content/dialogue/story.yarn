@@ -1,50 +1,50 @@
 title: Home_Intro
 ---
-Osaka, July. Even the cicadas sound tired of the heat.
-For a week now, you've woken at three in the morning needing the toilet.
-And every time, on the way back to bed, there's snow outside the window. Deep, silent snow, in the middle of summer.
-The glass is cold enough to sting. Your breath fogs in your own room.
-By morning it's gone. The street is hot and loud again, and nobody else saw a thing.
-Tonight, when it comes back, you're going out there.
+Osaka, July. Even the cicadas sound tired of the heat. #line:Home_Intro-1
+For a week now, you've woken at three in the morning needing the toilet. #line:Home_Intro-2
+And every time, on the way back to bed, there's snow outside the window. Deep, silent snow, in the middle of summer. #line:Home_Intro-3
+The glass is cold enough to sting. Your breath fogs in your own room. #line:Home_Intro-4
+By morning it's gone. The street is hot and loud again, and nobody else saw a thing. #line:Home_Intro-5
+Tonight, when it comes back, you're going out there. #line:Home_Intro-6
 ===
 title: Night_First
 ---
-Three in the morning. This time, you open the door.
+Three in the morning. This time, you open the door. #line:Night_First-1
 <<if met("item:down_coat")>>
-The new coat holds off the worst of it. Your face and hands still sting.
+The new coat holds off the worst of it. Your face and hands still sting. #line:Night_First-2
 <<else>>
-The cold goes straight through your pyjamas.
+The cold goes straight through your pyjamas. #line:Night_First-3
 <<endif>>
-The street is buried. Not a sound, not even wind.
-Past the snow, the road runs on further than you can see.
+The street is buried. Not a sound, not even wind. #line:Night_First-4
+Past the snow, the road runs on further than you can see. #line:Night_First-5
 ===
 title: Home_GearHint
 ---
-You wake with your fingers still aching from the cold.
-Pyjamas won't get you far out there. Somewhere in this city, someone must still sell a winter coat in July.
+You wake with your fingers still aching from the cold. #line:Home_GearHint-1
+Pyjamas won't get you far out there. Somewhere in this city, someone must still sell a winter coat in July. #line:Home_GearHint-2
 ===
 title: Ending
 ---
-You sink into the armchair. The heat soaks into your hands, your face, your bones.
-Through the melting frost, the street is still white.
-Someone is standing out there in the snow, under the dead streetlight, facing the window.
-They lift a hand, slowly, as if they've been waiting for you.
+You sink into the armchair. The heat soaks into your hands, your face, your bones. #line:Ending-1
+Through the melting frost, the street is still white. #line:Ending-2
+Someone is standing out there in the snow, under the dead streetlight, facing the window. #line:Ending-3
+They lift a hand, slowly, as if they've been waiting for you. #line:Ending-4
 <<if met("flag:aoi_knows")>>
-Aoi's grandmother said the ones who see the snow always come back. Mostly.
+Aoi's grandmother said the ones who see the snow always come back. Mostly. #line:Ending-5
 <<endif>>
 <<if met("flag:kenta_confided")>>
-You'll tell Kenta everything, like you promised. Maybe then he'll call his brother.
+You'll tell Kenta everything, like you promised. Maybe then he'll call his brother. #line:Ending-6
 <<endif>>
-Your eyes close before you can wave back.
+Your eyes close before you can wave back. #line:Ending-7
 <<end_game "You wake to cicadas. It's summer again.">>
 ===
 title: Night_WestEnd
 ---
-The street runs on into a wall of drifts, higher than the rooftops.
-Nothing out here but snow.
+The street runs on into a wall of drifts, higher than the rooftops. #line:Night_WestEnd-1
+Nothing out here but snow. #line:Night_WestEnd-2
 ===
 title: Night_Campus
 ---
-The lecture hall stands dark behind its gate, the doors chained and the steps buried.
-The whole campus is asleep. Nothing here for you tonight.
+The lecture hall stands dark behind its gate, the doors chained and the steps buried. #line:Night_Campus-1
+The whole campus is asleep. Nothing here for you tonight. #line:Night_Campus-2
 ===

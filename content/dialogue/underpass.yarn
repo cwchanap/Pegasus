@@ -1,22 +1,22 @@
 title: Underpass_TooDark
 ---
-The underpass is black. Not dark like night. Dark like a hole in the world.
-You take one step in, and your legs refuse the second.
-You'd need more nerve than you have. Or a real light.
+The underpass is black. Not dark like night. Dark like a hole in the world. #line:Underpass_TooDark-1
+You take one step in, and your legs refuse the second. #line:Underpass_TooDark-2
+You'd need more nerve than you have. Or a real light. #line:Underpass_TooDark-3
 <<flag clue_underpass_dark>>
 ===
 title: Underpass_Walk
 ---
-The roof is low and the stone sweats in the cold. Somewhere ahead, water drips, though everything out here is frozen.
-You keep walking.
+The roof is low and the stone sweats in the cold. Somewhere ahead, water drips, though everything out here is frozen. #line:Underpass_Walk-1
+You keep walking. #line:Underpass_Walk-2
 ===
 title: Underpass_Bells
 ---
-Out of the underpass, the sound of the street drops away.
-Then, from somewhere ahead, bells. Small ones, the kind that hang on a shop door.
-You don't turn around.
+Out of the underpass, the sound of the street drops away. #line:Underpass_Bells-1
+Then, from somewhere ahead, bells. Small ones, the kind that hang on a shop door. #line:Underpass_Bells-2
+You don't turn around. #line:Underpass_Bells-3
 <<if met("bond:kenta >= 1")>>
-Kenta will want to hear about this.
+Kenta will want to hear about this. #line:Underpass_Bells-4
 <<endif>>
 <<flag clue_underpass_bells>>
 ===

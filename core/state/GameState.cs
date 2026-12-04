@@ -5,6 +5,17 @@ namespace Pegasus.Core;
 
 public enum Stat { Knowledge, Guts, Fitness }
 
+public static class StatNames
+{
+    /// <summary>The stat's name in the current language.</summary>
+    public static string Name(Stat stat) => L10n.Tr(stat switch
+    {
+        Stat.Knowledge => L10n.Key("Knowledge"),
+        Stat.Guts => L10n.Key("Guts"),
+        _ => L10n.Key("Fitness"),
+    });
+}
+
 /// <summary>Late = both day slots spent, only bed is left. Night = the snow world.</summary>
 public enum TimeSlot { Afternoon, Evening, Late, Night }
 

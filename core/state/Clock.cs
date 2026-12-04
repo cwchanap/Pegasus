@@ -40,8 +40,28 @@ public static class Clock
 
     public static string Describe(GameState s) => s.Slot switch
     {
-        TimeSlot.Night => $"Night {s.Day}",
-        TimeSlot.Late => $"Day {s.Day} · Late evening",
-        _ => $"Day {s.Day} · {s.Slot}",
+        TimeSlot.Night => L10n.Tr("Night {0}", s.Day),
+        TimeSlot.Late => L10n.Tr("Day {0} · Late evening", s.Day),
+        TimeSlot.Evening => L10n.Tr("Day {0} · Evening", s.Day),
+        _ => L10n.Tr("Day {0} · Afternoon", s.Day),
     };
+
+    // Names by DayOfWeek (Sunday first) and by month; each language words a date its own way.
+    private static readonly string[] Weekdays =
+        { L10n.Key("Sunday"), L10n.Key("Monday"), L10n.Key("Tuesday"), L10n.Key("Wednesday"), L10n.Key("Thursday"), L10n.Key("Friday"), L10n.Key("Saturday") };
+    private static readonly string[] ShortWeekdays =
+        { L10n.Key("SUN"), L10n.Key("MON"), L10n.Key("TUE"), L10n.Key("WED"), L10n.Key("THU"), L10n.Key("FRI"), L10n.Key("SAT") };
+    private static readonly string[] Months =
+    {
+        L10n.Key("January"), L10n.Key("February"), L10n.Key("March"), L10n.Key("April"), L10n.Key("May"), L10n.Key("June"),
+        L10n.Key("July"), L10n.Key("August"), L10n.Key("September"), L10n.Key("October"), L10n.Key("November"), L10n.Key("December"),
+    };
+
+    /// <summary>The HUD's date block: "7/14" over "TUE".</summary>
+    public static (string Date, string Weekday) Short(DateTime date) =>
+        (L10n.Tr("{0}/{1}", date.Month, date.Day), L10n.Tr(ShortWeekdays[(int)date.DayOfWeek]));
+
+    /// <summary>"Tuesday, July 14".</summary>
+    public static string Long(DateTime date) =>
+        L10n.Tr("{0}, {1} {2}", L10n.Tr(Weekdays[(int)date.DayOfWeek]), L10n.Tr(Months[date.Month - 1]), date.Day);
 }
