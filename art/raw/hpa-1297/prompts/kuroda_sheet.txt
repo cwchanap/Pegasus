@@ -1,0 +1,25 @@
+Generate exactly ONE image with your built-in image generation tool (image_gen). Call the tool exactly once and do not retry on your own. Do not draw the image with code or scripts. Then copy the result to this path inside the repo (create the folder if needed): @OUT@
+Do not change any other file. When you finish, reply with the saved path and the pixel size only.
+
+Reference images attached, in order:
+- Image 1: the sheet of the Master, another older man of the same game: use it for the line weight, cel shading, sheet layout, label style and how a few age lines are drawn; do NOT copy his face, hair or clothes
+- Image 2: a finished sheet of a young cast member: same rules
+
+Style: clean TV-anime character art over soft, painted anime-film backgrounds, for a 2.5D game set in a summer Osaka neighbourhood that is buried in snow at 3 AM. Characters: clean dark-brown line art (#3B2418), even line weight with a slightly heavier outer contour, two-tone cel shading (one flat base colour plus one hard-edged shadow tone, one flat highlight band on hair), large simple anime eyes with two flat highlights, simplified hands, about 5 to 6 heads tall, a clear silhouette that still reads at 140 px tall. No gradients, airbrush or texture noise on characters, no baked ground shadow. Backgrounds and props: painted, soft gradients, detailed skies, no hard baked cast shadows (the game lights the scene). No text, logos or watermarks unless the prompt asks for specific short labels. Day palette (warm and bright): cream #FBF1E3, plaster #F5DBC4, sunlit orange #EFA269, timber #9E7F51, leaf green #6A8C41, deep leaf #3B5B32, sky blue #3D98EA, haze blue #BCD6F4. Night palette (cold, the same streets under heavy snow at 3 AM): cold navy #0F1F46, dusk blue #1F3D7B, shade blue #34508C, ice blue #6D90D7, pale ice #99B4ED, snow white #E6EEFF; amber #EDC07F and fire orange #FF8A3D (lantern, window and fire light) are the only warm colours at night, so warmth reads as safety; the only exceptions are two small warm landmarks, the red torii (vermilion #D8432F) and the vending-machine glow. UI match: navy #1C1F3B panels, cream #FBF1E3 dialogue boxes, orange #FF5A3C tags, yellow #FFD24D accents.
+
+TASK: a character sheet for a new character, "Old Mr. Kuroda", who looks after the shrine. He must look clearly like a different man from the Master in image 1, yet from the same game and the same hand.
+
+Canvas: landscape 3:2 (like the reference sheets), plain warm cream background (#FBF1E3), no scenery, no ground shadow.
+
+Layout (two drawings, nothing else):
+- LEFT HALF: one full-body FRONT view, standing very upright, facing the viewer, arms down at his sides, feet together. Label FRONT under the feet.
+- RIGHT HALF: one large head and shoulders drawing, centred vertically in the right half, label NEUTRAL under it.
+The only text on the sheet is those two short labels in the same bold dark-brown sans-serif as the reference sheets: FRONT, NEUTRAL.
+
+Who he is: a man in his late seventies, thin and very upright (a straight back, a little stiff), about the same height as the Master and about 5.5 to 6 heads tall. He takes the same armchair in the cafe every day and never smiles. He is stern and reserved but not angry: his face is still, watchful, a little sad.
+- Hair: very short, sparse white hair cropped close, receding at the temples and crown. Flat white-grey (#E3E3EA) with a hard-edged shade tone (#BDBDC8). Thick white eyebrows that stay dark enough to read (#CFCFD8 with a darker line). No beard, no moustache, no glasses.
+- Face: narrow and long with high cheekbones and a firm jaw; small deep-set dark brown eyes with two flat highlights, a little hooded, looking straight ahead; a straight thin mouth turned very slightly down at the corners. Age is drawn with a few fine lines only: short lines at the eye corners, two lines from nose to mouth, a hint of a line at each side of the mouth. No heavy wrinkles, no age spots. Skin slightly deeper and more weathered than the cast's (#F0CFAE, shade #DDAE8A). Larger ears than the Master's.
+- Clothes: a long-sleeved shirt in a pale grey-blue (#B8C6D6, shade #8FA3BA), buttoned all the way up to the collar and with buttoned cuffs at the wrists, tucked into dark grey trousers (#3F3F4A) with a plain thin dark belt; worn grey-brown leather shoes. It is July and he is dressed for winter regardless. No hat, no bag, no props.
+- The head and shoulders drawing shows him from the chest up, shirt buttoned to the top button.
+
+Rules: clean dark-brown line art (#3B2418), even line weight with a slightly heavier outer contour, two-tone cel shading, flat colour, no gradients, no airbrush, no texture noise.
