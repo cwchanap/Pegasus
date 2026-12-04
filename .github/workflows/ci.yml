@@ -27,4 +27,4 @@ jobs:
           "$GODOT" --headless --import > import1.log 2>&1 || true
           "$GODOT" --headless --import > import2.log 2>&1
           if grep -h "Error compiling" import1.log import2.log; then exit 1; fi
-          grep -lq "Home_Intro" .godot/imported/dialogue.yarnproject-*.tres
+          grep -lq "Morning_After" .godot/imported/dialogue.yarnproject-*.tres
