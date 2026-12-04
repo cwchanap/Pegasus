@@ -1,48 +1,48 @@
 title: Kenta_Hangout1
 ---
-Kenta: Hey! You're in my seminar, right? The one who always looks half asleep. #mood:smile
-Kenta: I'm collecting Osaka urban legends. Want to hear about the underpass by the railway?
--> Sure.
-    Kenta: People say if you walk through it at night, you hear bells. In summer. From the far side.
+Kenta: Hey! You're in my seminar, right? The one who always looks half asleep. #mood:smile #line:Kenta_Hangout1-1
+Kenta: I'm collecting Osaka urban legends. Want to hear about the underpass by the railway? #line:Kenta_Hangout1-2
+-> Sure. #line:Kenta_Hangout1-3
+    Kenta: People say if you walk through it at night, you hear bells. In summer. From the far side. #line:Kenta_Hangout1-4
     <<if met("flag:clue_underpass_bells | flag:underpass_walked")>>
-    Kenta: ...You've already been through, haven't you? You've got that look. #mood:worried
+    Kenta: ...You've already been through, haven't you? You've got that look. #mood:worried #line:Kenta_Hangout1-5
     <<else>>
-    Kenta: Nobody has walked all the way through. Too dark, they say. #mood:worried
+    Kenta: Nobody has walked all the way through. Too dark, they say. #mood:worried #line:Kenta_Hangout1-6
     <<endif>>
     <<flag clue_kenta_bells>>
--> I don't believe in that stuff.
-    Kenta: That's what everyone says before the bells. #mood:smile
-Kenta: Come on, the claw machine owes me a rematch. #mood:smile
+-> I don't believe in that stuff. #line:Kenta_Hangout1-7
+    Kenta: That's what everyone says before the bells. #mood:smile #line:Kenta_Hangout1-8
+Kenta: Come on, the claw machine owes me a rematch. #mood:smile #line:Kenta_Hangout1-9
 ===
 title: Kenta_Hangout2
 ---
-Kenta: I went to the underpass last night. Got about ten steps in. #mood:worried
-Kenta: Darkest place I've ever been. My phone light did nothing. #mood:worried
--> You should have brought a real light.
-    Kenta: That's the thing. I did. I just... ran. #mood:worried
--> Did you hear the bells?
-    Kenta: ...Don't make me answer that. #mood:worried
-Kenta: Take this. It's my old bike light. Brighter than it looks.
+Kenta: I went to the underpass last night. Got about ten steps in. #mood:worried #line:Kenta_Hangout2-1
+Kenta: Darkest place I've ever been. My phone light did nothing. #mood:worried #line:Kenta_Hangout2-2
+-> You should have brought a real light. #line:Kenta_Hangout2-3
+    Kenta: That's the thing. I did. I just... ran. #mood:worried #line:Kenta_Hangout2-4
+-> Did you hear the bells? #line:Kenta_Hangout2-5
+    Kenta: ...Don't make me answer that. #mood:worried #line:Kenta_Hangout2-6
+Kenta: Take this. It's my old bike light. Brighter than it looks. #line:Kenta_Hangout2-7
 <<give flashlight>>
 <<if met("flag:clue_underpass_bells | flag:underpass_walked")>>
-Kenta: You went already? Then you tell me everything. Deal? #mood:smile
+Kenta: You went already? Then you tell me everything. Deal? #mood:smile #line:Kenta_Hangout2-8
 <<else>>
-Kenta: If you go, you tell me everything. Deal? #mood:smile
+Kenta: If you go, you tell me everything. Deal? #mood:smile #line:Kenta_Hangout2-9
 <<endif>>
 ===
 title: Kenta_Hangout3
 ---
-Kenta: Real talk. My brother used to tell me these stories. He moved to Tokyo and stopped calling. #mood:worried
-Kenta: Chasing legends is kind of how I talk to him now. Weird, huh.
--> Not weird.
-    Kenta: Thanks. Don't tell anyone I said that. #mood:smile
--> You should call him.
-    Kenta: ...Yeah. Maybe I will. #mood:worried
+Kenta: Real talk. My brother used to tell me these stories. He moved to Tokyo and stopped calling. #mood:worried #line:Kenta_Hangout3-1
+Kenta: Chasing legends is kind of how I talk to him now. Weird, huh. #line:Kenta_Hangout3-2
+-> Not weird. #line:Kenta_Hangout3-3
+    Kenta: Thanks. Don't tell anyone I said that. #mood:smile #line:Kenta_Hangout3-4
+-> You should call him. #line:Kenta_Hangout3-5
+    Kenta: ...Yeah. Maybe I will. #mood:worried #line:Kenta_Hangout3-6
 <<flag kenta_confided>>
-Kenta: Anyway! Rematch. The claw machine fears me now. #mood:smile
+Kenta: Anyway! Rematch. The claw machine fears me now. #mood:smile #line:Kenta_Hangout3-7
 ===
 title: Kenta_HangoutAgain
 ---
-Kenta: You came! The claw machine has been waiting. #mood:smile
-You win a stuffed penguin neither of you wanted.
+Kenta: You came! The claw machine has been waiting. #mood:smile #line:Kenta_HangoutAgain-1
+You win a stuffed penguin neither of you wanted. #line:Kenta_HangoutAgain-2
 ===

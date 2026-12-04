@@ -1,147 +1,147 @@
 title: Cafe_Enter
 ---
 <<if met("flag:cafe_entered")>>
-The bell rings. The door swings shut behind you again, and the frost seals it.
+The bell rings. The door swings shut behind you again, and the frost seals it. #line:Cafe_Enter-1
 <<else>>
-The bell over the door rings as you step inside.
+The bell over the door rings as you step inside. #line:Cafe_Enter-2
 <<if met("flag:clue_underpass_bells")>>
-The same bells you heard from the underpass.
+The same bells you heard from the underpass. #line:Cafe_Enter-3
 <<endif>>
-The lamps are lit, but the room is as cold as the street. Cups sit frozen to their saucers.
-Behind you, the door swings shut. Frost runs across the glass and seals it.
+The lamps are lit, but the room is as cold as the street. Cups sit frozen to their saucers. #line:Cafe_Enter-4
+Behind you, the door swings shut. Frost runs across the glass and seals it. #line:Cafe_Enter-5
 <<flag cafe_entered>>
 <<endif>>
 ===
 title: Cafe_GiveIn
 ---
-The door won't open. The cold is in your fingers now.
-You could sit down for a moment. Just close your eyes.
--> Stay awake.
-    You shake your head. Not yet.
--> Sit down and close your eyes.
-    You sink into the armchair by the cold stove. Snow keeps falling past the window.
+The door won't open. The cold is in your fingers now. #line:Cafe_GiveIn-1
+You could sit down for a moment. Just close your eyes. #line:Cafe_GiveIn-2
+-> Stay awake. #line:Cafe_GiveIn-3
+    You shake your head. Not yet. #line:Cafe_GiveIn-4
+-> Sit down and close your eyes. #line:Cafe_GiveIn-5
+    You sink into the armchair by the cold stove. Snow keeps falling past the window. #line:Cafe_GiveIn-6
     <<wake_up "You fell asleep in the cold.">>
 ===
 title: Cafe_MenuBoard
 ---
-Chalk on the board. SUMIYAKI COFFEE, roasted over charcoal, here, every morning. 350 yen.
+Chalk on the board. SUMIYAKI COFFEE, roasted over charcoal, here, every morning. 350 yen. #line:Cafe_MenuBoard-1
 ===
 title: Cafe_Siphon
 ---
-A coffee siphon, half full. The coffee has frozen into brown glass. Someone was in the middle of making it.
+A coffee siphon, half full. The coffee has frozen into brown glass. Someone was in the middle of making it. #line:Cafe_Siphon-1
 ===
 title: Cafe_Register
 ---
-The till drawer hangs open, empty. A sticker on the side says KISSA MORI, SINCE 1971.
+The till drawer hangs open, empty. A sticker on the side says KISSA MORI, SINCE 1971. #line:Cafe_Register-1
 ===
 title: Cafe_Charcoal
 ---
 <<if met("item:charcoal | item:kindling | flag:cafe_stove_loaded")>>
-The sack of roasting charcoal. You already have what you need from it.
+The sack of roasting charcoal. You already have what you need from it. #line:Cafe_Charcoal-1
 <<else>>
-A sack of charcoal for the roaster. You take a handful.
+A sack of charcoal for the roaster. You take a handful. #line:Cafe_Charcoal-2
 <<give charcoal>>
 <<endif>>
 ===
 title: Cafe_Plate
 ---
-A brass plate under the three dials, engraved in plain letters.
-SPEAK THE OLD RULE, AND I WILL BURN.
+A brass plate under the three dials, engraved in plain letters. #line:Cafe_Plate-1
+SPEAK THE OLD RULE, AND I WILL BURN. #line:Cafe_Plate-2
 <<if met("flag:tablet_read")>>
-The old rule. The tablet in the shrine hall had one, and you remember it, top to bottom.
-GATE, two posts and a beam. COLD, three strokes, each shorter than the last. SLEEP, a closed eye. FIRE, three flames, the middle one tallest. WAKE, an open eye in a frame.
-"Through the gate, into the cold, one sleeps. Only a fire wakes the sleeper."
+The old rule. The tablet in the shrine hall had one, and you remember it, top to bottom. #line:Cafe_Plate-3
+GATE, two posts and a beam. COLD, three strokes, each shorter than the last. SLEEP, a closed eye. FIRE, three flames, the middle one tallest. WAKE, an open eye in a frame. #line:Cafe_Plate-4
+"Through the gate, into the cold, one sleeps. Only a fire wakes the sleeper." #line:Cafe_Plate-5
 <<endif>>
 <<flag clue_cafe_lock>>
 ===
 title: Cafe_StoveLocked
 ---
-The firebox door won't budge. The three dials above it hold it shut.
+The firebox door won't budge. The three dials above it hold it shut. #line:Cafe_StoveLocked-1
 ===
 title: Cafe_LockOpens
 ---
-The last dial clicks into place. Inside the stove, a bolt slides back, and the firebox door swings open.
+The last dial clicks into place. Inside the stove, a bolt slides back, and the firebox door swings open. #line:Cafe_LockOpens-1
 ===
 title: Cafe_DialsBlind
 ---
-Signs cut into brass.
+Signs cut into brass. #line:Cafe_DialsBlind-1
 <<if met("item:aoi_notes")>>
-The notes you carry name some of these signs, but not which three belong here. They were copied from a carved stone at the shrine.
+The notes you carry name some of these signs, but not which three belong here. They were copied from a carved stone at the shrine. #line:Cafe_DialsBlind-2
 <<else>>
-You can't read them, and turning them blind does nothing.
+You can't read them, and turning them blind does nothing. #line:Cafe_DialsBlind-3
 <<endif>>
 ===
 title: Cafe_DialsSet
 ---
-The dials won't turn any more. The lock is open.
+The dials won't turn any more. The lock is open. #line:Cafe_DialsSet-1
 ===
 title: Cafe_StoveEmpty
 ---
-The firebox is open. Cold ash, and nothing to burn.
+The firebox is open. Cold ash, and nothing to burn. #line:Cafe_StoveEmpty-1
 ===
 title: Cafe_CharcoalAlone
 ---
-Charcoal won't catch from a match on its own. It needs something that burns fast first.
+Charcoal won't catch from a match on its own. It needs something that burns fast first. #line:Cafe_CharcoalAlone-1
 ===
 title: Cafe_PaperAlone
 ---
-Paper on its own would flare up and die. It needs something to keep it going.
+Paper on its own would flare up and die. It needs something to keep it going. #line:Cafe_PaperAlone-1
 ===
 title: Cafe_NothingToBurn
 ---
-There's nothing in the firebox to light.
+There's nothing in the firebox to light. #line:Cafe_NothingToBurn-1
 ===
 title: Cafe_Loaded
 ---
-You pack the kindling into the firebox.
+You pack the kindling into the firebox. #line:Cafe_Loaded-1
 ===
 title: Cafe_StoveReady
 ---
-Kindling waits in the firebox. It only needs a flame.
+Kindling waits in the firebox. It only needs a flame. #line:Cafe_StoveReady-1
 ===
 title: Cafe_Fire
 ---
-The match catches the paper, and the paper catches the charcoal.
-The stove ticks, then roars. For the first time, warmth spills into the room.
-The frost on the windows starts to run.
-Only a fire wakes the sleeper.
+The match catches the paper, and the paper catches the charcoal. #line:Cafe_Fire-1
+The stove ticks, then roars. For the first time, warmth spills into the room. #line:Cafe_Fire-2
+The frost on the windows starts to run. #line:Cafe_Fire-3
+Only a fire wakes the sleeper. #line:Cafe_Fire-4
 <<jump Ending>>
 ===
 title: Cafe_Armchair
 ---
-A worn armchair, turned toward the stove. Sitting down would be very easy.
+A worn armchair, turned toward the stove. Sitting down would be very easy. #line:Cafe_Armchair-1
 ===
 title: Cafe_Door
 ---
-The door has frozen shut behind you. Ice fills the frame. You won't get out this way.
+The door has frozen shut behind you. Ice fills the frame. You won't get out this way. #line:Cafe_Door-1
 ===
 title: Cafe_Bell
 ---
-A brass bell over the door.
+A brass bell over the door. #line:Cafe_Bell-1
 <<if met("flag:clue_underpass_bells")>>
-The bells you heard from the underpass. Small ones, the kind that hang on a shop door.
+The bells you heard from the underpass. Small ones, the kind that hang on a shop door. #line:Cafe_Bell-2
 <<endif>>
 ===
 title: Cafe_Window
 ---
-Snow falls past the glass. The street outside is already gone under it.
+Snow falls past the glass. The street outside is already gone under it. #line:Cafe_Window-1
 ===
 title: Cafe_Newspaper
 ---
 <<if met("item:newspaper | item:kindling | flag:cafe_stove_loaded")>>
-Only the ads are left on the table.
+Only the ads are left on the table. #line:Cafe_Newspaper-1
 <<else>>
-A newspaper on the table, dry and folded. The date has been torn off. You take it.
+A newspaper on the table, dry and folded. The date has been torn off. You take it. #line:Cafe_Newspaper-2
 <<give newspaper>>
 <<endif>>
 ===
 title: Cafe_Photo
 ---
-A photo of an old man by this stove, laughing, a match in his hand.
-Under it, in pen, someone has written "Mori's stove only listens to the old rule."
+A photo of an old man by this stove, laughing, a match in his hand. #line:Cafe_Photo-1
+Under it, in pen, someone has written "Mori's stove only listens to the old rule." #line:Cafe_Photo-2
 <<flag clue_cafe_stove>>
 ===
 title: Made_kindling
 ---
-You twist the newspaper around a handful of charcoal. Kindling.
+You twist the newspaper around a handful of charcoal. Kindling. #line:Made_kindling-1
 ===

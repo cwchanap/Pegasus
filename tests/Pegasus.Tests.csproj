@@ -12,6 +12,7 @@
     <Compile Include="../puzzles/rules/**/*.cs" LinkBase="Linked/puzzles" />
     <Compile Include="../world/motion/**/*.cs" LinkBase="Linked/motion" />
     <Compile Include="../dialogue/LineTags.cs" Link="Linked/dialogue/LineTags.cs" />
+    <Compile Include="../tools/strings/StringsTable.cs" Link="Linked/tools/StringsTable.cs" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />

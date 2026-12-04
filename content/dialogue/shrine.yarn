@@ -1,134 +1,134 @@
 title: Shrine_LanternsDay
 ---
-Five stone lanterns line the path from the gate to the hall.
-The one by the gate is black with soot. Each one after it is a little cleaner, and the one by the hall is almost white.
+Five stone lanterns line the path from the gate to the hall. #line:Shrine_LanternsDay-1
+The one by the gate is black with soot. Each one after it is a little cleaner, and the one by the hall is almost white. #line:Shrine_LanternsDay-2
 <<flag clue_lantern_soot>>
 ===
 title: Lantern_1
 ---
 <<if met("flag:lanterns_lit")>>
-The lantern by the gate burns steadily. Snow drips from its cap.
+The lantern by the gate burns steadily. Snow drips from its cap. #line:Lantern_1-1
 <<else>>
-The lantern by the gate. Its stone is black with old soot.
-Down the path, each lantern is cleaner than the one before it, from the black one by the gate to the almost white one by the hall.
+The lantern by the gate. Its stone is black with old soot. #line:Lantern_1-2
+Down the path, each lantern is cleaner than the one before it, from the black one by the gate to the almost white one by the hall. #line:Lantern_1-3
 <<flag clue_lantern_soot>>
 <<endif>>
 ===
 title: Lantern_2
 ---
 <<if met("flag:lanterns_lit")>>
-The second lantern burns steadily.
+The second lantern burns steadily. #line:Lantern_2-1
 <<else>>
-Dark grey with soot. Not quite as black as the one by the gate.
-Down the path, each lantern is cleaner than the one before it, from the black one by the gate to the almost white one by the hall.
+Dark grey with soot. Not quite as black as the one by the gate. #line:Lantern_2-2
+Down the path, each lantern is cleaner than the one before it, from the black one by the gate to the almost white one by the hall. #line:Lantern_2-3
 <<flag clue_lantern_soot>>
 <<endif>>
 ===
 title: Lantern_3
 ---
 <<if met("flag:lanterns_lit")>>
-The middle lantern burns steadily.
+The middle lantern burns steadily. #line:Lantern_3-1
 <<else>>
-The middle lantern. A little soot, about half as much as the first.
-Down the path, each lantern is cleaner than the one before it, from the black one by the gate to the almost white one by the hall.
+The middle lantern. A little soot, about half as much as the first. #line:Lantern_3-2
+Down the path, each lantern is cleaner than the one before it, from the black one by the gate to the almost white one by the hall. #line:Lantern_3-3
 <<flag clue_lantern_soot>>
 <<endif>>
 ===
 title: Lantern_4
 ---
 <<if met("flag:lanterns_lit")>>
-The fourth lantern burns steadily.
+The fourth lantern burns steadily. #line:Lantern_4-1
 <<else>>
-Only a faint ring of soot under the cap.
-Down the path, each lantern is cleaner than the one before it, from the black one by the gate to the almost white one by the hall.
+Only a faint ring of soot under the cap. #line:Lantern_4-2
+Down the path, each lantern is cleaner than the one before it, from the black one by the gate to the almost white one by the hall. #line:Lantern_4-3
 <<flag clue_lantern_soot>>
 <<endif>>
 ===
 title: Lantern_5
 ---
 <<if met("flag:lanterns_lit")>>
-The lantern by the hall burns steadily. Its stone looks new in the light.
+The lantern by the hall burns steadily. Its stone looks new in the light. #line:Lantern_5-1
 <<else>>
-The lantern by the hall. The stone is almost clean, as if it has hardly ever burned.
-Down the path, each lantern is cleaner than the one before it, from the black one by the gate to the almost white one by the hall.
+The lantern by the hall. The stone is almost clean, as if it has hardly ever burned. #line:Lantern_5-2
+Down the path, each lantern is cleaner than the one before it, from the black one by the gate to the almost white one by the hall. #line:Lantern_5-3
 <<flag clue_lantern_soot>>
 <<endif>>
 ===
 title: Shrine_OfferingBox
 ---
 <<if met("item:matchbox")>>
-The offering box. Only snow in it now.
+The offering box. Only snow in it now. #line:Shrine_OfferingBox-1
 <<else>>
-The offering box is full of snow. Under it, someone has left a box of matches. Dry, somehow.
+The offering box is full of snow. Under it, someone has left a box of matches. Dry, somehow. #line:Shrine_OfferingBox-2
 <<give matchbox>>
 <<endif>>
 ===
 title: Lanterns_GutterBehind
 ---
-The match flares. The flame leans back towards the gate, then dies. Something behind this lantern is still dark.
+The match flares. The flame leans back towards the gate, then dies. Something behind this lantern is still dark. #line:Lanterns_GutterBehind-1
 ===
 title: Lanterns_GutterAhead
 ---
-The match flares. The flame leans towards the hall, then dies, as if a lantern further down the path were already burning.
+The match flares. The flame leans towards the hall, then dies, as if a lantern further down the path were already burning. #line:Lanterns_GutterAhead-1
 ===
 title: Lanterns_Out
 ---
-The flame shrinks and goes out. The stone is cold again.
+The flame shrinks and goes out. The stone is cold again. #line:Lanterns_Out-1
 ===
 title: Lanterns_Solved
 ---
-The last lantern catches. Five flames burn in a row, from the gate to the hall.
-Behind them, the snow slides off the hall doors with a soft hiss.
+The last lantern catches. Five flames burn in a row, from the gate to the hall. #line:Lanterns_Solved-1
+Behind them, the snow slides off the hall doors with a soft hiss. #line:Lanterns_Solved-2
 ===
 title: CloseUp_Nothing
 ---
-Nothing happens.
+Nothing happens. #line:CloseUp_Nothing-1
 ===
 title: Hall_Sealed
 ---
-The hall doors are packed with snow, frozen as hard as stone.
-Along the path behind you, two of the lanterns stand dark.
+The hall doors are packed with snow, frozen as hard as stone. #line:Hall_Sealed-1
+Along the path behind you, two of the lanterns stand dark. #line:Hall_Sealed-2
 ===
 title: Tablet_Unreadable
 ---
-A stone slab, taller than you, stands in the middle of the hall. Five signs are carved down its face.
-The marks are old and strange. You can't read a single one.
-Someone who has studied the old script could. Or a friend who has.
+A stone slab, taller than you, stands in the middle of the hall. Five signs are carved down its face. #line:Tablet_Unreadable-1
+The marks are old and strange. You can't read a single one. #line:Tablet_Unreadable-2
+Someone who has studied the old script could. Or a friend who has. #line:Tablet_Unreadable-3
 <<flag clue_tablet_unreadable>>
 ===
 title: Tablet_Gate
 ---
-Two posts and a beam, like the torii outside. Gate.
+Two posts and a beam, like the torii outside. Gate. #line:Tablet_Gate-1
 ===
 title: Tablet_Cold
 ---
-Three strokes, each shorter than the last, like snow settling. Cold.
+Three strokes, each shorter than the last, like snow settling. Cold. #line:Tablet_Cold-1
 ===
 title: Tablet_Sleep
 ---
-A closed eye. Sleep.
+A closed eye. Sleep. #line:Tablet_Sleep-1
 ===
 title: Tablet_Fire
 ---
-Three flames, the middle one tallest. Fire.
+Three flames, the middle one tallest. Fire. #line:Tablet_Fire-1
 ===
 title: Tablet_Wake
 ---
-An open eye in a frame. Wake.
+An open eye in a frame. Wake. #line:Tablet_Wake-1
 ===
 title: Tablet_Read
 ---
 <<if met("knowledge >= 2")>>
-The library books were good for something. The last sign gives itself up.
+The library books were good for something. The last sign gives itself up. #line:Tablet_Read-1
 <<else>>
-Aoi's notes fill in the last sign. She was right about "sleep".
+Aoi's notes fill in the last sign. She was right about "sleep". #line:Tablet_Read-2
 <<endif>>
 <<jump Tablet_Rule>>
 ===
 
 title: Tablet_Rule
 ---
-Read top to bottom, it is a rule, not a prayer.
-Through the gate, into the cold, one sleeps. Only a fire wakes the sleeper.
+Read top to bottom, it is a rule, not a prayer. #line:Tablet_Rule-1
+Through the gate, into the cold, one sleeps. Only a fire wakes the sleeper. #line:Tablet_Rule-2
 <<flag clue_tablet>>
 ===

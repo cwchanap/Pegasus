@@ -24,14 +24,14 @@ public record Gains(int Knowledge = 0, int Guts = 0, int Fitness = 0, int Money 
     public string Describe(GameState s, string? bondName = null)
     {
         var parts = new List<string>();
-        if (Money != 0) parts.Add($"Money {(Money > 0 ? "+" : "-")}{Format.Yen(System.Math.Abs(Money))}");
+        if (Money != 0) parts.Add(L10n.Tr("Money {0}", (Money > 0 ? "+" : "-") + Format.Yen(System.Math.Abs(Money))));
         foreach (var (stat, amount) in StatGains())
-            parts.Add(amount > 0 && s.GetStat(stat) >= GameState.MaxStat ? $"{stat} (max)" : $"{stat} {amount:+0;-0}");
+            parts.Add(amount > 0 && s.GetStat(stat) >= GameState.MaxStat ? L10n.Tr("{0} (max)", StatNames.Name(stat)) : $"{StatNames.Name(stat)} {amount:+0;-0}");
         if (BondWith != "" && Bond != 0)
         {
-            var bond = bondName == null ? "Bond" : $"Bond with {bondName}";
-            parts.Add(Bond > 0 && s.GetBond(BondWith) >= GameState.MaxBond ? $"{bond} (max)" : $"{bond} {Bond:+0;-0}");
+            var bond = bondName == null ? L10n.Tr("Bond") : L10n.Tr("Bond with {0}", L10n.Tr(bondName));
+            parts.Add(Bond > 0 && s.GetBond(BondWith) >= GameState.MaxBond ? L10n.Tr("{0} (max)", bond) : $"{bond} {Bond:+0;-0}");
         }
-        return parts.Count == 0 ? "Nothing" : string.Join(" · ", parts);
+        return parts.Count == 0 ? L10n.Tr("Nothing") : string.Join(" · ", parts);
     }
 }
