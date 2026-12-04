@@ -44,5 +44,5 @@ public static class DayCycle
     }
 
     private static string? Caption(GameState s) =>
-        s.HasFlag(Flags.Ended) ? null : s.Slot == TimeSlot.Night ? "3:00 AM" : Clock.Describe(s);
+        s.HasFlag(Flags.Ended) ? null : s.Slot == TimeSlot.Night ? L10n.Tr("3:00 AM") : Clock.Describe(s);
 }

@@ -12,11 +12,11 @@ public static class Activities
         var node = activity.SceneFor(Game.State);
         if (node == "") PassTime(activity);
         // No scene, no slot spent: a missed milestone scene must stay replayable.
-        else if (!Conversation.Start(node, () => PassTime(activity))) Toast.Show("Not now");
+        else if (!Conversation.Start(node, () => PassTime(activity))) Toast.Show(L10n.Tr("Not now"));
     }
 
     /// <summary>Fade out with the outcome line, spend the slot and apply the gains, then toast them.</summary>
-    private static void PassTime(ActivityData activity) => SceneRouter.Instance.Interlude(activity.Outcome, () =>
+    private static void PassTime(ActivityData activity) => SceneRouter.Instance.Interlude(L10n.Tr(activity.Outcome), () =>
     {
         var s = Game.State;
         var gained = activity.Describe(s);

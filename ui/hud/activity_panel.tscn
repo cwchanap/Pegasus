@@ -34,6 +34,7 @@ layout_mode = 2
 theme_type_variation = &"PanelHead"
 
 [node name="Title" type="Label" parent="Card/Col/Head"]
+auto_translate_mode = 2
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"TitleLabel"
@@ -62,6 +63,7 @@ theme_type_variation = &"CaptionDark"
 text = "SPENDS"
 
 [node name="Spends" type="Label" parent="Card/Col/Body/Col/Grid"]
+auto_translate_mode = 2
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"SpendLabel"
@@ -73,6 +75,7 @@ theme_type_variation = &"CaptionDark"
 text = "GAIN"
 
 [node name="Gain" type="Label" parent="Card/Col/Body/Col/Grid"]
+auto_translate_mode = 2
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"GainLabel"
@@ -100,12 +103,14 @@ theme_override_constants/separation = 12
 alignment = 1
 
 [node name="Key" type="Label" parent="Card/Col/Body/Col/Buttons/Do/Row"]
+auto_translate_mode = 2
 layout_mode = 2
 theme_type_variation = &"KeyCapLight"
 text = "E"
 vertical_alignment = 1
 
 [node name="DoText" type="Label" parent="Card/Col/Body/Col/Buttons/Do/Row"]
+auto_translate_mode = 2
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"ButtonText"
@@ -130,6 +135,7 @@ theme_override_constants/separation = 12
 alignment = 1
 
 [node name="Key" type="Label" parent="Card/Col/Body/Col/Buttons/Cancel/Row"]
+auto_translate_mode = 2
 layout_mode = 2
 theme_type_variation = &"KeyCap"
 text = "Esc"

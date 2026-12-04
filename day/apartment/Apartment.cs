@@ -29,8 +29,8 @@ public partial class Apartment : DayLocation
             s.SetFlag(Flags.IntroSeen);
             Conversation.Start("Home_Intro", () =>
             {
-                Toast.Show("WASD or the arrow keys to walk");
-                Toast.Show("E or Space to look, talk and use");
+                Toast.Show(L10n.Tr("WASD or the arrow keys to walk"));
+                Toast.Show(L10n.Tr("E or Space to look, talk and use"));
                 Game.Save(); // nothing else has happened yet, so Continue won't play the intro again
             });
         }
@@ -44,6 +44,6 @@ public partial class Apartment : DayLocation
     private void OnBed()
     {
         if (Clock.CanSleep(Game.State)) DayCycle.GoToBed();
-        else Toast.Show("It's too early to sleep.");
+        else Toast.Show(L10n.Tr("It's too early to sleep."));
     }
 }

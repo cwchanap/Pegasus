@@ -43,6 +43,8 @@ public partial class Conversation : CanvasLayer
             GD.PushError($"Conversation: no Yarn node named '{node}'.");
             return false;
         }
+        // Yarn reads a line's text for its language by line ID (content/i18n/strings.csv); English is the script itself.
+        if (Instance.Runner!.LineProvider is LineProviderBehaviour lines) lines.LocaleCode = TranslationServer.GetLocale().Replace('_', '-');
         Active = true;
         Instance._node = node;
         InputLock.Acquire(nameof(Conversation));

@@ -34,12 +34,14 @@ theme_override_constants/separation = -4
 alignment = 1
 
 [node name="Date" type="Label" parent="Row/DateBlock/Col"]
+auto_translate_mode = 2
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"DateLabel"
 text = "7/13"
 
 [node name="Weekday" type="Label" parent="Row/DateBlock/Col"]
+auto_translate_mode = 2
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"WeekdayLabel"
@@ -62,6 +64,7 @@ mouse_filter = 2
 theme_override_constants/separation = 8
 
 [node name="Afternoon" type="RichTextLabel" parent="Row/Info/Col/Pills"]
+auto_translate_mode = 2
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
@@ -73,6 +76,7 @@ scroll_active = false
 autowrap_mode = 0
 
 [node name="Evening" type="RichTextLabel" parent="Row/Info/Col/Pills"]
+auto_translate_mode = 2
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
@@ -84,6 +88,7 @@ scroll_active = false
 autowrap_mode = 0
 
 [node name="Place" type="Label" parent="Row/Info/Col"]
+auto_translate_mode = 2
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"HudLabel"

@@ -76,6 +76,7 @@ theme_type_variation = &"CaptionLabel"
 text = "SELECTED"
 
 [node name="Title" type="Label" parent="Board/Panel/Col/Head/Col"]
+auto_translate_mode = 2
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"TitleLabel"
@@ -93,6 +94,7 @@ layout_mode = 2
 theme_override_constants/separation = 18
 
 [node name="Blurb" type="Label" parent="Board/Panel/Col/Body/Col"]
+auto_translate_mode = 2
 unique_name_in_owner = true
 custom_minimum_size = Vector2(330, 0)
 layout_mode = 2
@@ -122,12 +124,14 @@ theme_override_constants/separation = 12
 alignment = 1
 
 [node name="Key" type="Label" parent="Board/Panel/Col/Body/Col/Go/Row"]
+auto_translate_mode = 2
 layout_mode = 2
 theme_type_variation = &"KeyCapLight"
 text = "E"
 vertical_alignment = 1
 
 [node name="GoText" type="Label" parent="Board/Panel/Col/Body/Col/Go/Row"]
+auto_translate_mode = 2
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"ButtonText"

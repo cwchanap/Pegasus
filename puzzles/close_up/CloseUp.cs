@@ -174,7 +174,7 @@ public partial class CloseUp : CanvasLayer
     {
         var views = _puzzle!.Views;
         for (var i = 0; i < views.Count; i++) views[i].Visible = i == _view;
-        var title = $"{_puzzle.Title} · {ViewName(views[_view])}".ToUpperInvariant();
+        var title = $"{L10n.Tr(_puzzle.Title)} · {ViewName(views[_view])}".ToUpperInvariant();
         GetNode<Label>("%Title").Text = title;
         GetNode<Label>("%Dots").Text = views.Count > 1 ? string.Join(" ", views.Select((_, i) => i == _view ? "●" : "○")) : "";
         var prev = GetNode<Button>("%Prev");
@@ -185,7 +185,8 @@ public partial class CloseUp : CanvasLayer
         next.Text = "›\n" + ViewName(views[(_view + 1) % views.Count]).ToUpperInvariant().Replace(" ", "\n");
     }
 
-    private static string ViewName(Node view) => view.Name.ToString().Capitalize();
+    /// <summary>A view's name for the title and arrows: its `metadata/title`, else its node name.</summary>
+    private static string ViewName(Node view) => L10n.Tr((string)view.GetMeta("title", view.Name.ToString().Capitalize()));
 
     private void Turn(int step)
     {
@@ -214,7 +215,7 @@ public partial class CloseUp : CanvasLayer
         var tag = GetNode<Label>("%Tag");
         tag.Visible = spot.Label != "";
         if (!tag.Visible) return;
-        tag.Text = spot.Label;
+        tag.Text = L10n.Tr(spot.Label);
         tag.ResetSize();
         var size = tag.Size;
         var rect = spot.GetGlobalRect();
@@ -305,8 +306,8 @@ public partial class CloseUp : CanvasLayer
 
     private void ShowUsing()
     {
-        GetNode<Label>("%UsingName").Text = _using == null ? "Nothing" : ItemSlots.Data(_using).DisplayName;
-        GetNode<Label>("%UsingHint").Text = _using == null ? "Pick an item, then a hotspot." : "Use it on a hotspot or an item.";
+        GetNode<Label>("%UsingName").Text = _using == null ? L10n.Tr("Nothing") : L10n.Tr(ItemSlots.Data(_using).DisplayName);
+        GetNode<Label>("%UsingHint").Text = _using == null ? L10n.Tr("Pick an item, then a hotspot.") : L10n.Tr("Use it on a hotspot or an item.");
     }
 
     private void ShowWarmth()

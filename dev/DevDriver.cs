@@ -17,6 +17,7 @@ namespace Pegasus.Dev;
 ///   --at=X,Z              put the player at X,Z on frame 2 (skip the walk to a spot; needs a
 ///                         gameplay scene, exits 1 if there is no player)
 ///   --yarn=Node@A         start the Yarn node as a conversation on frame A (any scene)
+///   --lang=ja             show the game in this language (en, ja, zh_Hant) without saving the setting
 ///   --talk[=F]            advance any conversation by itself (picks the focused, first open choice), until frame F if given
 /// Frames count while the tree is paused too (fades, the Tab menu), so a shot can catch them.
 /// </summary>
@@ -47,6 +48,7 @@ public partial class DevDriver : Node
             {
                 case "--shot": _shotPath = value; break;
                 case "--shot-frames": _shotFrame = int.Parse(value); break;
+                case "--lang": Pegasus.Core.Language.Use(value); break;
                 case "--state":
                     try { Pegasus.Core.Game.Load(Pegasus.Core.SaveData.FromJson(System.IO.File.ReadAllText(value))); }
                     catch (System.Exception e) when (e is System.IO.IOException or System.Text.Json.JsonException)

@@ -45,7 +45,8 @@ public static class YarnBindings
         }));
         runner.AddCommandHandler("unflag", (Action<string>)(flag => Game.State.SetFlag(flag, false)));
         runner.AddCommandHandler("bond", (Action<string, int>)((who, amount) => Game.State.AddBond(who, amount)));
-        runner.AddCommandHandler("wake_up", (Action<string>)(why => DayCycle.WakeUp(why)));
-        runner.AddCommandHandler("end_game", (Action<string>)(caption => DayCycle.Finish(caption)));
+        // A command's quoted text is interface text, keyed by its English in content/i18n/strings.csv.
+        runner.AddCommandHandler("wake_up", (Action<string>)(why => DayCycle.WakeUp(L10n.Tr(why))));
+        runner.AddCommandHandler("end_game", (Action<string>)(caption => DayCycle.Finish(L10n.Tr(caption))));
     }
 }

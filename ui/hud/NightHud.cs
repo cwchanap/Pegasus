@@ -59,7 +59,7 @@ public partial class NightHud : CanvasLayer
     public void SetLight(string? name, bool on)
     {
         GetNode<Control>("%Held").Visible = name != null;
-        GetNode<Label>("%HeldName").Text = name?.ToUpperInvariant() ?? "";
+        GetNode<Label>("%HeldName").Text = name == null ? "" : L10n.Tr(name).ToUpperInvariant();
         GetNode<PanelContainer>("%Slot").ThemeTypeVariation = on ? "HeldSlotOn" : "HeldSlot";
     }
 

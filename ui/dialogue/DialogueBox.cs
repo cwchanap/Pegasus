@@ -73,7 +73,7 @@ public partial class DialogueBox : Control, DialoguePresenterBase
     {
         ShowSpeaker(Conversation.Instance.FindCharacter(line.CharacterName), line.CharacterName, LineTags.GetMood(line.Metadata));
         _text.Text = line.TextWithoutCharacterName.Text;
-        _hint.Text = "Next";
+        _hint.Text = L10n.Tr("Next");
         _text.VisibleRatio = 0;
         _reveal?.Kill();
         _reveal = CreateTween();
@@ -89,7 +89,7 @@ public partial class DialogueBox : Control, DialoguePresenterBase
 
     public async YarnTask<DialogueOption?> RunOptionsAsync(DialogueOption[] options, CancellationToken cancellationToken)
     {
-        _hint.Text = "Choose";
+        _hint.Text = L10n.Tr("Choose");
         _choice = new TaskCompletionSource<DialogueOption?>();
         var number = 1;
         foreach (var option in options.Where(o => o.IsAvailable))
@@ -101,7 +101,7 @@ public partial class DialogueBox : Control, DialoguePresenterBase
             // that every presenter answers with null, so fallthrough cannot work: show the
             // locked rows, then end the conversation on the next press instead of freezing.
             GD.PushError("DialogueBox: every choice is locked or hidden; ending the conversation.");
-            _hint.Text = "Close";
+            _hint.Text = L10n.Tr("Close");
             if (_buttons.Count == 0) _choice.TrySetResult(null);
         }
         _buttons.FirstOrDefault(b => !b.Button.Disabled).Button?.GrabFocus();
@@ -192,13 +192,13 @@ public partial class DialogueBox : Control, DialoguePresenterBase
         MovePortrait(profile, art);
         _portrait.Visible = art != null;
         _plate.Visible = name != null;
-        _name.Text = profile?.DisplayName ?? name ?? "";
+        _name.Text = L10n.Tr(profile?.DisplayName ?? name ?? "");
         var details = new List<string>();
-        if (!string.IsNullOrEmpty(profile?.Subtitle)) details.Add(profile.Subtitle);
+        if (!string.IsNullOrEmpty(profile?.Subtitle)) details.Add(L10n.Tr(profile.Subtitle));
         if (profile is { HasBond: true })
         {
             var bond = Game.State.GetBond(profile.Id);
-            details.Add("Bond " + new string('◆', bond) + new string('◇', GameState.MaxBond - bond));
+            details.Add(L10n.Tr("Bond") + " " + new string('◆', bond) + new string('◇', GameState.MaxBond - bond));
         }
         _subtitle.Text = string.Join(" · ", details);
         // The plate takes the speaker's colour on top of the theme's NamePlate style.
@@ -294,11 +294,12 @@ public partial class DialogueBox : Control, DialoguePresenterBase
         if (tagText != "")
             row.AddChild(RowLabel(tagText.ToUpperInvariant(), locked ? "TagMuted" : "TagYellow"));
         var text = RowLabel(option.Line.TextWithoutCharacterName.Text, locked ? "ChoiceTextLocked" : "ChoiceText");
+        text.AutoTranslateMode = AutoTranslateModeEnum.Disabled; // Yarn has translated it
         text.SizeFlagsHorizontal = SizeFlags.ExpandFill;
         text.TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis;
         row.AddChild(text);
         if (locked && condition is StatAtLeast stat)
-            row.AddChild(RowLabel($"{stat.Stat} {Game.State.GetStat(stat.Stat)} of {stat.Level}", "FaintLabel"));
+            row.AddChild(RowLabel(L10n.Tr("{0} {1} of {2}", StatNames.Name(stat.Stat), Game.State.GetStat(stat.Stat), stat.Level), "FaintLabel"));
 
         // Dark text only while the white focus style is drawn: a mouse click keeps focus on the
         // button but hides its style, which left dark text on the dark row.
@@ -336,7 +337,7 @@ public partial class DialogueBox : Control, DialoguePresenterBase
         box.OffsetLeft = 60; box.OffsetRight = -60; box.OffsetTop = -205; box.OffsetBottom = -36;
         AddChild(box);
 
-        _text = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart, MouseFilter = MouseFilterEnum.Ignore, ThemeTypeVariation = "DialogueText" };
+        _text = new Label { AutoTranslateMode = AutoTranslateModeEnum.Disabled, AutowrapMode = TextServer.AutowrapMode.WordSmart, MouseFilter = MouseFilterEnum.Ignore, ThemeTypeVariation = "DialogueText" };
         _text.AnchorRight = 1; _text.AnchorBottom = 1;
         _text.OffsetLeft = 340; _text.OffsetTop = 44; _text.OffsetRight = -40; _text.OffsetBottom = -40;
         box.AddChild(_text);
@@ -347,7 +348,7 @@ public partial class DialogueBox : Control, DialoguePresenterBase
         hintRow.OffsetLeft = -140; hintRow.OffsetRight = -22; hintRow.OffsetTop = -44; hintRow.OffsetBottom = -14;
         hintRow.Alignment = BoxContainer.AlignmentMode.End;
         hintRow.AddChild(RowLabel("E", "KeyCapGrey"));
-        _hint = RowLabel("Next", "MutedLabel");
+        _hint = RowLabel(L10n.Tr("Next"), "MutedLabel");
         hintRow.AddChild(_hint);
         box.AddChild(hintRow);
 

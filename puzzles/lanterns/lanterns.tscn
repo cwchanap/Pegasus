@@ -22,6 +22,7 @@ Title = "Shrine"
 SolvedFlag = "lanterns_lit"
 
 [node name="LanternPath" type="Control" parent="."]
+metadata/title = "Lantern path"
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

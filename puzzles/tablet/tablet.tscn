@@ -22,6 +22,7 @@ Title = "Shrine"
 SolvedFlag = "tablet_read"
 
 [node name="MainHall" type="Control" parent="."]
+metadata/title = "Main hall"
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

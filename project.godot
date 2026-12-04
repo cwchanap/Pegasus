@@ -112,6 +112,11 @@ snow_amount={
 "value": 0.0
 }
 
+[internationalization]
+
+locale/include_text_server_data=true
+locale/translations=PackedStringArray("res://content/i18n/strings.ja.translation", "res://content/i18n/strings.zh_Hant.translation")
+
 [layer_names]
 
 3d_physics/layer_1="world"

@@ -26,9 +26,9 @@ public partial class Notebook : VBoxContainer
         {
             var card = Entry!.Instantiate<Control>();
             var when = card.GetNode<Label>("%When");
-            when.Text = clue.Title.ToUpperInvariant();
+            when.Text = L10n.Tr(clue.Title).ToUpperInvariant();
             when.ThemeTypeVariation = clue.ByDay ? "ClueWhenDay" : "ClueWhen";
-            card.GetNode<Label>("%Text").Text = clue.Text;
+            card.GetNode<Label>("%Text").Text = L10n.Tr(clue.Text);
             // Focusable so arrow keys can reach and scroll the column; focus is the mockup's selected card.
             card.FocusMode = Control.FocusModeEnum.All;
             card.FocusEntered += () => card.ThemeTypeVariation = "ClueCardOn";

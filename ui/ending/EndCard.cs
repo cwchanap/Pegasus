@@ -17,7 +17,9 @@ public partial class EndCard : Control
         AudioService.PlayMusic(Music);
         AudioService.PlayAmbience(Ambience);
         var days = Game.State.Day;
-        GetNode<Label>("%Days").Text = $"You found your way out of the cold in {days} {(days == 1 ? "day" : "days")}.";
+        GetNode<Label>("%Days").Text = days == 1
+            ? L10n.Tr("You found your way out of the cold in {0} day.", days)
+            : L10n.Tr("You found your way out of the cold in {0} days.", days);
         var leave = GetNode<Button>("%Leave");
         leave.Pressed += Leave;
         leave.GrabFocus();

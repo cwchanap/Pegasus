@@ -1,4 +1,5 @@
 using Godot;
+using Pegasus.Core;
 using Pegasus.World;
 
 namespace Pegasus.UI;
@@ -27,7 +28,7 @@ public partial class InteractPrompt : Control
     {
         _target = focused;
         if (focused == null) Visible = false; // now, even while a fade has the tree paused
-        else if (VerbLabel != null) VerbLabel.Text = focused.Prompt;
+        else if (VerbLabel != null) VerbLabel.Text = L10n.Tr(focused.Prompt);
     }
 
     public override void _Process(double delta)

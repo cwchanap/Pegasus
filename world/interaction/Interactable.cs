@@ -16,7 +16,7 @@ public partial class Interactable : Area3D
     [Signal] public delegate void InteractedEventHandler();
 
     /// <summary>Verb shown in the prompt, e.g. "Examine", "Open", "Talk".</summary>
-    [Export] public string Prompt { get; set; } = "Examine";
+    [Export] public string Prompt { get; set; } = L10n.Key("Examine");
 
     /// <summary>Height above the origin where the prompt floats.</summary>
     [Export] public float PromptHeight { get; set; } = 1.5f;

@@ -20,7 +20,7 @@ public partial class ShopPanel : Control
     {
         if (Visible || !InputLock.IsFree) return;
         _shop = shop;
-        GetNode<Label>("%Title").Text = shop.Title;
+        GetNode<Label>("%Title").Text = L10n.Tr(shop.Title);
         Visible = true;
         InputLock.Acquire(nameof(ShopPanel));
         Refresh();
@@ -40,7 +40,7 @@ public partial class ShopPanel : Control
     {
         if (!Game.State.TryBuy(item.Id, item.Price)) return;
         AudioService.PlaySfx(Sfx.ItemGet);
-        Toast.Show($"Bought: {item.DisplayName}");
+        Toast.Show(L10n.Tr("Bought: {0}", L10n.Tr(item.DisplayName)));
         Refresh();
     }
 
@@ -84,20 +84,20 @@ public partial class ShopPanel : Control
         text.AddThemeConstantOverride("separation", 2);
         var head = new HBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
         head.AddThemeConstantOverride("separation", 10);
-        head.AddChild(new Label { Text = item.DisplayName, ThemeTypeVariation = "DarkTitle" });
+        head.AddChild(new Label { Text = L10n.Tr(item.DisplayName), ThemeTypeVariation = "DarkTitle" });
         if (item.Warmth > 0)
-            head.AddChild(new Label { Text = $"WARMTH +{item.Warmth}", ThemeTypeVariation = "TagTeal", SizeFlagsVertical = SizeFlags.ShrinkCenter });
+            head.AddChild(new Label { Text = L10n.Tr("WARMTH +{0}", item.Warmth), ThemeTypeVariation = "TagTeal", SizeFlagsVertical = SizeFlags.ShrinkCenter });
         text.AddChild(head);
         text.AddChild(new Label
         {
-            Text = item.Description,
+            Text = L10n.Tr(item.Description),
             ThemeTypeVariation = "MutedLabel",
             AutowrapMode = TextServer.AutowrapMode.WordSmart,
             CustomMinimumSize = new Vector2(420, 0),
         });
         line.AddChild(text);
 
-        var price = owned ? "Owned" : s.Money < item.Price ? $"Need {Format.Yen(item.Price)}" : Format.Yen(item.Price);
+        var price = owned ? L10n.Tr("Owned") : s.Money < item.Price ? L10n.Tr("Need {0}", Format.Yen(item.Price)) : Format.Yen(item.Price);
         line.AddChild(new Label
         {
             Text = price,

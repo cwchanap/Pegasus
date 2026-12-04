@@ -25,14 +25,14 @@ public partial class ActivityPanel : Control
         var s = Game.State;
         if (!Clock.CanSpendSlot(s))
         {
-            Toast.Show("It's late. Nothing left today but sleep.");
+            Toast.Show(L10n.Tr("It's late. Nothing left today but sleep."));
             return;
         }
         _activity = activity;
-        GetNode<Label>("%Title").Text = activity.Title;
-        GetNode<Label>("%Spends").Text = $"{s.Slot} slot";
+        GetNode<Label>("%Title").Text = L10n.Tr(activity.Title);
+        GetNode<Label>("%Spends").Text = s.Slot == TimeSlot.Afternoon ? L10n.Tr("Afternoon slot") : L10n.Tr("Evening slot");
         GetNode<Label>("%Gain").Text = activity.Describe(s);
-        GetNode<Label>("%DoText").Text = activity.Verb;
+        GetNode<Label>("%DoText").Text = L10n.Tr(activity.Verb);
         Visible = true;
         InputLock.Acquire(nameof(ActivityPanel));
     }
