@@ -25,8 +25,15 @@ public partial class FollowCamera : Camera3D
     [Export] public bool Side { get; set; }
     /// <summary>World Z of the middle of the walk band (the depth the camera frames).</summary>
     [Export] public float SideDepth { get; set; }
-    /// <summary>The camera stops here (X from, X to), so it never shows past the ends of the strip. Equal values: no stop.</summary>
+    /// <summary>
+    /// The camera stops here (X from, X to), so a 16:9 window never shows past the ends of the strip.
+    /// A narrower window shows less to the sides, so there it goes on past a stop as far as it
+    /// takes to keep him in frame. Equal values: no stop.
+    /// </summary>
     [Export] public Vector2 SideLimits { get; set; }
+
+    /// <summary>How near a screen edge he may come (metres at his depth) before the camera goes past a stop.</summary>
+    private const float SideMargin = 0.6f;
 
     private Vector3 Offset => new Vector3(0, Height, Distance).Rotated(Vector3.Up, Mathf.DegToRad(YawDegrees));
 
@@ -61,6 +68,9 @@ public partial class FollowCamera : Camera3D
     {
         if (!Side) return at;
         var x = SideLimits.X < SideLimits.Y ? Mathf.Clamp(at.X, SideLimits.X, SideLimits.Y) : at.X;
-        return new Vector3(x, 0, SideDepth);
+        var screen = GetViewport().GetVisibleRect().Size;
+        var halfWidth = (SideDepth + Distance - at.Z) * Mathf.Tan(Mathf.DegToRad(Fov / 2)) * screen.X / screen.Y;
+        var reach = Mathf.Max(halfWidth - SideMargin, 0f);
+        return new Vector3(Mathf.Clamp(x, at.X - reach, at.X + reach), 0, SideDepth);
     }
 }

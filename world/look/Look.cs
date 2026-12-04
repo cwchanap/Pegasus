@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Godot;
 
 namespace Pegasus.World;
@@ -41,11 +42,14 @@ public static class Look
     /// Each call blends from the colours the scene was built with (kept as metadata on first touch),
     /// so it can be called again when the slot moves on. The slot only moves forward, so 0 does nothing.
     /// Edits its lights, its environment (a copy, so the scene's shared resource stays as built) and its sky backdrop.
+    /// A room has no sky backdrop, and the dark around it stays dark.
     /// </summary>
     public static void SetDusk(Node scene, float amount)
     {
         if (amount <= 0f) return;
-        foreach (var node in scene.FindChildren("*", "", true, false))
+        var nodes = scene.FindChildren("*", "", true, false);
+        var outdoors = nodes.Any(node => node is Backdrop);
+        foreach (var node in nodes)
         {
             switch (node)
             {
@@ -55,7 +59,7 @@ public static class Look
                 case WorldEnvironment { Environment: { } shared } world:
                     var env = world.HasMeta("dusk_ambient") ? shared : (Godot.Environment)shared.Duplicate();
                     env.AmbientLightColor = Built(world, "dusk_ambient", env.AmbientLightColor).Lerp(DuskShade, amount);
-                    env.BackgroundColor = Built(world, "dusk_sky", env.BackgroundColor).Lerp(DuskSky, amount);
+                    if (outdoors) env.BackgroundColor = Built(world, "dusk_sky", env.BackgroundColor).Lerp(DuskSky, amount);
                     world.Environment = env;
                     break;
                 case Backdrop sky:
