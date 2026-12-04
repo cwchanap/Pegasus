@@ -32,9 +32,6 @@ public partial class FollowCamera : Camera3D
     /// </summary>
     [Export] public Vector2 SideLimits { get; set; }
 
-    /// <summary>How near a screen edge he may come (metres at his depth) before the camera goes past a stop.</summary>
-    private const float SideMargin = 0.6f;
-
     private Vector3 Offset => new Vector3(0, Height, Distance).Rotated(Vector3.Up, Mathf.DegToRad(YawDegrees));
 
     public override void _Ready()
@@ -50,7 +47,12 @@ public partial class FollowCamera : Camera3D
     {
         if (Target == null) return;
         var weight = 1f - Mathf.Exp(-Smoothing * (float)delta);
-        GlobalPosition = GlobalPosition.Lerp(TargetPosition(Target.GetGlobalTransformInterpolated().Origin) + Offset, weight);
+        var at = Target.GetGlobalTransformInterpolated().Origin;
+        var goal = TargetPosition(at) + Offset;
+        var position = GlobalPosition.Lerp(goal, weight);
+        // The follow lags behind him, so a side camera keeps itself, not only its aim, within reach of him.
+        if (Side) position.X = SideFraming.Follow(GlobalPosition.X, goal.X, at.X, SideReach(at), weight);
+        GlobalPosition = position;
     }
 
     /// <summary>
@@ -67,10 +69,13 @@ public partial class FollowCamera : Camera3D
     private Vector3 TargetPosition(Vector3 at)
     {
         if (!Side) return at;
-        var x = SideLimits.X < SideLimits.Y ? Mathf.Clamp(at.X, SideLimits.X, SideLimits.Y) : at.X;
+        return new Vector3(SideFraming.Aim(at.X, SideLimits.X, SideLimits.Y, SideReach(at)), 0, SideDepth);
+    }
+
+    /// <summary>How far the camera may sit from him, sideways, and keep him in frame (the window's shape counts).</summary>
+    private float SideReach(Vector3 at)
+    {
         var screen = GetViewport().GetVisibleRect().Size;
-        var halfWidth = (SideDepth + Distance - at.Z) * Mathf.Tan(Mathf.DegToRad(Fov / 2)) * screen.X / screen.Y;
-        var reach = Mathf.Max(halfWidth - SideMargin, 0f);
-        return new Vector3(Mathf.Clamp(x, at.X - reach, at.X + reach), 0, SideDepth);
+        return SideFraming.Reach(SideFraming.HalfWidth(SideDepth + Distance - at.Z, Fov, screen.X / screen.Y));
     }
 }
