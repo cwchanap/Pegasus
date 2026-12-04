@@ -1,6 +1,6 @@
 #!/bin/sh
 # usage: art/raw/hpa-1297/run.sh <job> <try>
-#   jobs: master_sheet | counter | master_neutral   (see prompts/<job>.txt)
+#   jobs: master_sheet | master_sheet_fix | counter | master_neutral   (see prompts/<job>.txt)
 # Run it from anywhere inside the repo; needs codex on PATH.
 set -e
 DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -14,6 +14,7 @@ SHEET="${SHEET:-$REL/inputs/master_sheet.png}"
 case "$JOB" in
   master_sheet) REFS="-i $ROOT/art/style/aoi_sheet.png -i $ROOT/art/style/kenta_sheet.png" ;;
   counter) REFS="-i $ROOT/$GUIDE -i $ROOT/content/art/fronts/kissa_mori_summer.png" ;;
+  master_sheet_fix) REFS="-i $ROOT/$SHEET -i $ROOT/art/style/aoi_sheet.png" ;;
   master_neutral) REFS="-i $ROOT/$SHEET -i $ROOT/content/characters/aoi_portrait_neutral.png" ;;
   *) echo "unknown job $JOB"; exit 1 ;;
 esac
