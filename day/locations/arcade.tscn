@@ -169,11 +169,6 @@ script = ExtResource("front")
 Texture = ExtResource("f_row_tall")
 Repeat = 1
 
-[node name="HousesWCap" type="CSGBox3D" parent="Geometry"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.6, 6.22, -4.9)
-size = Vector3(8.5, 0.45, 3.5)
-material = SubResource("roof_mat")
-
 [node name="HousesE" type="CSGBox3D" parent="Geometry"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.6, 3, -4.9)
 use_collision = true
@@ -184,11 +179,6 @@ material = SubResource("shop_mat")
 script = ExtResource("front")
 Texture = ExtResource("f_row_tall")
 Repeat = 1
-
-[node name="HousesECap" type="CSGBox3D" parent="Geometry"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.6, 6.22, -4.9)
-size = Vector3(8.5, 0.45, 3.5)
-material = SubResource("roof_mat")
 
 [node name="FarRow" type="CSGBox3D" parent="Geometry"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -13.5)
