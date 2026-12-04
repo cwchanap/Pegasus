@@ -15,6 +15,7 @@
 [ext_resource type="Script" path="res://day/ShopSpot.cs" id="shop_script"]
 [ext_resource type="Resource" path="res://content/shops/winter_gear.tres" id="shop_winter_gear"]
 [ext_resource type="Shader" path="res://world/look/toon.gdshader" id="toon"]
+[ext_resource type="Script" path="res://world/StoryTrigger.cs" id="story"]
 [ext_resource type="PackedScene" path="res://world/look/outline.tscn" id="outline"]
 [ext_resource type="Script" path="res://world/look/PaintedFront.cs" id="front"]
 [ext_resource type="Script" path="res://world/look/Backdrop.cs" id="backdrop"]
@@ -69,6 +70,9 @@ radius = 0.8
 
 [sub_resource type="BoxShape3D" id="counter_front"]
 size = Vector3(2.2, 1, 0.8)
+
+[sub_resource type="BoxShape3D" id="window_walk"]
+size = Vector3(1, 2, 3)
 
 [node name="Arcade" type="Node3D" node_paths=PackedStringArray("Hud", "Exit")]
 script = ExtResource("1_loc")
@@ -280,6 +284,8 @@ monitoring = false
 script = ExtResource("spot_script")
 Activity = ExtResource("act_job_kissa")
 PromptHeight = 1.6
+Requires = "item:down_coat | !flag:first_shift"
+LockedYarnNode = "Mission_NotNow"
 
 [node name="Shape" type="CollisionShape3D" parent="WorkSpot"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -297,6 +303,8 @@ monitoring = false
 script = ExtResource("spot_script")
 Activity = ExtResource("act_hangout_kenta")
 PromptHeight = 2.0
+Requires = "item:down_coat"
+LockedYarnNode = "Mission_NotNow"
 
 [node name="Shape" type="CollisionShape3D" parent="HangOutKenta"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
@@ -310,9 +318,23 @@ monitoring = false
 script = ExtResource("shop_script")
 Shop = ExtResource("shop_winter_gear")
 PromptHeight = 1.6
+Requires = "item:down_coat"
+LockedYarnNode = "WinterGear_Counter"
 
 [node name="Shape" type="CollisionShape3D" parent="GearShop"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("spot")
+
+[node name="KentaAtTheWindow" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1, 0, -0.5)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("story")
+YarnNode = "Kenta_Window"
+SeenFlag = "kenta_met"
+
+[node name="Shape" type="CollisionShape3D" parent="KentaAtTheWindow"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("window_walk")
 
 [node name="Hud" parent="." instance=ExtResource("hud")]

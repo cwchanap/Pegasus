@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CharacterProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://dialogue/CharacterProfile.cs" id="1_profile"]
+
+[resource]
+script = ExtResource("1_profile")
+Id = "kuroda"
+DisplayName = "Kuroda"
+Subtitle = ""
+Color = Color(0.33, 0.38, 0.42, 1)
+HasBond = false

@@ -208,6 +208,8 @@ monitoring = false
 script = ExtResource("spot_script")
 Activity = ExtResource("act_study_library")
 PromptHeight = 1.7
+Requires = "item:down_coat"
+LockedYarnNode = "Mission_NotNow"
 
 [node name="Shape" type="CollisionShape3D" parent="StudySpot"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -221,6 +223,8 @@ monitoring = false
 script = ExtResource("spot_script")
 Activity = ExtResource("act_train_gym")
 PromptHeight = 1.6
+Requires = "item:down_coat"
+LockedYarnNode = "Mission_NotNow"
 
 [node name="Shape" type="CollisionShape3D" parent="TrainSpot"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)

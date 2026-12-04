@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Godot;
 using Pegasus.Core;
+using Pegasus.Dialogue;
 
 namespace Pegasus.UI;
 
@@ -22,6 +23,7 @@ public partial class Toast : CanvasLayer
     {
         _instance = this;
         Game.SaveFailed += WarnSaveFailed;
+        YarnBindings.Toasted += Show;
         Layer = 50;
         ProcessMode = ProcessModeEnum.Always;
         var row = new CenterContainer
@@ -36,7 +38,11 @@ public partial class Toast : CanvasLayer
         AddChild(row);
     }
 
-    public override void _ExitTree() => Game.SaveFailed -= WarnSaveFailed;
+    public override void _ExitTree()
+    {
+        Game.SaveFailed -= WarnSaveFailed;
+        YarnBindings.Toasted -= Show;
+    }
 
     private static void WarnSaveFailed() => Show(L10n.Tr("Couldn't save. Progress since the last save isn't kept."));
 

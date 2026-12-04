@@ -6,10 +6,16 @@ namespace Pegasus.Core;
 /// The slot clock. Each day has two slots (afternoon, evening); every activity spends
 /// one. Bed is open once it is evening. Sleeping starts the night; waking starts the
 /// next day's afternoon. There is no deadline: the slice ends when the coffee shop
-/// is escaped, and the calendar keeps counting until then.
+/// is escaped, and the calendar keeps counting until then. A new game starts on the
+/// prologue, the night before Day 1 (day 0, at night).
 /// </summary>
 public static class Clock
 {
+    /// <summary>The prologue's day: its night is the one before Day 1.</summary>
+    public const int PrologueDay = 0;
+
+    public static bool IsPrologue(GameState s) => s.Day == PrologueDay;
+
     public static bool CanSpendSlot(GameState s) => s.Slot is TimeSlot.Afternoon or TimeSlot.Evening;
 
     public static bool CanSleep(GameState s) => s.Slot is TimeSlot.Evening or TimeSlot.Late;
@@ -40,7 +46,7 @@ public static class Clock
 
     public static string Describe(GameState s) => s.Slot switch
     {
-        TimeSlot.Night => L10n.Tr("Night {0}", s.Day),
+        TimeSlot.Night => IsPrologue(s) ? L10n.Tr("The night before Day 1") : L10n.Tr("Night {0}", s.Day),
         TimeSlot.Late => L10n.Tr("Day {0} · Late evening", s.Day),
         TimeSlot.Evening => L10n.Tr("Day {0} · Evening", s.Day),
         _ => L10n.Tr("Day {0} · Afternoon", s.Day),

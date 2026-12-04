@@ -15,7 +15,8 @@ public static class Game
 
     static Game() => State.Changed += RaiseChanged;
 
-    public static void NewGame() => Load(new GameState { Money = GameState.StartingMoney });
+    /// <summary>A new game starts on the prologue night, the night before Day 1.</summary>
+    public static void NewGame() => Load(new GameState { Day = Clock.PrologueDay, Slot = TimeSlot.Night, Money = GameState.StartingMoney });
 
     /// <summary>Loads the save slot. False when there is no save.</summary>
     public static bool Continue()

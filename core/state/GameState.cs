@@ -41,6 +41,9 @@ public class GameState
     /// <summary>Owned item ids in the order he got them, so a new item lands last and the others keep their slots.</summary>
     public List<string> Items { get; set; } = new();
     public HashSet<string> Flags { get; set; } = new();
+    /// <summary>The one goal line the day HUD shows, "" for none. Saved as its English text, which is also
+    /// its translation key, so the HUD translates it when shown; never build it from other text.</summary>
+    public string Goal { get; set; } = "";
 
     /// <summary>Raised after any change made through the methods below.</summary>
     public event Action? Changed;
@@ -64,6 +67,7 @@ public class GameState
     }
     public void TakeItem(string item) => Mutate(() => Items.Remove(item));
     public void SetFlag(string flag, bool on = true) => Mutate(() => { if (on) Flags.Add(flag); else Flags.Remove(flag); });
+    public void SetGoal(string goal) => Mutate(() => Goal = goal);
 
     /// <summary>Wrap direct edits of the properties (e.g. by the clock) so listeners are told.</summary>
     public void Mutate(Action change)

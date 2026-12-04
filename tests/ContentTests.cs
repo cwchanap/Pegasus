@@ -108,7 +108,7 @@ public class ContentTests
     public void Items_named_in_scripts_exist()
     {
         var items = Ids("content/items");
-        var named = Find(@"<<(?:give|take)\s+(\w+)\s*>>", ".yarn")
+        var named = Find(@"<<(?:give|take|buy)\s+(\w+)\s*>>", ".yarn")
             .Concat(Find(@"(?:HasItem|Items\.Get)\(""(\w+)""\)", ".cs"))
             .ToList();
         Assert.NotEmpty(named);
@@ -181,6 +181,7 @@ public class ContentTests
         var nodes = YarnNodes();
         var played = Find(@"^(?:YarnNode|LockedYarnNode) = ""([^""]+)""", ".tscn", ".tres")
             .Concat(Find(@"^YarnScene = ""([^""]+)""", ".tscn", ".tres").SelectMany(m => new[] { "1", "2", "3", "Again" }.Select(n => (m.File, Value: m.Value + n))))
+            .Concat(Find(@"^StoryScene = ""([^""]+)""", ".tres"))
             .Concat(Find(@"Conversation\.Start\(""([^""]+)""", ".cs"))
             .Concat(Find(@"(?:Say|Solve)\(""([^""]+)""", ".cs").Where(m => m.File.StartsWith("puzzles")))
             .Concat(Find(@"Node = ""([^""]+)"";", ".cs"))
@@ -240,6 +241,22 @@ public class ContentTests
         var moods = Find(@"#mood:(\S*)", ".yarn"); // \S* so a bare "#mood:" is caught too
         Assert.NotEmpty(moods);
         Assert.Empty(moods.Where(m => !LineTags.TryMood(m.Value, out _)).Select(m => $"{m.File}: unknown mood '{m.Value}'"));
+    }
+
+    [Fact]
+    public void The_first_shift_pays_for_the_coat()
+    {
+        // The intro's mission: he starts short of the coat, one shift at Kissa Mori covers it, and the
+        // shopkeeper's money check names the real price.
+        int Read(string file, string key) =>
+            int.Parse(Regex.Match(File.ReadAllText(Path.Combine(Root, file)), $@"^{key} = (\d+)", RegexOptions.Multiline).Groups[1].Value);
+        var price = Read("content/items/down_coat.tres", "Price");
+        var shift = Read("content/activities/job_kissa.tres", "Money");
+        Assert.True(Pegasus.Core.GameState.StartingMoney < price);
+        Assert.True(Pegasus.Core.GameState.StartingMoney + shift >= price);
+        var checks = Find(@"met\(""money >= (\d+)""\)", ".yarn").Where(m => m.File.EndsWith("intro.yarn")).ToList();
+        Assert.NotEmpty(checks);
+        Assert.All(checks, c => Assert.Equal(price, int.Parse(c.Value)));
     }
 
     /// <summary>The night budgets in ShopAndWarmthTests assume these gear values; this reads the real items.</summary>

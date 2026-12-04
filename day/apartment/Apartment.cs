@@ -7,9 +7,8 @@ using Pegasus.World;
 namespace Pegasus.Day;
 
 /// <summary>His room by day. Bed ends the day once it is evening; the door leads to the city map.
-/// The desk is an ActivitySpot (horror film), handled by DayLocation. The first afternoon opens
-/// with the intro and two control tips; the first morning after a whiteout without a coat gets
-/// one line about winter gear. That line is the only guidance the night ever gives.</summary>
+/// The desk is an ActivitySpot (horror film), handled by DayLocation. The morning after the
+/// prologue opens with the coat mission (beat 3 of the intro), which sets the goal line.</summary>
 public partial class Apartment : DayLocation
 {
     [Export] public Interactable? Bed { get; set; }
@@ -21,24 +20,11 @@ public partial class Apartment : DayLocation
         SceneRouter.Instance.WhenIdle(Arrive);
     }
 
-    private void Arrive()
+    private static void Arrive()
     {
+        // The mission has not started: no coat and no goal yet. It saves once the goal is set.
         var s = Game.State;
-        if (!s.HasFlag(Flags.IntroSeen))
-        {
-            s.SetFlag(Flags.IntroSeen);
-            Conversation.Start("Home_Intro", () =>
-            {
-                Toast.Show(L10n.Tr("WASD or the arrow keys to walk"));
-                Toast.Show(L10n.Tr("E or Space to look, talk and use"));
-                Game.Save(); // nothing else has happened yet, so Continue won't play the intro again
-            });
-        }
-        else if (s.HasFlag(Flags.WhitedOut) && !s.HasFlag(Flags.GearHint) && !s.HasItem(Wardrobe.CoatItem))
-        {
-            s.SetFlag(Flags.GearHint);
-            Conversation.Start("Home_GearHint", () => Game.Save());
-        }
+        if (s.Day == 1 && s.Goal == "" && !s.HasItem(Wardrobe.CoatItem)) Conversation.Start("Morning_After");
     }
 
     private void OnBed()

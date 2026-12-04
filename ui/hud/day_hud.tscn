@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://ui/hud/DayHud.cs" id="1_hud"]
 [ext_resource type="PackedScene" path="res://ui/interact_prompt.tscn" id="2_prompt"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://ui/hud/stats_panel.tscn" id="4_stats"]
 [ext_resource type="PackedScene" path="res://ui/hud/activity_panel.tscn" id="5_panel"]
 [ext_resource type="PackedScene" path="res://ui/hud/shop_panel.tscn" id="6_shop"]
+[ext_resource type="PackedScene" path="res://ui/hud/goal_line.tscn" id="7_goal"]
 
 [node name="DayHud" type="CanvasLayer"]
 script = ExtResource("1_hud")
@@ -13,6 +14,8 @@ script = ExtResource("1_hud")
 [node name="Prompt" parent="." instance=ExtResource("2_prompt")]
 
 [node name="Header" parent="." instance=ExtResource("3_header")]
+
+[node name="Goal" parent="." instance=ExtResource("7_goal")]
 
 [node name="Stats" parent="." instance=ExtResource("4_stats")]
 

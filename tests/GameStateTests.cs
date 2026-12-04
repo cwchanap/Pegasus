@@ -28,6 +28,7 @@ public class GameStateTests
         s.AddBond("ren", 2);
         s.GiveItem("flashlight");
         s.SetFlag("tablet_read");
+        s.SetGoal("Find a winter coat");
 
         var json = SaveData.ToJson(s);
         var loaded = SaveData.FromJson(json);
@@ -40,6 +41,7 @@ public class GameStateTests
         Assert.Equal(2, loaded.GetBond("ren"));
         Assert.True(loaded.HasItem("flashlight"));
         Assert.True(loaded.HasFlag("tablet_read"));
+        Assert.Equal("Find a winter coat", loaded.Goal);
     }
 
     [Fact]

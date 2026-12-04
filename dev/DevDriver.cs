@@ -8,6 +8,8 @@ namespace Pegasus.Dev;
 /// Dev-only autoload for scripted runs, active in debug builds. User args (after `--`):
 ///   --shot=out.png        save a screenshot and quit
 ///   --shot-frames=N       physics frame (60/s) to take it on (default 90)
+///   --snap-every=N        also save out_00060.png, out_00120.png ... every N frames until the shot (for picking stills
+///                         from a long scripted run)
 ///   --hold=action@A-B     hold an input action from frame A to frame B (repeatable)
 ///   --tap=action@A        press an action for one frame at frame A (repeatable)
 ///   --key=KEY@A           press a physical key (a Godot Key name: D, Escape, Tab, Space) at frame A (repeatable)
@@ -26,6 +28,7 @@ public partial class DevDriver : Node
 {
     private string? _shotPath;
     private int _shotFrame = 90;
+    private int _snapEvery;
     private int _frame;
     private readonly List<(string Action, int From, int To)> _inputs = new();
     private readonly List<(Vector2 At, int Frame)> _clicks = new();
@@ -50,6 +53,7 @@ public partial class DevDriver : Node
                 case "--shot": _shotPath = value; break;
                 case "--shot-frames": _shotFrame = int.Parse(value); break;
                 case "--lang": Pegasus.Core.Settings.Preview(value); break;
+                case "--snap-every": _snapEvery = int.Parse(value); break;
                 case "--state":
                     try { Pegasus.Core.Game.Load(Pegasus.Core.SaveData.FromJson(System.IO.File.ReadAllText(value))); }
                     catch (System.Exception e) when (e is System.IO.IOException or System.Text.Json.JsonException)
@@ -146,6 +150,8 @@ public partial class DevDriver : Node
             if (_frame == frame) Click(at, true);
             if (_frame == frame + 1) Click(at, false);
         }
+        if (_shotPath != null && _snapEvery > 0 && _frame % _snapEvery == 0 && _frame < _shotFrame)
+            GetViewport().GetTexture().GetImage().SavePng(ProjectSettings.GlobalizePath(_shotPath).Replace(".png", $"_{_frame:D5}.png"));
         if (_shotPath == null || _frame < _shotFrame) return;
         var error = GetViewport().GetTexture().GetImage().SavePng(ProjectSettings.GlobalizePath(_shotPath));
         if (error != Error.Ok)

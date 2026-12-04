@@ -1,8 +1,8 @@
 title: Kenta_Hangout1
 ---
-Kenta: Hey! You're in my seminar, right? The one who always looks half asleep. #mood:smile #line:Kenta_Hangout1-1
-Kenta: I'm collecting Osaka urban legends. Want to hear about the underpass by the railway? #line:Kenta_Hangout1-2
--> Sure. #line:Kenta_Hangout1-3
+Kenta: Coat guy! You bought it, didn't you. Don't answer, I can tell. #mood:smile #line:Kenta_Hangout1-1
+Kenta: Since you're clearly into weird stuff, I've got one for you. The underpass by the railway. #line:Kenta_Hangout1-2
+-> Go on. #line:Kenta_Hangout1-3
     Kenta: People say if you walk through it at night, you hear bells. In summer. From the far side. #line:Kenta_Hangout1-4
     <<if met("flag:clue_underpass_bells | flag:underpass_walked")>>
     Kenta: ...You've already been through, haven't you? You've got that look. #mood:worried #line:Kenta_Hangout1-5
