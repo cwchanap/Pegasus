@@ -48,6 +48,14 @@ public partial class CloseUp : CanvasLayer
 
     public override void _ExitTree() => Conversation.Finished -= OnConversationFinished;
 
+    // A switch from the menu over a close-up relabels its title, arrows and item line.
+    public override void _Notification(int what)
+    {
+        if (what != NotificationTranslationChanged || _puzzle == null) return;
+        ShowView();
+        ShowUsing();
+    }
+
     private void OpenScene(PackedScene scene)
     {
         if (_puzzle != null || !InputLock.IsFree) return;

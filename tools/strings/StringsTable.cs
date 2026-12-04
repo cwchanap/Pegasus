@@ -65,7 +65,10 @@ public static class StringsTable
             if (t == "" || t.StartsWith("//") || t.StartsWith("<<")) continue;
             if (t.StartsWith("->") || t.StartsWith("=>")) t = t[2..].Trim();
             var cut = TextEnd(t);
-            var id = Regex.Matches(t[cut..], @"#line:(\S+)").Select(m => m.Groups[1].Value).FirstOrDefault();
+            var tags = t[cut..];
+            var comment = tags.IndexOf("//", StringComparison.Ordinal);
+            if (comment >= 0) tags = tags[..comment];
+            var id = Regex.Matches(tags, @"#line:(\S+)").Select(m => m.Groups[1].Value).FirstOrDefault();
             found.Add(new YarnLine(i, node, t[..cut].TrimEnd(), id));
         }
         return found;
@@ -331,7 +334,8 @@ public static class StringsTable
         return (errors, untranslated);
     }
 
-    private static HashSet<string> Placeholders(string s) => Regex.Matches(s, @"\{\d+\}").Select(m => m.Value).ToHashSet();
+    // Doubled braces are literal to string.Format, so "{{0}}" is no placeholder.
+    internal static HashSet<string> Placeholders(string s) => Regex.Matches(s.Replace("{{", "").Replace("}}", ""), @"\{\d+\}").Select(m => m.Value).ToHashSet();
 
     /// <summary>A Yarn line's "Name: " prefix, which Yarn reads as the speaker.</summary>
     private static string? Speaker(string line)
