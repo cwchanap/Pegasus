@@ -1,14 +1,8 @@
-// The toon shading shared by toon.gdshader, toon_double_sided.gdshader, toon_fade.gdshader
-// (which defines FADE) and toon_cutout.gdshader (which defines CUTOUT). See "Look" in CLAUDE.md.
+// The toon shading shared by toon.gdshader, toon_double_sided.gdshader and toon_cutout.gdshader
+// (which defines CUTOUT). See "Look" in CLAUDE.md.
 
 // 0 by day, 1 at night; set per scene by the scene root (SnowArea), see Look.cs.
 global uniform float snow_amount;
-
-#ifdef FADE
-// Opacity of a surface the camera looks through (see world/Cutaway). Only the fade variant
-// writes ALPHA: any use of it moves a shader to the transparent pass.
-uniform float fade_alpha : hint_range(0.0, 1.0) = 1.0;
-#endif
 
 uniform vec4 albedo : source_color = vec4(1.0);
 uniform sampler2D albedo_texture : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
@@ -63,9 +57,6 @@ void fragment() {
 	vec3 colour = mix(base.rgb, snow_color.rgb, snow);
 	ALBEDO = colour * (1.0 - self_lit);
 	EMISSION += colour * self_lit;
-#ifdef FADE
-	ALPHA = fade_alpha;
-#endif
 #ifdef CUTOUT
 	// The painting's own outline: cut where it is see-through, solid (and in the depth
 	// buffer, so the outline pass draws its edge) everywhere else.

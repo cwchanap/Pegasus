@@ -6,8 +6,7 @@ namespace Pegasus.World;
 /// A billboarded character (the player, Aoi, Kenta) and all its motion. The owner says what the
 /// character is doing (<see cref="Face"/>, <see cref="Walking"/> with the distance into the
 /// <see cref="WalkCycle"/>, <see cref="Cold"/>, <see cref="Nod"/>); this picks the image and moves
-/// the node: position and scale, anchored at the feet, so the night see-through copy (a material
-/// overlay on this same node) follows for free.
+/// the node: position and scale, anchored at the feet.
 /// <list type="bullet">
 /// <item>Walk: the six frames of the outfit's row on the walk sheet, by distance. With no sheet it shows
 /// the standing image and hops once a step, landing with the footstep.</item>
@@ -69,7 +68,6 @@ public partial class CharacterSprite : Sprite3D
     private float _shiverTime = -1, _shiverGap;
     private float _lift;
     private Vector3 _home;
-    private ShaderMaterial? _overlay;
 
     public override void _Ready()
     {
@@ -98,18 +96,6 @@ public partial class CharacterSprite : Sprite3D
 
     /// <summary>A small nod, once any turn has finished.</summary>
     public void Nod() => _nodPending = true;
-
-    /// <summary>
-    /// Draw this material over the sprite (the night see-through copy). It is a custom shader, so
-    /// the sprite hands it each image it shows (the flip is in the mesh).
-    /// </summary>
-    public void UseOverlay(ShaderMaterial? material)
-    {
-        MaterialOverlay = _overlay = material;
-        if (Texture == null) return;
-        _overlay?.SetShaderParameter("sprite", Texture);
-        _overlay?.SetShaderParameter("frames", new Vector2(Hframes, Vframes));
-    }
 
     public override void _PhysicsProcess(double delta)
     {
@@ -145,8 +131,6 @@ public partial class CharacterSprite : Sprite3D
             Texture = texture;
             Hframes = walk ? WalkCycle.Frames : 1;
             Vframes = walk ? _outfit.WalkRows : 1;
-            _overlay?.SetShaderParameter("sprite", texture);
-            _overlay?.SetShaderParameter("frames", new Vector2(Hframes, Vframes));
         }
         Frame = walk ? _outfit.WalkRow(_shownFacing) * WalkCycle.Frames + WalkCycle.Frame(Cycle) : 0;
         FlipH = _shownLeft;

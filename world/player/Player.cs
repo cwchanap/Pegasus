@@ -1,3 +1,4 @@
+using System.Linq;
 using Godot;
 using Pegasus.Core;
 
@@ -20,12 +21,6 @@ public partial class Player : CharacterBody3D
     [Export] public SpriteSet? Coat { get; set; }
     /// <summary>Footstep sound for this ground (floor by day, snow at night).</summary>
     [Export] public Sfx Step { get; set; } = Sfx.StepFloor;
-    /// <summary>
-    /// Show a faint copy of him through whatever stands between him and the camera (roofs, trees),
-    /// for scenes where he can walk behind scenery. See world/player/see_through.gdshader.
-    /// </summary>
-    [Export] public bool SeeThrough { get; set; }
-    [Export] public ShaderMaterial? SeeThroughMaterial { get; set; }
 
     /// <summary>Each step's pitch drifts up to this much either way, so one file per ground doesn't sound mechanical.</summary>
     private const float StepPitchSpread = 0.08f;
@@ -40,7 +35,6 @@ public partial class Player : CharacterBody3D
         if (Interactor != null) Interactor.Interacting += OnInteracting;
         if (Sprite == null) return;
         Sprite.Outfit = Wardrobe.Wears(Game.State) == Outfit.Coat ? Coat : Summer;
-        if (SeeThrough) Sprite.UseOverlay(SeeThroughMaterial);
         Sprite.Snap(Facing.Front, left: false);
     }
 
@@ -62,10 +56,16 @@ public partial class Player : CharacterBody3D
     }
 
     /// <summary>
-    /// Show the see-through copy of him whether or not anything solid hides him, e.g. under scenery a
-    /// Cutaway has faded (which no longer fills the depth buffer, but still veils him).
+    /// Put him somewhere else in the scene at once (a <see cref="Passage"/> to another strip): no
+    /// interpolated slide across, and what he carries (the night's snowfall) starts again there.
     /// </summary>
-    public void Reveal(bool on) => SeeThroughMaterial?.SetShaderParameter("always", on ? 1f : 0f);
+    public void Place(Vector3 at)
+    {
+        GlobalPosition = at;
+        Velocity = Vector3.Zero;
+        ResetPhysicsInterpolation();
+        foreach (var particles in FindChildren("*", nameof(CpuParticles3D), true, false).OfType<CpuParticles3D>()) particles.Restart();
+    }
 
     public override void _PhysicsProcess(double delta)
     {
