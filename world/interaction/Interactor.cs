@@ -39,6 +39,15 @@ public partial class Interactor : Area3D
         EmitSignal(SignalName.FocusChanged, Focused!);
     }
 
+    /// <summary>Forget what was in reach, after he is moved: the areas around him report in on the next physics step.</summary>
+    public void Clear()
+    {
+        _inRange.Clear();
+        if (Focused == null) return;
+        Focused = null;
+        EmitSignal(SignalName.FocusChanged, Focused!);
+    }
+
     public override void _UnhandledInput(InputEvent e)
     {
         if (!e.IsActionPressed("interact") || !InputLock.IsFree) return;

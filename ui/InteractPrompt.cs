@@ -26,7 +26,8 @@ public partial class InteractPrompt : Control
     private void OnFocusChanged(Interactable? focused)
     {
         _target = focused;
-        if (VerbLabel != null && focused != null) VerbLabel.Text = focused.Prompt;
+        if (focused == null) Visible = false; // now, even while a fade has the tree paused
+        else if (VerbLabel != null) VerbLabel.Text = focused.Prompt;
     }
 
     public override void _Process(double delta)
