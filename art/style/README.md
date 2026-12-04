@@ -56,6 +56,8 @@ Day, night and cast values are measured from the approved art. Fire orange (not 
 - **Protagonist** (no name in the game): 20, ordinary and likeable, a little sleepy-eyed. Short messy black hair with one cowlick (his silhouette mark), navy canvas bag strap across the body. Summer: orange tee, khaki cropped chinos, white sneakers. Down coat: deep-red hip-length puffer with horizontal baffles, cream scarf, dark trousers and boots.
 - **Aoi**: 19, the folklore club's only member, earnest and a little guarded. Straight blue-black bob with blunt bangs, white short-sleeve blouse, indigo pleated skirt, cream canvas tote with a notebook and a small red omamori charm. Reserved posture, arms close.
 - **Kenta**: 20, loud and friendly, collects Osaka urban legends. Messy spiky chestnut hair, wide grin, green zip jacket with sleeves pushed up over a cream graphic tee, dark cargo shorts, navy high-tops, a sticker-covered sling bag. The bag hangs on his right hip in every view, strap over his left shoulder.
+- **The Master**: owner of Kissa Mori, in his sixties. Few words, dry, kind underneath. Grey hair combed back, white shirt with rolled sleeves, dark brown apron, charcoal trousers, brown shoes. Neutral is calm; his smile is small and closed-mouthed, with the eyes still open.
+- **Old Mr. Kuroda**: looks after the shrine, late seventies, thin and upright. Very short sparse white hair, thick white brows, a long face with larger ears, drawn with a few fine lines only. A pale grey-blue long-sleeved shirt buttoned to the collar, in July. He takes the same armchair in Kissa Mori every day and never smiles, so he has one mood.
 
 ## Files
 
@@ -65,6 +67,7 @@ Day, night and cast values are measured from the approved art. Fire orange (not 
 | `protagonist_sheet.png` | Front, side, back in summer clothes and in the down coat |
 | `aoi_sheet.png` | Front, side, back, and the expressions neutral, smile, worried |
 | `kenta_sheet.png` | Same layout as Aoi |
+| `master_sheet.png`, `kuroda_sheet.png` | The two men of Kissa Mori: front view and the expressions (neutral and smile for the Master, neutral for Kuroda). No side or back, since neither has a sprite |
 | `parts/sample_prop.png` | Stone lantern: line, base, shade, final (used in the style sheet) |
 | `parts/mood_day.png`, `parts/mood_night.png` | The two mood frames (used in the style sheet) |
 
@@ -145,6 +148,18 @@ Building fronts live in `content/art/fronts/` (its README lists each front's siz
 ## Side-view grounds and layers (2.5D trial)
 
 The side-view arcade adds two kinds of painting: grounds seen from straight above (`content/art/grounds/`) and cut-out layers that stand by themselves (`content/art/layers/`: a roof line, a far skyline, foreground pieces). Each folder's README lists sizes and how its pieces were made and cleaned up.
+
+## Story stills and the cafe portraits
+
+`content/art/stills/kissa_day_counter.png` and `kissa_day_stove.png` (2560×1440, opaque) are Kissa Mori by day, shown behind the dialogue box. The Master and Old Mr. Kuroda have portraits in `content/characters/` (`master_portrait_{neutral,smile,neutral_blink,smile_blink}.png`, `kuroda_portrait_{neutral,neutral_blink}.png`, 1000×2240 like Aoi's), made from `master_sheet.png` and `kuroda_sheet.png`. What worked:
+
+- **Stills from the night close-ups:** give Codex a 16:9 layout guide (the close-up scaled to 1672 wide, with extra wall above and floor below) plus `kissa_mori_summer.png` for the palette, and ask for the same room by day with every object where it is. Fill the extra bands with a wall-only row (the planks are vertical), never a mirror of a band that holds objects: mirroring the counter's top copied the menu board's edge and Codex painted a second board. The stove still keeps the armchair facing front as in the night painting, since every object stays where it was.
+- **Pale scuffs on dark leather** read as frost on a day painting; a median filter on the pale pixels of the chair cleaned it.
+- **Proportions by words don't work.** "6 heads" came out 4.1, and "7.5 heads" arrived with no hint. Edit the finished sheet with "aim between image 1 and image 2" and a pixel head height (about 150 on a figure 890 tall); that landed near 5.4.
+- **Expressions:** "eyes soft" gave shut arcs; "eyes stay open, softly narrowed, not shut arcs" gave the smile. For a closed eye give Codex an Aoi blink pair as the style reference and say the lid line bows downward like a U; a ∩ lid reads as a happy face.
+- **Portrait framing:** scale the widest row to 938 px and anchor the bottom, which puts Aoi's crown near 18% of the height. A canvas shorter than 1:2.24 pads out with the head too low; extend the drawing downward instead of padding (the Master). Kuroda's sparse hair puts his crown nearer 23%.
+- **Codex re-renders an edit, whatever "change nothing else" says,** and sometimes at 1254 px instead of 1024. So smile, blinks and the stove fire are pasted back: only the pixels that changed, inside a soft mask limited to the face, the eyes or the firebox, with the edit's skin tone mapped onto the original's, and the result checked to be identical outside the mask (alpha is never touched). The title's footprints came back repainted too, so only the soft detail of the edit was added over the original.
+- Raw outputs, prompts and the paste-back scripts are not kept in the repo.
 
 ## Prompt preamble
 
