@@ -16,6 +16,9 @@ public static class Clock
 
     public static bool IsPrologue(GameState s) => s.Day == PrologueDay;
 
+    /// <summary>Day 1, the first mission's day (and Night 1 after it).</summary>
+    public static bool IsFirstDay(GameState s) => s.Day == PrologueDay + 1;
+
     public static bool CanSpendSlot(GameState s) => s.Slot is TimeSlot.Afternoon or TimeSlot.Evening;
 
     public static bool CanSleep(GameState s) => s.Slot is TimeSlot.Evening or TimeSlot.Late;

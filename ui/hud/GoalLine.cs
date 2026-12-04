@@ -5,7 +5,8 @@ namespace Pegasus.UI;
 
 /// <summary>
 /// The goal line under the day header (GameState.Goal, set from Yarn with &lt;&lt;goal "..."&gt;&gt;),
-/// hidden while there is none. A new goal gets a "New" tag for a few seconds of free play, so
+/// hidden while there is none (the panel hides; the line itself is the day HUD's to hide while a
+/// panel is open). A new goal gets a "New" tag for a few seconds of free play, so
 /// one set during a conversation is still flagged once it ends. The goal is saved in English, its
 /// translation key, and translated here, again on a language switch (the pause menu's settings).
 /// </summary>
@@ -40,7 +41,7 @@ public partial class GoalLine : HBoxContainer
 
     private void Refresh()
     {
-        Visible = _shown != "";
+        GetNode<Control>("Panel").Visible = _shown != "";
         GetNode<Label>("%Text").Text = _shown == "" ? "" : L10n.Tr(_shown);
         GetNode<Control>("%New").Visible = _newLeft > 0;
     }

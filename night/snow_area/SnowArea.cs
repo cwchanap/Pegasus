@@ -75,7 +75,7 @@ public partial class SnowArea : Node3D
                 Toast.Show(L10n.Tr("E or Space to look, talk and use"));
                 Toast.Show(L10n.Tr("The cold drains Warmth, even standing still"));
             });
-        else if (Game.State.Day == 1) Conversation.Start("Night_One");
+        else if (Clock.IsFirstDay(Game.State)) Conversation.Start("Night_One");
     }
 
     public override void _Process(double delta)
