@@ -24,7 +24,7 @@ public partial class Apartment : DayLocation
     {
         // The mission has not started: no coat and no goal yet. It saves once the goal is set.
         var s = Game.State;
-        if (s.Day == 1 && s.Goal == "" && !s.HasItem(Wardrobe.CoatItem)) Conversation.Start("Morning_After");
+        if (Clock.IsFirstDay(s) && s.Goal == "" && !s.HasItem(Wardrobe.CoatItem)) Conversation.Start("Morning_After");
     }
 
     private void OnBed()

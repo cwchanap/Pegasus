@@ -59,6 +59,7 @@ public class ClockTests
         Clock.Wake(s);
         Assert.Equal((1, TimeSlot.Afternoon), (s.Day, s.Slot));
         Assert.False(Clock.IsPrologue(s));
+        Assert.True(Clock.IsFirstDay(s));
         Assert.Equal("Day 1 · Afternoon", Clock.Describe(s));
     }
 
