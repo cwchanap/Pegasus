@@ -25,7 +25,7 @@ The night street, the lane to the shrine and the shrine, under snow at 3 AM. Sam
 | `snow_bank_long` | 2020×314 | 6 m per repeat | Low bank of ploughed snow. Repeats. |
 | `snow_drift_a` | 1261×282 | 3.0 m | Long low drift. |
 | `snow_drift_b` | 765×437 | 1.5 m | Small round drift. |
-| `railway_fg_girder_snow` | 1334×1160 | 4 m | Foreground: two slim stone pillars carrying the end girder, snow on top. |
+| `railway_fg_girder_snow` | 1334×432 | 4 m | Foreground: the end girder of the bridge, snow on top. Cut from Codex's piece, which stood it on two stone pillars: the pillars hid him under the bridge, so they went and the flange's two ends were patched from its middle. |
 | `arcade_fg_lamp_snow` | 382×2163 | 0.6 m | Edit of `arcade_fg_lamp`: lamp lit amber, snow on the globe, bracket and basket. Same canvas. |
 | `arcade_fg_planter_snow` | 1683×783 | 3.0 m | Edit of `arcade_fg_planter`: planter and bicycle buried in snow. Same canvas. |
 | `fg_branch_snow` | 1659×874 | 3 m | Foreground: bare snow-laden branch hanging from the top edge. |

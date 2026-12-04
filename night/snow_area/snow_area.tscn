@@ -183,7 +183,7 @@ radius = 0.8
 size = Vector3(5.4, 2, 1.6)
 
 [sub_resource type="BoxShape3D" id="gate_shape"]
-size = Vector3(3.8, 3, 3.2)
+size = Vector3(4, 3, 3.2)
 
 [sub_resource type="BoxShape3D" id="mouth_shape"]
 size = Vector3(1.6, 1.2, 3.2)
@@ -193,7 +193,7 @@ size = Vector3(2.4, 2, 3)
 
 [sub_resource type="BoxMesh" id="tunnel_dark"]
 material = SubResource("dark_mat")
-size = Vector3(2.86, 2.23, 5.3)
+size = Vector3(4, 2.23, 4.05)
 
 [sub_resource type="BoxMesh" id="flame_mesh"]
 material = SubResource("glow_mat")
@@ -590,7 +590,7 @@ size = Vector3(4, 0.6, 5.3)
 material = SubResource("stone_mat")
 
 [node name="Girder" type="MeshInstance3D" parent="Street"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0, 2.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 2.183, 2.5)
 script = ExtResource("layer")
 Texture = ExtResource("l_railway_fg_girder_snow")
 Width = 4
@@ -1009,12 +1009,12 @@ script = ExtResource("gate")
 OpenWhen = "guts >= 2 | item:flashlight"
 
 [node name="Dark" type="MeshInstance3D" parent="UnderpassGate"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.115, 0.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.115, -0.425)
 cast_shadow = 0
 mesh = SubResource("tunnel_dark")
 
 [node name="Shape" type="CollisionShape3D" parent="UnderpassGate"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 shape = SubResource("gate_shape")
 
 [node name="LookIn" type="Area3D" parent="UnderpassGate"]

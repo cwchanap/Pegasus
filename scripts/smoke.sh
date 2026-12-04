@@ -4,6 +4,10 @@
 #  1. Kissa Mori with the stove open and loaded: go to the Stove wall, pick the matchbox, use it
 #     on the firebox, talk through to the Ending; expects the end card and the `ended` flag.
 #  2. An ended save: entering the world shows the end card again.
+#  3. The night lane: from the street he goes down the lane and stands in the shrine strip.
+#  4. Down the lane and back, then east under the open bridge (Guts 2): the first-walk line plays
+#     and sets `underpass_walked`, and he ends past the bridge. A failed lane leaves him walking
+#     in the shrine strip, so this fails too.
 # Click positions are in the 1280x720 viewport; move them if the close-up layout changes.
 set -uo pipefail
 cd "$(dirname "$0")/.."
@@ -21,11 +25,31 @@ run() { # name, expected scene, expected flag, shot args...
   fi
 }
 
+run_x() { # name, lowest X, highest X, expected flag ("" for none), shot args...
+  local name=$1 lo=$2 hi=$3 flag=$4; shift 4
+  local log status x
+  log=$(SHOT_SIZE=1280x720 scripts/shot.sh "$out/$name.png" "$@" 2>&1); status=$?
+  x=$(sed -n 's/^Player at (\([^,]*\),.*/\1/p' <<<"$log" | tail -1)
+  if [ $status -eq 0 ] && [ -n "$x" ] && awk -v x="$x" -v lo="$lo" -v hi="$hi" 'BEGIN { exit !(x + 0 >= lo && x + 0 <= hi) }' \
+    && { [ -z "$flag" ] || grep -q "^State: .*\"$flag\"" <<<"$log"; }; then
+    echo "PASS $name"
+  else
+    echo "FAIL $name (exit $status; wanted X in $lo..$hi${flag:+ with $flag}, got ${x:-no player})"; grep -E "^State:" <<<"$log"; fail=1
+  fi
+}
+
 run cafe_to_ending res://ui/ending/end_card.tscn ended \
   res://night/snow_area/snow_area.tscn 900 --state="$PWD/tests/smoke/cafe_stove_ready.json" \
   --open=res://puzzles/cafe/cafe.tscn --talk --click=1232,320@80 --click=486,652@100 --click=647,420@115
 run ended_save res://ui/ending/end_card.tscn ended \
   "" 60 --state="$PWD/tests/smoke/ended.json"
+
+night=res://night/snow_area/snow_area.tscn
+run_x lane_to_shrine 185 215 "" \
+  $night 150 --state="$PWD/tests/smoke/night_lane.json" --at=9,-1 --tap=interact@10
+run_x lane_back_and_under_the_bridge 24 40 underpass_walked \
+  $night 620 --state="$PWD/tests/smoke/night_lane.json" --at=9,-1 --tap=interact@10 --tap=interact@130 \
+  --hold=move_right@220-600 --talk
 
 rm -rf "$out"
 exit $fail
