@@ -9,7 +9,7 @@ namespace Pegasus.Tests;
 /// <summary>
 /// The strings table against the game's text: every Yarn line has a line ID, every shown string has
 /// a row in every language, no row is left over or changed since it was translated, and translations
-/// keep their {0} placeholders and a line's "Name: " speaker.
+/// keep their {0} placeholders and a line's "Name: " speaker, and narration gains no colon Yarn would read as one.
 /// </summary>
 public class StringsTests
 {

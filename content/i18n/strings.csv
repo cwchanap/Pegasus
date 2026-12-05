@@ -123,7 +123,7 @@ Firebox,Firebox,火室,爐膛
 Armchair,Armchair,ひじ掛け椅子,扶手椅
 Door,Door,扉,門口
 Window,Window,窓,窗戶
-Bell,Bell,ドアベル,門鈴
+Bell,Bell,ベル,鈴鐺
 Front door,Front door,入口の扉,大門
 Booth,Booth,ボックス席,卡座
 Photo,Photo,写真,照片
@@ -296,7 +296,7 @@ line:Aoi_Hangout3-4,I've seen it.,見たよ、それ。,我看過。
 line:Aoi_Hangout3-5,Aoi: I know. You have the same look she had. Like you're cold in the middle of July.,Aoi: わかってる。おばあちゃんと同じ顔してるもの。七月のさなかに、寒がってるみたいな。,Aoi: 我知道。你的神情和她一模一樣。像是在七月天裡覺得冷。
 line:Aoi_Hangout3-6,That's just a story.,ただの言い伝えだろ。,那只是個故事吧。
 line:Aoi_Hangout3-7,Aoi: Maybe. Stories are how this town remembers things.,Aoi: かもね。でも、この町は言い伝えで物事を覚えてるの。,Aoi: 也許吧。故事就是這個小鎮記住事情的方式。
-line:Aoi_Hangout3-8,"Aoi: Whatever it is, you're not the only one. Remember that.",Aoi: それが何であれ、あなたはひとりじゃない。覚えておいて。,Aoi: 不管那是什麼，你都不是唯一的一個。記住這一點。
+line:Aoi_Hangout3-8,"Aoi: Whatever it is, you're not the only one. Remember that.",Aoi: それが何であれ、あなたはひとりじゃない。覚えておいて。,Aoi: 不管那是什麼，你都不是唯一一個。記住這一點。
 line:Aoi_HangoutAgain-1,Aoi: Back again? Sit. The cicadas are loud today.,Aoi: また来たの？ 座って。今日は蝉がうるさいね。,Aoi: 又來啦？坐吧。今天的蟬好吵。
 line:Aoi_HangoutAgain-2,You talk about nothing much until the shadows grow long.,影が長くなるまで、とりとめのない話をする。,你們天南地北地閒聊，直到影子拉得老長。
 line:Cafe_Enter-1,"The bell rings. The door swings shut behind you again, and the frost seals it.",ベルが鳴る。背後でまた扉が閉まり、霜がそれを封じる。,鈴鐺響起。門又在你身後關上，被霜封住了。
@@ -337,7 +337,7 @@ line:Cafe_Fire-2,"The stove ticks, then roars. For the first time, warmth spills
 line:Cafe_Fire-3,The frost on the windows starts to run.,窓の霜が溶けて流れはじめる。,窗上的霜開始融化流下。
 line:Cafe_Fire-4,Only a fire wakes the sleeper.,火のみぞ目覚めさせる、眠れる者を。,唯有火，能喚醒沉睡的人。
 line:Cafe_Armchair-1,"A worn armchair, turned toward the stove. Sitting down would be very easy.",すり切れたひじ掛け椅子が、ストーブのほうを向いている。座ってしまうのは、とても簡単だ。,一張磨舊的扶手椅，朝著暖爐擺著。要坐下去，實在太容易了。
-line:Cafe_Door-1,The door has frozen shut behind you. Ice fills the frame. You won't get out this way.,背後の扉は凍りついて閉ざされている。枠まで氷で埋まっている。ここからは出られない。,你身後的門已經凍死了。門框裡塞滿了冰。從這裡出不去。
+line:Cafe_Door-1,The door has frozen shut behind you. Ice fills the frame. You won't get out this way.,背後の扉は凍りついて閉ざされている。枠まで氷で埋まっている。ここからは出られない。,你身後的門已經凍得死死的。門框裡塞滿了冰。從這裡出不去。
 line:Cafe_Bell-1,A brass bell over the door.,扉の上に、真鍮のベル。,門上掛著一個黃銅鈴鐺。
 line:Cafe_Bell-2,"The bells you heard from the underpass. Small ones, the kind that hang on a shop door.",ガード下で聞こえたベルだ。小さなベル。店の扉に下げるような。,就是你在地下道聽到的鈴聲。小小的，掛在店門上的那種鈴鐺。
 line:Cafe_Window-1,Snow falls past the glass. The street outside is already gone under it.,ガラスの向こうを雪が降っていく。外の通りは、もうその下に消えている。,雪從玻璃外飄落。外面的街道已經被雪吞沒了。
@@ -346,7 +346,7 @@ line:Cafe_Newspaper-2,"A newspaper on the table, dry and folded. The date has be
 line:Cafe_Photo-1,"A photo of an old man by this stove, laughing, a match in his hand.",このストーブのそばで、マッチを手に笑う老人の写真。,一張照片，一位老人站在這座暖爐旁，笑著，手裡拿著一根火柴。
 line:Cafe_Photo-2,"Under it, in pen, someone has written ""Mori's stove only listens to the old rule.""",その下に、誰かがペンで書いている。「モリのストーブは古い掟にしか耳を貸さない。」,照片下方，有人用筆寫著：「森家的暖爐只聽古老的規矩。」
 line:Made_kindling-1,You twist the newspaper around a handful of charcoal. Kindling.,ひとつかみの炭を新聞でくるんでねじる。焚きつけのできあがり。,你用報紙把一把木炭捲起來扭緊。火種做好了。
-line:Prologue-1,Three in the morning. The seventh night in a row.,午前三時。これで七晩続けて。,凌晨三點。已經連續第七個晚上了。
+line:Prologue-1,Three in the morning. The seventh night in a row.,午前三時。これで七晩連続だ。,凌晨三點。已經連續第七個晚上了。
 line:Prologue-2,"Osaka, July. The fan still turns, and the sheets are damp with heat.",七月の大阪。扇風機は回り続け、シーツは熱気で湿っている。,七月的大阪。電風扇還在轉，床單被熱氣悶得潮濕。
 line:Prologue-3,"And outside the window, snow. Deep and silent, all the way down the street.",なのに窓の外は、雪。深く、音もなく、通りの果てまで。,而窗外，是雪。又深又靜，一路覆蓋到街的盡頭。
 line:Prologue-4,"The first night, you thought you were dreaming.",最初の夜は、夢だと思った。,第一個晚上，你以為自己在做夢。
@@ -360,7 +360,7 @@ line:Prologue-11,You don't stop for a jacket. You don't own one.,上着を取り
 line:Prologue-12,"You open the door, and the cold hits like a wall.",ドアを開けると、冷気が壁のようにぶつかってくる。,你打開門，寒氣像一堵牆迎面撞來。
 line:Prologue-13,"The street is buried. Not a sound, not even wind.",通りは雪に埋もれている。物音ひとつない。風さえも。,整條街都被雪埋住了。一點聲音也沒有，連風聲都沒有。
 line:Prologue-14,"The footprints run east past the houses, further than you can see.",足跡は家並みを過ぎて東へ、見えなくなるまで続いている。,腳印經過一排排房子往東延伸，遠到看不見盡頭。
-line:Prologue_Lane-1,"The footprints turn off the street here, into a narrow lane by an amber lantern.",足跡はここで通りを外れ、琥珀色の灯りのそばの細い小道へ入っていく。,腳印在這裡離開大街，轉進琥珀色燈光旁的一條窄小巷。
+line:Prologue_Lane-1,"The footprints turn off the street here, into a narrow lane by an amber lantern.",足跡はここで通りを外れ、琥珀色の灯りのそばの細い小道へ入っていく。,腳印在這裡離開大街，轉進琥珀色燈光旁一條窄窄的小巷。
 line:Prologue_Lane-2,You try to follow. Your legs won't.,後を追おうとする。脚が動かない。,你想跟上去。雙腿卻不聽使喚。
 line:Prologue_Lane-3,"You can't feel your feet. The lantern light swims, and the snow comes up to meet you.",足の感覚がない。灯りがゆらりとにじみ、雪がこちらへせり上がってくる。,你的雙腳已經沒有知覺。燈光搖晃模糊，雪地朝你迎面而來。
 line:Morning_After-1,"Noon. The cicadas are already screaming, and the room is an oven.",正午。蝉はもう鳴きわめいていて、部屋はまるでオーブンだ。,中午。蟬已經叫得震天響，房間熱得像烤箱。
@@ -396,7 +396,7 @@ line:WinterGear_Counter-6,Shopkeeper: Everyone says that. Then they ask about th
 line:WinterGear_Counter-7,Shopkeeper: Seven thousand eight hundred. You're the third this month.,Shopkeeper: 七千八百円。今月であなたが三人目よ。,Shopkeeper: 七千八百日圓。你是這個月第三個了。
 line:WinterGear_Counter-8,Shopkeeper: I don't ask why. A few people around here buy a coat every summer. It's how this shop stays open.,Shopkeeper: 理由は聞かない。このあたりには毎年夏にコートを買う人が何人かいてね。それでこの店はもってるの。,Shopkeeper: 我不問原因。這附近每年夏天都有幾個人來買外套。這間店就是靠這個撐下來的。
 line:WinterGear_Counter-9,You count your money. Not even half.,手持ちを数える。半分にも届かない。,你數了數身上的錢。連一半都不到。
-line:WinterGear_Counter-10,Shopkeeper: I'll hold it for you until closing. Not a minute after.,Shopkeeper: 閉店まで取っておいてあげる。一分でも過ぎたらだめよ。,Shopkeeper: 我幫你留到打烊。過了一分鐘都不行。
+line:WinterGear_Counter-10,Shopkeeper: I'll hold it for you until closing. Not a minute after.,Shopkeeper: 閉店まで取っておいてあげる。一分でも過ぎたらだめよ。,Shopkeeper: 我幫你留到打烊。晚一分鐘都不行。
 line:WinterGear_Counter-11,Shopkeeper: Back before closing. I had a feeling.,Shopkeeper: 閉店前に戻ってきたわね。そんな気がしてた。,Shopkeeper: 在打烊前回來了。我就有這種預感。
 line:WinterGear_Counter-12,Shopkeeper: Still seven thousand eight hundred. Still yours until closing.,Shopkeeper: 七千八百円のまま。閉店まではあなたのものよ。,Shopkeeper: 還是七千八百日圓。打烊前都替你留著。
 line:WinterGear_Sale-1,You count it out on the counter. Seven thousand eight hundred yen.,カウンターにお金を数えて並べる。七千八百円。,你把錢一張張數在櫃檯上。七千八百日圓。
@@ -426,7 +426,7 @@ line:Kissa_FirstShift-17,"In the corner stands an iron stove in a brick surround
 line:Kissa_FirstShift-18,"In July, of course it's cold. But there isn't even ash in it.",七月だから、冷えているのは当然だ。でも、灰ひとつない。,七月嘛，冷著也是當然的。但裡面連一點灰都沒有。
 line:Kissa_FirstShift-19,"Facing it, in a worn armchair, sits an old man with his shirt buttoned to the collar.",その正面、すり切れたひじ掛け椅子に、シャツのボタンを首元まで留めた老人が座っている。,對著暖爐，一張磨舊的扶手椅上坐著一位老人，襯衫鈕扣一路扣到領口。
 line:Kissa_FirstShift-20,Master: Mr. Kuroda. He looks after the shrine. Takes his coffee black and never smiles. Don't take it personally.,Master: 黒田さんだ。神社の世話をしてる。コーヒーはブラックで、笑ったためしがない。気にするな。,Master: 黑田先生。他負責照顧神社。咖啡只喝黑的，從來不笑。別放在心上。
-line:Kissa_FirstShift-21,"Above the stove hangs a photo. An old man by this same stove, laughing, a match in his hand.",ストーブの上に写真が掛かっている。この同じストーブのそばで、マッチを手に笑う老人。,暖爐上方掛著一張照片。一位老人站在這座暖爐旁，笑著，手裡拿著一根火柴。
+line:Kissa_FirstShift-21,"Above the stove hangs a photo. An old man by this same stove, laughing, a match in his hand.",ストーブの上に写真が掛かっている。まさにこのストーブのそばで、マッチを手に笑う老人。,暖爐上方掛著一張照片。一位老人站在這座暖爐旁，笑著，手裡拿著一根火柴。
 line:Kissa_FirstShift-22,Master: My father. He lit that stove every winter morning for forty years.,Master: 親父だ。四十年間、冬の朝は毎日あのストーブに火を入れていた。,Master: 我父親。四十年來，每個冬天早上都是他生起那座暖爐的火。
 line:Kissa_FirstShift-23,"Master: Since he died, it won't light. Not for me, not for the repairman.",Master: 親父が死んでから、火がつかない。俺がやっても、修理屋がやってもだ。,Master: 他過世以後，暖爐就再也點不著了。我點不著，修理師傅也點不著。
 line:Kissa_FirstShift-24,Master: He used to say it only listens to the old rule. He never told me what the old rule was.,Master: 親父はよく言ってた。あれは古い掟にしか耳を貸さない、と。その掟が何なのかは、一度も教えてくれなかった。,Master: 他常說，那暖爐只聽古老的規矩。可那規矩是什麼，他從沒告訴過我。
@@ -452,8 +452,8 @@ line:Night_One-1,"Three in the morning. This time, you're dressed for it.",午�
 line:Night_One-2,The coat holds off the worst of it. Your face and hands still sting.,コートのおかげで、ひどい寒さはしのげる。それでも顔と手はひりひりする。,外套擋住了最刺骨的寒意。臉和手還是刺痛。
 line:Night_One-3,"The footprints are still there, half filled with new snow.",足跡はまだ残っている。新しい雪で半分埋まって。,腳印還在，已經被新雪填了一半。
 line:Night_One-4,They run east along the street and turn into the lane by the amber lantern.,通りを東へ続き、琥珀色の灯りのそばで小道へ折れている。,它們沿著街道往東延伸，在琥珀色燈光旁轉進小巷。
-line:Kenta_Hangout1-1,"Kenta: Coat guy! You bought it, didn't you. Don't answer, I can tell.",Kenta: コートのやつ！ 買ったんだろ。答えなくていい、顔に書いてある。,Kenta: 外套兄！你買了對吧。不用回答，我看得出來。
-line:Kenta_Hangout1-2,"Kenta: Since you're clearly into weird stuff, I've got one for you. The underpass by the railway.",Kenta: お前、どう見ても変な話が好きそうだから、ひとつ教えてやるよ。線路のそばのガード下だ。,Kenta: 既然你明顯對怪事有興趣，我這裡有一個。鐵路旁邊的地下道。
+line:Kenta_Hangout1-1,"Kenta: Coat guy! You bought it, didn't you. Don't answer, I can tell.",Kenta: コートのやつ！ 買ったんだろ。答えなくていい、顔に書いてある。,Kenta: 外套哥！你買了對吧。不用回答，我看得出來。
+line:Kenta_Hangout1-2,"Kenta: Since you're clearly into weird stuff, I've got one for you. The underpass by the railway.",Kenta: お前、どう見ても変な話が好きそうだから、ひとつ教えてやるよ。線路のそばのガード下だ。,Kenta: 既然你明顯對怪事有興趣，我告訴你一個。鐵路旁邊的地下道。
 line:Kenta_Hangout1-3,Go on.,続けて。,說下去。
 line:Kenta_Hangout1-4,"Kenta: People say if you walk through it at night, you hear bells. In summer. From the far side.",Kenta: 夜にあそこを通り抜けると、ベルの音が聞こえるんだってさ。夏に。向こう側から。,Kenta: 聽說晚上走過那裡，就會聽到鈴聲。在夏天。從另一頭傳來。
 line:Kenta_Hangout1-5,"Kenta: ...You've already been through, haven't you? You've got that look.",Kenta: ……お前、もう通ったんだな？ そういう顔してる。,Kenta: ……你已經走過了，對吧？你臉上就是那種表情。
@@ -525,9 +525,9 @@ line:Ending-4,"They lift a hand, slowly, as if they've been waiting for you.",�
 line:Ending-5,Aoi's grandmother said the ones who see the snow always come back. Mostly.,雪を見た人は必ず戻ってくる、と葵のおばあちゃんは言っていた。たいていは。,葵的奶奶說過，看見雪的人總會回來。大多數是。
 line:Ending-6,"You'll tell Kenta everything, like you promised. Maybe then he'll call his brother.",約束どおり、健太には全部話そう。そうしたら、あいつも兄貴に電話するかもしれない。,你會像答應過的那樣，把一切都告訴健太。說不定到時候，他會打電話給他哥哥。
 line:Ending-7,Your eyes close before you can wave back.,手を振り返す前に、まぶたが閉じる。,你還來不及揮手回應，眼睛就闔上了。
-line:Night_WestEnd-1,"The street runs on into a wall of drifts, higher than the rooftops.",通りはその先で、屋根より高い吹きだまりの壁にぶつかって終わる。,街道一路延伸，最後沒入一堵比屋頂還高的雪堆。
+line:Night_WestEnd-1,"The street runs on into a wall of drifts, higher than the rooftops.",通りはその先で、屋根より高い吹きだまりの壁にぶつかって終わる。,街道一路延伸，最後撞上一道比屋頂還高的雪牆。
 line:Night_WestEnd-2,Nothing out here but snow.,ここには雪しかない。,這裡除了雪，什麼也沒有。
-line:Night_Campus-1,"The lecture hall stands dark behind its gate, the doors chained and the steps buried.",門の奥で、講堂は暗く静まりかえっている。扉には鎖、階段は雪の下。,講堂靜靜地暗在校門後面，大門上了鎖鏈，台階被雪埋住。
+line:Night_Campus-1,"The lecture hall stands dark behind its gate, the doors chained and the steps buried.",門の奥で、講堂は暗く静まりかえっている。扉には鎖、階段は雪の下。,校門後的講堂一片漆黑，大門鎖著鐵鍊，台階埋在雪裡。
 line:Night_Campus-2,The whole campus is asleep. Nothing here for you tonight.,キャンパス全体が眠っている。今夜、ここに用はない。,整個校園都睡著了。今晚這裡沒有你要找的東西。
 line:Underpass_TooDark-1,The underpass is black. Not dark like night. Dark like a hole in the world.,ガード下は真っ黒だ。夜の暗さではない。世界に開いた穴のような暗さだ。,地下道一片漆黑。不是夜晚那種暗。是像世界破了個洞那樣的暗。
 line:Underpass_TooDark-2,"You take one step in, and your legs refuse the second.",一歩踏み入れると、足が二歩目を拒む。,你踏進一步，雙腿就不肯再走第二步。
