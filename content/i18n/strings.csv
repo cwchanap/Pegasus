@@ -258,7 +258,7 @@ Down coat,Down coat,ダウンコート,羽絨外套
 Far too hot to wear by day. At night it keeps the cold off.,Far too hot to wear by day. At night it keeps the cold off.,昼間に着るには暑すぎる。夜には寒さを防いでくれる。,白天穿實在太熱。到了晚上，能替你擋住寒冷。
 Bike light,Bike light,自転車ライト,腳踏車燈
 Kenta's old bike light. Brighter than it looks.,Kenta's old bike light. Brighter than it looks.,健太の古い自転車ライト。見た目より明るい。,健太以前的腳踏車燈。比看起來還亮。
-Kindling,Kindling,焚きつけ,火種
+Kindling,Kindling,焚きつけ,引火物
 "Charcoal twisted up in newspaper. The paper should catch, and the charcoal after it.","Charcoal twisted up in newspaper. The paper should catch, and the charcoal after it.",新聞でくるんでねじった炭。紙に火がつけば、炭にも移るはずだ。,用報紙捲起扭緊的木炭。紙應該會先燒起來，接著是木炭。
 Matchbox,Matchbox,マッチ箱,火柴盒
 "Found in the shrine's offering box under the snow. Dry, somehow. Plenty of matches left.","Found in the shrine's offering box under the snow. Dry, somehow. Plenty of matches left.",神社の賽銭箱の、雪の下で見つけた。なぜか乾いている。マッチはたっぷり残っている。,在神社香油錢箱的雪底下找到的。不知為何是乾的。裡面還有很多火柴。
@@ -330,8 +330,8 @@ line:Cafe_StoveEmpty-1,"The firebox is open. Cold ash, and nothing to burn.",火
 line:Cafe_CharcoalAlone-1,Charcoal won't catch from a match on its own. It needs something that burns fast first.,炭だけでは、マッチの火は移らない。まず、すぐに燃えるものが要る。,光靠一根火柴點不著木炭。得先有容易燒起來的東西。
 line:Cafe_PaperAlone-1,Paper on its own would flare up and die. It needs something to keep it going.,紙だけでは、ぱっと燃えて終わってしまう。燃え続けさせるものが要る。,光是紙，只會一下燒起來就熄掉。得有東西讓火繼續燒。
 line:Cafe_NothingToBurn-1,There's nothing in the firebox to light.,火室には、火をつけるものが何もない。,爐膛裡沒有可以點燃的東西。
-line:Cafe_Loaded-1,You pack the kindling into the firebox.,焚きつけを火室に詰めこむ。,你把火種塞進爐膛。
-line:Cafe_StoveReady-1,Kindling waits in the firebox. It only needs a flame.,火室で焚きつけが待っている。あとは火だけだ。,火種已經放在爐膛裡。只差一點火。
+line:Cafe_Loaded-1,You pack the kindling into the firebox.,焚きつけを火室に詰めこむ。,你把引火物塞進爐膛。
+line:Cafe_StoveReady-1,Kindling waits in the firebox. It only needs a flame.,火室で焚きつけが待っている。あとは火だけだ。,引火物已經放在爐膛裡。只差一點火。
 line:Cafe_Fire-1,"The match catches the paper, and the paper catches the charcoal.",マッチの火が紙に移り、紙の火が炭に移る。,火柴點燃了紙，紙又點燃了木炭。
 line:Cafe_Fire-2,"The stove ticks, then roars. For the first time, warmth spills into the room.",ストーブがカチカチと鳴り、やがてごうっと燃え上がる。はじめて、ぬくもりが部屋にあふれ出す。,暖爐先是喀喀作響，接著轟地燒了起來。暖意第一次湧進屋裡。
 line:Cafe_Fire-3,The frost on the windows starts to run.,窓の霜が溶けて流れはじめる。,窗上的霜開始融化流下。
@@ -345,7 +345,7 @@ line:Cafe_Newspaper-1,Only the ads are left on the table.,テーブルには広�
 line:Cafe_Newspaper-2,"A newspaper on the table, dry and folded. The date has been torn off. You take it.",テーブルの上に、乾いた新聞がたたんで置いてある。日付は破り取られている。それを手に取る。,桌上有一份摺好的報紙，是乾的。日期被撕掉了。你把它拿走。
 line:Cafe_Photo-1,"A photo of an old man by this stove, laughing, a match in his hand.",このストーブのそばで、マッチを手に笑う老人の写真。,一張照片，一位老人站在這座暖爐旁，笑著，手裡拿著一根火柴。
 line:Cafe_Photo-2,"Under it, in pen, someone has written ""Mori's stove only listens to the old rule.""",その下に、誰かがペンで書いている。「モリのストーブは古い掟にしか耳を貸さない。」,照片下方，有人用筆寫著：「森家的暖爐只聽古老的規矩。」
-line:Made_kindling-1,You twist the newspaper around a handful of charcoal. Kindling.,ひとつかみの炭を新聞でくるんでねじる。焚きつけのできあがり。,你用報紙把一把木炭捲起來扭緊。火種做好了。
+line:Made_kindling-1,You twist the newspaper around a handful of charcoal. Kindling.,ひとつかみの炭を新聞でくるんでねじる。焚きつけのできあがり。,你用報紙把一把木炭捲起來扭緊。引火物做好了。
 line:Prologue-1,Three in the morning. The seventh night in a row.,午前三時。これで七晩連続だ。,凌晨三點。已經連續第七個晚上了。
 line:Prologue-2,"Osaka, July. The fan still turns, and the sheets are damp with heat.",七月の大阪。扇風機は回り続け、シーツは熱気で湿っている。,七月的大阪。電風扇還在轉，床單被熱氣悶得潮濕。
 line:Prologue-3,"And outside the window, snow. Deep and silent, all the way down the street.",なのに窓の外は、雪。深く、音もなく、通りの果てまで。,而窗外，是雪。又深又靜，一路覆蓋到街的盡頭。

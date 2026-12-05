@@ -46,6 +46,26 @@ public class StringsTests
     }
 
     [Fact]
+    public void A_blank_translation_counts_as_missing()
+    {
+        var root = Directory.CreateTempSubdirectory("strings").FullName;
+        try
+        {
+            Directory.CreateDirectory(Path.Combine(root, "content/dialogue"));
+            File.WriteAllLines(Path.Combine(root, "content/dialogue/gate.yarn"), new[] { "title: Gate", "---", "Snow falls. #line:Gate-1", "===" });
+            var row = new StringsTable.Row { Key = "line:Gate-1", En = "Snow falls." };
+            row.Text["ja"] = "雪が降る。";
+            row.Text["zh_Hant"] = "\u3000";
+            StringsTable.Write(Path.Combine(root, StringsTable.TablePath), new[] { row });
+            Assert.Equal(new[] { "content/dialogue/gate.yarn: \"line:Gate-1\" has no zh_Hant." }, StringsTable.Check(root));
+        }
+        finally
+        {
+            Directory.Delete(root, true);
+        }
+    }
+
+    [Fact]
     public void Doubled_braces_are_no_placeholder()
     {
         Assert.Equal(new[] { "{0}" }, StringsTable.Placeholders("Night {0}"));
