@@ -23,6 +23,8 @@
 # 10. Kenta's window while the box is busy: a locked line is up when he stands in the window, and
 #     Kenta's meeting plays once it closes (it was marked seen and skipped before).
 # 11. The free evening: with the coat, the bed opens Night 1.
+# 12. Night 1 with E pressed every 20 frames through its opening lines and on: he starts clear of the
+#     home door, so the night is still on (he used to wake on Day 2).
 # Click positions are in the 1280x720 viewport; move them if the close-up layout changes.
 set -uo pipefail
 cd "$(dirname "$0")/.."
@@ -107,6 +109,10 @@ run_text kenta_waits_for_the_box "In the Winter Gear window, a red down coat han
   $day 90 --state="$PWD/tests/smoke/day1_afternoon.json" --yarn=Mission_NotNow@1 --at=$window --tap=interact@40
 run evening_to_night_one $night '.Day == 1 and .Slot == "Night" and item("down_coat")' \
   res://day/apartment/apartment.tscn 400 --state="$PWD/tests/smoke/day1_evening.json" --at=-3.6,-0.6 --tap=interact@20 --talk
+
+taps=(); for f in $(seq 20 20 600); do taps+=(--tap=interact@$f); done
+run night_one_ignores_extra_e $night '.Day == 1 and .Slot == "Night"' \
+  $night 700 --state="$PWD/tests/smoke/night_one.json" "${taps[@]}"
 
 rm -rf "$out"
 exit $fail

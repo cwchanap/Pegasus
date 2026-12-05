@@ -18,12 +18,17 @@ mouse_filter = 2
 theme_type_variation = &"NavyStrip"
 script = ExtResource("1_stats")
 
-[node name="Row" type="HBoxContainer" parent="."]
+[node name="Row" type="BoxContainer" parent="."]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 8
 
-[node name="KnowledgeIcon" type="TextureRect" parent="Row"]
+[node name="KnowledgeCell" type="HBoxContainer" parent="Row"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="KnowledgeIcon" type="TextureRect" parent="Row/KnowledgeCell"]
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 size_flags_vertical = 4
@@ -31,12 +36,12 @@ mouse_filter = 2
 texture = ExtResource("2_knowledge")
 expand_mode = 1
 
-[node name="KnowledgeName" type="Label" parent="Row"]
+[node name="KnowledgeName" type="Label" parent="Row/KnowledgeCell"]
 layout_mode = 2
 theme_type_variation = &"HudLabel"
 text = "Knowledge"
 
-[node name="Knowledge" type="HBoxContainer" parent="Row"]
+[node name="Knowledge" type="HBoxContainer" parent="Row/KnowledgeCell"]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
@@ -47,7 +52,12 @@ custom_minimum_size = Vector2(10, 0)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="GutsIcon" type="TextureRect" parent="Row"]
+[node name="GutsCell" type="HBoxContainer" parent="Row"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="GutsIcon" type="TextureRect" parent="Row/GutsCell"]
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 size_flags_vertical = 4
@@ -55,12 +65,12 @@ mouse_filter = 2
 texture = ExtResource("2_guts")
 expand_mode = 1
 
-[node name="GutsName" type="Label" parent="Row"]
+[node name="GutsName" type="Label" parent="Row/GutsCell"]
 layout_mode = 2
 theme_type_variation = &"HudLabel"
 text = "Guts"
 
-[node name="Guts" type="HBoxContainer" parent="Row"]
+[node name="Guts" type="HBoxContainer" parent="Row/GutsCell"]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
@@ -71,7 +81,12 @@ custom_minimum_size = Vector2(10, 0)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="FitnessIcon" type="TextureRect" parent="Row"]
+[node name="FitnessCell" type="HBoxContainer" parent="Row"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="FitnessIcon" type="TextureRect" parent="Row/FitnessCell"]
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 size_flags_vertical = 4
@@ -79,12 +94,12 @@ mouse_filter = 2
 texture = ExtResource("2_fitness")
 expand_mode = 1
 
-[node name="FitnessName" type="Label" parent="Row"]
+[node name="FitnessName" type="Label" parent="Row/FitnessCell"]
 layout_mode = 2
 theme_type_variation = &"HudLabel"
 text = "Fitness"
 
-[node name="Fitness" type="HBoxContainer" parent="Row"]
+[node name="Fitness" type="HBoxContainer" parent="Row/FitnessCell"]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
