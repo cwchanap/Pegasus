@@ -26,6 +26,7 @@ public static class Activities
         activity.Gains.Apply(s);
         if (save) Game.Save();
         AudioService.PlaySfx(Sfx.ActivityDone);
-        Toast.Show(gained);
+        // Two quick sessions give the same line twice; each is feedback for its own slot.
+        Toast.ShowEach(gained);
     });
 }

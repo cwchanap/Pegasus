@@ -3,11 +3,18 @@ using Pegasus.Core;
 
 namespace Pegasus.UI;
 
-/// <summary>The stats strip: a pip per stat level, then money, on one line at the top right. It is slim so it clears the shop signs, and it stays off the bottom of the screen, where people stand in a side-view place.</summary>
+/// <summary>
+/// The stats strip: a pip per stat level, then money, on one line at the top right. It is slim so it clears the
+/// shop signs, and it stays off the bottom of the screen, where people stand in a side-view place.
+/// </summary>
 public partial class StatsPanel : PanelContainer
 {
+    /// <summary>One stat to a line, name left and pips right, then the money: the menu's status column is too narrow for the strip.</summary>
+    [Export] public bool Stacked { get; set; }
+
     public override void _Ready()
     {
+        if (Stacked) Stack();
         foreach (var stat in System.Enum.GetValues<Stat>())
         {
             var pips = GetNode<HBoxContainer>($"%{stat}");
@@ -19,6 +26,14 @@ public partial class StatsPanel : PanelContainer
     }
 
     public override void _ExitTree() => Game.Changed -= Rebuild;
+
+    private void Stack()
+    {
+        GetNode<BoxContainer>("Row").Vertical = true;
+        foreach (var gap in new[] { "Gap0", "Gap1", "Gap2", "Rule", "Gap3" }) GetNode<Control>($"Row/{gap}").Visible = false;
+        foreach (var stat in System.Enum.GetValues<Stat>()) GetNode<Control>($"Row/{stat}Cell/{stat}Name").SizeFlagsHorizontal = SizeFlags.ExpandFill;
+        GetNode<Control>("%Money").SizeFlagsHorizontal = SizeFlags.ShrinkEnd;
+    }
 
     private void Rebuild()
     {

@@ -28,7 +28,11 @@ public partial class InteractPrompt : Control
     {
         _target = focused;
         if (focused == null) Visible = false; // now, even while a fade has the tree paused
-        else if (VerbLabel != null) VerbLabel.Text = L10n.Tr(focused.Prompt);
+        else if (VerbLabel != null)
+        {
+            VerbLabel.Text = L10n.Tr(focused.Prompt);
+            ResetSize(); // a container only grows by itself: drop the width the longest earlier prompt left
+        }
     }
 
     public override void _Process(double delta)

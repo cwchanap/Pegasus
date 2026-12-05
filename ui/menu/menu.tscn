@@ -78,6 +78,7 @@ text = "STATUS"
 custom_minimum_size = Vector2(0, 0)
 layout_mode = 2
 theme_type_variation = &"Bare"
+Stacked = true
 
 [node name="WarmthRow" type="HBoxContainer" parent="Margin/Col/Columns/Status/Col"]
 layout_mode = 2

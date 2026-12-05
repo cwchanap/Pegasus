@@ -149,11 +149,14 @@ public partial class CloseUp : CanvasLayer
 
     /// <summary>
     /// While a line plays the room is out of reach: the blocker stops the mouse and the room's
-    /// controls drop out of keyboard focus, so Tab, arrows and Space only reach the dialogue.
+    /// controls drop out of keyboard focus, so Tab, arrows and Space only reach the dialogue, and the
+    /// item bar steps aside (its hint and slot edges showed under the box). A solved puzzle's last
+    /// line has no bar at all.
     /// </summary>
     private void SetRoomInput(bool on)
     {
         GetNode<Control>("%Blocker").Visible = !on;
+        if (!_closeAfter) GetNode<Control>("Frame/Bottom").Visible = on;
         var focus = on ? Control.FocusBehaviorRecursiveEnum.Inherited : Control.FocusBehaviorRecursiveEnum.Disabled;
         foreach (var name in new[] { "%Stage", "%Prev", "%Next", "%Slots" })
             GetNode<Control>(name).FocusBehaviorRecursive = focus;

@@ -179,7 +179,7 @@ size = Vector3(400, 0.2, 60)
 [sub_resource type="SphereShape3D" id="spot"]
 radius = 0.8
 
-[sub_resource type="BoxShape3D" id="lantern_row"]
+[sub_resource type="BoxShape3D" id="wide_spot"]
 size = Vector3(5.4, 2, 1.6)
 
 [sub_resource type="BoxShape3D" id="gate_shape"]
@@ -1000,7 +1000,7 @@ Puzzle = ExtResource("pz_lanterns")
 
 [node name="Shape" type="CollisionShape3D" parent="LanternSpot"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-shape = SubResource("lantern_row")
+shape = SubResource("wide_spot")
 
 [node name="HallSpot" type="Area3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 205, 0, -1.8)
@@ -1015,8 +1015,8 @@ Requires = "flag:lanterns_lit"
 LockedYarnNode = "Hall_Sealed"
 
 [node name="Shape" type="CollisionShape3D" parent="HallSpot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
-shape = SubResource("spot")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("wide_spot")
 
 [node name="UnderpassGate" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0, -0.5)
@@ -1097,7 +1097,7 @@ script = ExtResource("bounds")
 Size = Vector2(19.6, 3)
 
 [node name="Player" parent="." instance=ExtResource("player")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, -1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27, 0, -1)
 Speed = 3.2
 Step = 4
 

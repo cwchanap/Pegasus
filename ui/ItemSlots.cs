@@ -19,7 +19,7 @@ public static class ItemSlots
         var icon = Icon(item.Icon, 40);
         icon.SizeFlagsHorizontal = Control.SizeFlags.ShrinkCenter;
         col.AddChild(icon);
-        col.AddChild(new Label { Text = item.DisplayName, AutoTranslateMode = Node.AutoTranslateModeEnum.Always, HorizontalAlignment = HorizontalAlignment.Center, ThemeTypeVariation = "MenuMuted", MouseFilter = Control.MouseFilterEnum.Ignore });
+        col.AddChild(new Label { Text = item.DisplayName, AutoTranslateMode = Node.AutoTranslateModeEnum.Always, HorizontalAlignment = HorizontalAlignment.Center, ThemeTypeVariation = "ItemSlotName", MouseFilter = Control.MouseFilterEnum.Ignore });
         slot.AddChild(col);
         slot.MouseEntered += slot.GrabFocus;
         return slot;

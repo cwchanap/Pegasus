@@ -116,7 +116,7 @@ public partial class Menu : CanvasLayer
         GetNode<Label>("%EscHint").Text = system ? L10n.Tr("Resume") : L10n.Tr("Pause and settings");
         GetNode<Label>("%QuitNote").Text = Game.State.Slot == TimeSlot.Night
             ? L10n.Tr("Tonight's progress is lost. You'll start again at 3 AM.")
-            : Clock.IsFirstDay(Game.State) // the coat mission saves after every step, the sale too
+            : !Game.State.HasItem(Wardrobe.CoatItem) // the coat mission saves after every step, so he returns with the goal where it was
                 ? L10n.Tr("You'll start again in your room, with the coat hunt where you left it.")
                 : L10n.Tr("Today's progress is lost. You'll start the day again.");
     }
