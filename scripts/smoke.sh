@@ -9,9 +9,8 @@
 #  4. Down the lane and back, then east under the open bridge (Guts 2): the first-walk line plays
 #     and sets `underpass_walked`, and he ends clear of the deck (X 23 to 27) on the far side.
 #     A failed lane leaves him walking in the shrine strip, so this fails too.
-#  5. Kissa Mori in Japanese and in Traditional Chinese: the frame's key hint shows translated and
-#     the opening line, not translated yet (HPA-1294), falls back to English. The dev driver prints
-#     each shown label as "Text: ...".
+#  5. Kissa Mori in Japanese and in Traditional Chinese: the frame's key hint and the opening line
+#     show translated. The dev driver prints each shown label as "Text: ...".
 #  6. The prologue: he walks east in the T-shirt until the closed lane ends the night, and wakes in
 #     his room on Day 1 Afternoon with ¥3,000 and the goal "Find a winter coat".
 #  7. The first shift: Work at Kissa Mori plays the story scene, sets `first_shift` and the next goal,
@@ -82,8 +81,11 @@ run_text() { # name, two texts that must show, shot args...
 
 cafe=(res://night/snow_area/snow_area.tscn 80 --state="$PWD/tests/smoke/night_lane.json" --open=res://puzzles/cafe/cafe.tscn)
 for lang in ja zh_Hant; do
-  case $lang in ja) next="次へ" ;; zh_Hant) next="繼續" ;; esac
-  run_text "cafe_in_$lang" "$next" "The bell over the door rings as you step inside." "${cafe[@]}" --lang=$lang
+  case $lang in
+    ja) next="次へ" bell="中へ入ると、扉の上のベルが鳴る。" ;;
+    zh_Hant) next="繼續" bell="你一踏進門，門上的鈴鐺就響了。" ;;
+  esac
+  run_text "cafe_in_$lang" "$next" "$bell" "${cafe[@]}" --lang=$lang
 done
 
 day=res://day/locations/arcade.tscn

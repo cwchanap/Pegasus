@@ -29,8 +29,8 @@ public static class StringsTable
     private static readonly string[] SkippedDirs = { "addons", ".godot", ".git", "tests", "tools", "bin", "obj", "dev", "sandbox" };
     private const string SkippedYarn = "sandbox.yarn";
 
-    /// <summary>A string the game shows. Story text (Yarn lines and content resources) is translated in its own pass;
-    /// the rest is the interface.</summary>
+    /// <summary>A string the game shows. Story text (Yarn lines and content resources) sorts after the interface
+    /// in the table.</summary>
     public sealed record Source(string Key, string English, string File, bool Story);
 
     public sealed class Row
@@ -279,12 +279,12 @@ public static class StringsTable
         return log.ToString();
     }
 
-    /// <summary>What is wrong with the table (an error each), and the strings still to translate.</summary>
-    public static (List<string> Errors, List<string> Untranslated) Check(string root)
+    /// <summary>What is wrong with the table, an error each: every string the game shows needs every language.</summary>
+    public static List<string> Check(string root)
     {
         var errors = new List<string>();
         var tablePath = Path.Combine(root, TablePath);
-        if (!File.Exists(tablePath)) return (new List<string> { $"No {TablePath}: run `dotnet run --project tools/strings`." }, new List<string>());
+        if (!File.Exists(tablePath)) return new List<string> { $"No {TablePath}: run `dotnet run --project tools/strings`." };
 
         foreach (var file in Files(root, ".cs"))
             if (Regex.IsMatch(File.ReadAllText(Path.Combine(root, file)), @"\b(?:Tr|Key)\(\s*[$@]"))
@@ -308,7 +308,6 @@ public static class StringsTable
         foreach (var row in rows.Where(r => !shown.Contains(r.Key)))
             errors.Add($"{TablePath}: nothing shows \"{row.Key}\" any more; run `dotnet run --project tools/strings`.");
 
-        var untranslated = new List<string>();
         foreach (var s in sources.Where(s => byKey.ContainsKey(s.Key)))
         {
             var row = byKey[s.Key];
@@ -319,9 +318,7 @@ public static class StringsTable
                 var text = row.Get(language);
                 if (text == "")
                 {
-                    // The interface is translated now; story text gets its own pass.
-                    if (s.Story) untranslated.Add($"{language}: {s.Key}");
-                    else errors.Add($"{s.File}: \"{s.Key}\" has no {language}.");
+                    errors.Add($"{s.File}: \"{s.Key}\" has no {language}.");
                     continue;
                 }
                 if (!Placeholders(text).SetEquals(Placeholders(s.English)))
@@ -331,7 +328,7 @@ public static class StringsTable
                     errors.Add($"{TablePath}: the {language} of {s.Key} must start with \"{speaker}\", in English, so the game finds who speaks.");
             }
         }
-        return (errors, untranslated);
+        return errors;
     }
 
     // Doubled braces are literal to string.Format, so "{{0}}" is no placeholder.
