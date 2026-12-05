@@ -33,7 +33,8 @@ public partial class Menu : CanvasLayer
         {
             if (!_noted) return;
             _noted = false;
-            Toast.Show(L10n.Tr("Notebook updated"));
+            // Two clues in one scene (the photo, the brass plate) are two discoveries, so each says so.
+            Toast.ShowEach(L10n.Tr("Notebook updated"));
             AudioService.PlaySfx(Sfx.Notebook);
         };
         GetNode<Button>("%Resume").Pressed += Close;

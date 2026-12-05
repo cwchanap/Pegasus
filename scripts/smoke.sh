@@ -23,24 +23,26 @@
 # 10. Kenta's window while the box is busy: a locked line is up when he stands in the window, and
 #     Kenta's meeting plays once it closes (it was marked seen and skipped before).
 # 11. The free evening: with the coat, the bed opens Night 1.
-# 12. Night 1 with E pressed every 20 frames through its opening lines and on: he starts clear of the
-#     home door, so the night is still on (he used to wake on Day 2).
+# 12. Night 1 with E pressed every 20 frames through its opening lines and on: the opening ended, his
+#     hands are free and he started clear of the home door, so the night is still on (he used to wake
+#     on Day 2). The same on the prologue night: its opening is talked through, then E every 20 frames.
 # Click positions are in the 1280x720 viewport; move them if the close-up layout changes.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 out=$(mktemp -d)
 fail=0
 
-run() { # name, expected scene, jq test on the final state, shot args...
+run() { # name, expected scene, jq test on the final state, shot args...; PLAYED=Node also wants that conversation ended and his hands free
   local name=$1 scene=$2 want=$3; shift 3
   local log status state
   log=$(SHOT_SIZE=1280x720 scripts/shot.sh "$out/$name.png" "$@" 2>&1); status=$?
   state=$(sed -n 's/^State: //p' <<<"$log" | tail -1)
   if [ $status -eq 0 ] && grep -q "^Scene: $scene$" <<<"$log" \
+    && { [ -z "${PLAYED:-}" ] || { grep -qx "Finished: $PLAYED" <<<"$log" && grep -qx "Input: free" <<<"$log"; }; } \
     && jq -e "def flag(\$f): any(.Flags[]; . == \$f); def item(\$i): any(.Items[]; . == \$i); $want" <<<"$state" >/dev/null 2>&1; then
     echo "PASS $name"
   else
-    echo "FAIL $name (exit $status; wanted $scene with $want)"; grep -E "^(Scene|State):" <<<"$log"; fail=1
+    echo "FAIL $name (exit $status; wanted $scene with $want${PLAYED:+ after $PLAYED, hands free})"; grep -E "^(Scene|Input|Finished|State):" <<<"$log"; fail=1
   fi
 }
 
@@ -111,8 +113,11 @@ run evening_to_night_one $night '.Day == 1 and .Slot == "Night" and item("down_c
   res://day/apartment/apartment.tscn 400 --state="$PWD/tests/smoke/day1_evening.json" --at=-3.6,-0.6 --tap=interact@20 --talk
 
 taps=(); for f in $(seq 20 20 600); do taps+=(--tap=interact@$f); done
-run night_one_ignores_extra_e $night '.Day == 1 and .Slot == "Night"' \
+PLAYED=Night_One run night_one_ignores_extra_e $night '.Day == 1 and .Slot == "Night"' \
   $night 700 --state="$PWD/tests/smoke/night_one.json" "${taps[@]}"
+taps=(); for f in $(seq 440 20 640); do taps+=(--tap=interact@$f); done
+PLAYED=Prologue run prologue_ignores_extra_e $night '.Day == 0 and .Slot == "Night"' \
+  $night 700 --state="$PWD/tests/smoke/prologue.json" --talk=420 "${taps[@]}"
 
 rm -rf "$out"
 exit $fail
