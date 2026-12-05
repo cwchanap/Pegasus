@@ -256,8 +256,8 @@ Charcoal,Charcoal,炭,木炭
 "A handful from the roasting sack. Black, light, and hard to light on its own.","A handful from the roasting sack. Black, light, and hard to light on its own.",焙煎用の袋からひとつかみ。黒くて軽く、それだけでは火がつきにくい。,從烘豆用的袋子裡抓來的一把。黑黑的、很輕，單獨很難點著。
 Down coat,Down coat,ダウンコート,羽絨外套
 Far too hot to wear by day. At night it keeps the cold off.,Far too hot to wear by day. At night it keeps the cold off.,昼間に着るには暑すぎる。夜には寒さを防いでくれる。,白天穿實在太熱。到了晚上，能替你擋住寒冷。
-Bike light,Bike light,自転車のライト,腳踏車燈
-Kenta's old bike light. Brighter than it looks.,Kenta's old bike light. Brighter than it looks.,健太の古い自転車のライト。見た目より明るい。,健太以前的腳踏車燈。比看起來還亮。
+Bike light,Bike light,自転車ライト,腳踏車燈
+Kenta's old bike light. Brighter than it looks.,Kenta's old bike light. Brighter than it looks.,健太の古い自転車ライト。見た目より明るい。,健太以前的腳踏車燈。比看起來還亮。
 Kindling,Kindling,焚きつけ,火種
 "Charcoal twisted up in newspaper. The paper should catch, and the charcoal after it.","Charcoal twisted up in newspaper. The paper should catch, and the charcoal after it.",新聞でくるんでねじった炭。紙に火がつけば、炭にも移るはずだ。,用報紙捲起扭緊的木炭。紙應該會先燒起來，接著是木炭。
 Matchbox,Matchbox,マッチ箱,火柴盒
@@ -467,7 +467,7 @@ line:Kenta_Hangout2-3,You should have brought a real light.,ちゃんとした�
 line:Kenta_Hangout2-4,Kenta: That's the thing. I did. I just... ran.,Kenta: そこなんだよ。持っていったんだ。ただ……逃げた。,Kenta: 問題就在這裡。我帶了。我只是……跑了。
 line:Kenta_Hangout2-5,Did you hear the bells?,ベルの音は聞こえた？,你有聽到鈴聲嗎？
 line:Kenta_Hangout2-6,Kenta: ...Don't make me answer that.,Kenta: ……それは答えさせないでくれ。,Kenta: ……別逼我回答這個。
-line:Kenta_Hangout2-7,Kenta: Take this. It's my old bike light. Brighter than it looks.,Kenta: これ持ってけ。俺の古い自転車のライト。見た目より明るいぞ。,Kenta: 這個給你。我以前的腳踏車燈。比看起來還亮。
+line:Kenta_Hangout2-7,Kenta: Take this. It's my old bike light. Brighter than it looks.,Kenta: これ持ってけ。俺の古い自転車ライト。見た目より明るいぞ。,Kenta: 這個給你。我以前的腳踏車燈。比看起來還亮。
 line:Kenta_Hangout2-8,Kenta: You went already? Then you tell me everything. Deal?,Kenta: もう行ったのか？ じゃあ全部聞かせろよ。約束な？,Kenta: 你已經去過了？那你要全部告訴我。說定了？
 line:Kenta_Hangout2-9,"Kenta: If you go, you tell me everything. Deal?",Kenta: 行ったら、全部聞かせろよ。約束な？,Kenta: 如果你去了，要全部告訴我。說定了？
 line:Kenta_Hangout3-1,Kenta: Real talk. My brother used to tell me these stories. He moved to Tokyo and stopped calling.,Kenta: まじめな話な。こういう話、昔は兄貴がしてくれたんだ。東京に引っ越して、電話もくれなくなった。,Kenta: 說真的。以前都是我哥講這些故事給我聽。後來他搬去東京，就不再打電話了。

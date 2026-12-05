@@ -24,7 +24,7 @@ puzzles and locked choices only work when the same word comes back.
 | stove / firebox / dial / brass plate | ストーブ / 火室 / ダイヤル / 真鍮の板 | 暖爐 / 爐膛 / 轉盤 / 黃銅板 |
 | shop bell | ベル | 鈴鐺 |
 | charcoal / kindling / matchbox | 炭 / 焚きつけ / マッチ箱 | 木炭 / 火種 / 火柴盒 |
-| Aoi's notes / bike light / down coat | 葵のメモ / 自転車のライト / ダウンコート | 葵的筆記 / 腳踏車燈 / 羽絨外套 |
+| Aoi's notes / bike light / down coat | 葵のメモ / 自転車ライト / ダウンコート | 葵的筆記 / 腳踏車燈 / 羽絨外套 |
 
 The tablet's rule is the stove's combination: "Only a fire wakes the sleeper" gives the dials FIRE,
 WAKE, SLEEP, so every language keeps those words in that order.
