@@ -19,6 +19,10 @@ namespace Pegasus.Dev;
 ///   --click=X,Y@A         left-click at viewport position X,Y on frame A (repeatable)
 ///   --at=X,Z              put the player at X,Z on frame 2 (skip the walk to a spot; needs a
 ///                         gameplay scene, exits 1 if there is no player)
+///   --at=X,Z@A            the same from frame A, once his hands are free (no conversation, panel or fade)
+///   --use=X,Z@A           the same, then press E there; if that opens a panel (an activity's), press
+///                         E again to take it. --at and --use run in the order given, each after the last
+///                         (repeatable: a route of visits that waits out each conversation)
 ///   --yarn=Node@A         start the Yarn node as a conversation on frame A (any scene)
 ///   --lang=ja             show the game in this language (en, ja, zh_Hant) without saving the setting
 ///   --talk[=F]            advance any conversation by itself (picks the focused, first open choice), until frame F if given
@@ -35,6 +39,11 @@ public partial class DevDriver : Node
     private readonly List<(Key Key, int Frame)> _keys = new();
     private string? _puzzle;
     private Vector3? _at;
+    // --at@A and --use moves, in order; the next one waits for the last.
+    private readonly List<(Vector3 At, int From, bool Use)> _moves = new();
+    private int _nextMove;
+    private int _movedOn = -1;
+    private bool _used;
     private string? _yarn;
     private int _yarnFrame;
     private bool _talk;
@@ -80,9 +89,13 @@ public partial class DevDriver : Node
                 }
                 case "--talk": _talk = true; if (value != "") _talkUntil = int.Parse(value); break;
                 case "--at":
+                case "--use":
                 {
-                    var (x, z) = Split(value, ',');
-                    _at = new Vector3(float.Parse(x), 0, float.Parse(z));
+                    var (xz, from) = Split(value, '@');
+                    var (x, z) = Split(xz, ',');
+                    var at = new Vector3(float.Parse(x), 0, float.Parse(z));
+                    if (key == "--at" && from == "") _at = at;
+                    else _moves.Add((at, int.Parse(from), key == "--use"));
                     break;
                 }
                 case "--click":
@@ -106,7 +119,7 @@ public partial class DevDriver : Node
                 }
             }
         }
-        SetPhysicsProcess(_shotPath != null || _inputs.Count > 0 || _keys.Count > 0 || _clicks.Count > 0 || _puzzle != null || _at != null || _yarn != null || _talk);
+        SetPhysicsProcess(_shotPath != null || _inputs.Count > 0 || _keys.Count > 0 || _clicks.Count > 0 || _puzzle != null || _at != null || _moves.Count > 0 || _yarn != null || _talk);
     }
 
     public override void _PhysicsProcess(double delta)
@@ -133,6 +146,7 @@ public partial class DevDriver : Node
                 return;
             }
         }
+        Move();
         if (_frame == _yarnFrame && _yarn != null) Pegasus.Dialogue.Conversation.Start(_yarn);
         if (_frame == 5 && _puzzle != null)
         {
@@ -170,6 +184,27 @@ public partial class DevDriver : Node
         GD.Print($"Audio: music={Pegasus.Core.AudioService.Current} ambience={Pegasus.Core.AudioService.CurrentAmbience}");
         GD.Print($"State: {Pegasus.Core.SaveData.ToJson(Pegasus.Core.Game.State).ReplaceLineEndings("")}");
         GetTree().Quit();
+    }
+
+    // The next --at@A or --use, once its frame has come, his hands are free and the last move has
+    // settled (a story area he was put in has had time to start its conversation); a --use presses E
+    // two frames later (the areas see him there by then) and once more 20 frames on if a panel took the lock.
+    private void Move()
+    {
+        var settling = _movedOn >= 0 && _frame - _movedOn <= 23;
+        if (!settling && _nextMove < _moves.Count && _frame >= _moves[_nextMove].From && Pegasus.Core.InputLock.IsFree
+            && GetTree().GetFirstNodeInGroup("player") is Node3D player)
+        {
+            var (at, _, use) = _moves[_nextMove++];
+            player.GlobalPosition = at;
+            (_movedOn, _used) = (_frame, use);
+        }
+        if (!_used) return;
+        var since = _frame - _movedOn;
+        if (since is 2 or 3) Press("interact", since == 2);
+        var panel = !Pegasus.Dialogue.Conversation.Active && !Pegasus.Core.InputLock.IsFree;
+        if (since == 22 && panel) Press("interact", true);
+        if (since == 23) Press("interact", false);
     }
 
     private static void Press(string action, bool pressed) =>

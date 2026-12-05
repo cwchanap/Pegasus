@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# On-demand smoke route (Linux, needs Xvfb), not part of CI: drives the real scenes with the dev
-# driver and asserts on the final scene and state. Fixtures in tests/smoke/ never write the save.
+# On-demand smoke route (Linux, needs Xvfb and jq), not part of CI: drives the real scenes with the
+# dev driver and asserts on the final scene and state (a jq test on the state the driver prints, with
+# flag("x") and item("x") for the lists). Fixtures in tests/smoke/ never write the save.
 #  1. Kissa Mori with the stove open and loaded: go to the Stove wall, pick the matchbox, use it
 #     on the firebox, talk through to the Ending; expects the end card and the `ended` flag.
 #  2. An ended save: entering the world shows the end card again.
@@ -12,24 +13,33 @@
 #     the opening line, not translated yet (HPA-1294), falls back to English. The dev driver prints
 #     each shown label as "Text: ...".
 #  6. The prologue: he walks east in the T-shirt until the closed lane ends the night, and wakes in
-#     his room on Day 1 with the goal "Find a winter coat".
-#  7. The first shift: Work at Kissa Mori plays the story scene once and sets `first_shift`.
-#  8. The coat sale: with the pay in hand, the Winter Gear counter sells him the coat.
-#  9. The free evening: with the coat, the bed opens Night 1.
+#     his room on Day 1 Afternoon with ¥3,000 and the goal "Find a winter coat".
+#  7. The first shift: Work at Kissa Mori plays the story scene, sets `first_shift` and the next goal,
+#     then pays ¥5,000 and spends the afternoon (Evening, ¥8,000).
+#  8. The coat sale: with the pay in hand, the Winter Gear counter sells him the coat (¥200 left,
+#     the coat owned, the goal cleared).
+#  9. The whole Day 1 mission in both orders, each ending on the sale: the window, the counter (price
+#     held), the shift, the counter again; and the shift, the window (Kenta knows about the job), the
+#     counter (it sells at once). The flags' order shows the visits happened in that order.
+# 10. Kenta's window while the box is busy: a locked line is up when he stands in the window, and
+#     Kenta's meeting plays once it closes (it was marked seen and skipped before).
+# 11. The free evening: with the coat, the bed opens Night 1.
 # Click positions are in the 1280x720 viewport; move them if the close-up layout changes.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 out=$(mktemp -d)
 fail=0
 
-run() { # name, expected scene, expected flag, shot args...
-  local name=$1 scene=$2 flag=$3; shift 3
-  local log status
+run() { # name, expected scene, jq test on the final state, shot args...
+  local name=$1 scene=$2 want=$3; shift 3
+  local log status state
   log=$(SHOT_SIZE=1280x720 scripts/shot.sh "$out/$name.png" "$@" 2>&1); status=$?
-  if [ $status -eq 0 ] && grep -q "^Scene: $scene$" <<<"$log" && grep -q "^State: .*\"$flag\"" <<<"$log"; then
+  state=$(sed -n 's/^State: //p' <<<"$log" | tail -1)
+  if [ $status -eq 0 ] && grep -q "^Scene: $scene$" <<<"$log" \
+    && jq -e "def flag(\$f): any(.Flags[]; . == \$f); def item(\$i): any(.Items[]; . == \$i); $want" <<<"$state" >/dev/null 2>&1; then
     echo "PASS $name"
   else
-    echo "FAIL $name (exit $status; wanted $scene with $flag)"; grep -E "^(Scene|State):" <<<"$log"; fail=1
+    echo "FAIL $name (exit $status; wanted $scene with $want)"; grep -E "^(Scene|State):" <<<"$log"; fail=1
   fi
 }
 
@@ -46,10 +56,10 @@ run_x() { # name, lowest X, highest X, expected flag ("" for none), shot args...
   fi
 }
 
-run cafe_to_ending res://ui/ending/end_card.tscn ended \
+run cafe_to_ending res://ui/ending/end_card.tscn 'flag("ended")' \
   res://night/snow_area/snow_area.tscn 900 --state="$PWD/tests/smoke/cafe_stove_ready.json" \
   --open=res://puzzles/cafe/cafe.tscn --talk --click=1232,320@80 --click=486,652@100 --click=647,420@115
-run ended_save res://ui/ending/end_card.tscn ended \
+run ended_save res://ui/ending/end_card.tscn 'flag("ended")' \
   "" 60 --state="$PWD/tests/smoke/ended.json"
 
 night=res://night/snow_area/snow_area.tscn
@@ -77,13 +87,23 @@ for lang in ja zh_Hant; do
 done
 
 day=res://day/locations/arcade.tscn
-run prologue_to_morning res://day/apartment/apartment.tscn "Find a winter coat" \
+kissa=-1.6,-0.6 window=4.1,-0.6 counter=6,-0.6
+run prologue_to_morning res://day/apartment/apartment.tscn \
+  '.Day == 1 and .Slot == "Afternoon" and .Money == 3000 and .Goal == "Find a winter coat"' \
   $night 1900 --state="$PWD/tests/smoke/prologue.json" --talk --hold=move_right@440-1400
-run first_shift $day first_shift \
-  $day 1500 --state="$PWD/tests/smoke/day1_afternoon.json" --at=-1.6,-0.6 --tap=interact@20 --tap=interact@50 --talk
-run coat_sale $day down_coat \
-  $day 500 --state="$PWD/tests/smoke/day1_paid.json" --at=6,-0.6 --tap=interact@20 --talk
-run evening_to_night_one $night Night \
+run first_shift $day \
+  '.Slot == "Evening" and .Money == 8000 and flag("first_shift") and .Goal == "Buy the coat before the shop closes"' \
+  $day 1800 --state="$PWD/tests/smoke/day1_afternoon.json" --use=$kissa@20 --talk
+sold='.Day == 1 and .Slot == "Evening" and .Money == 200 and item("down_coat") and .Goal == ""'
+run coat_sale $day "$sold" \
+  $day 500 --state="$PWD/tests/smoke/day1_paid.json" --use=$counter@20 --talk
+run counter_first $day "$sold"' and .Flags == ["kenta_met", "coat_price_heard", "first_shift"]' \
+  $day 3000 --state="$PWD/tests/smoke/day1_afternoon.json" --at=$window@5 --use=$counter@100 --use=$kissa@200 --use=$counter@300 --talk
+run job_first $day "$sold"' and .Flags == ["first_shift", "kenta_met", "coat_price_heard"]' \
+  $day 3000 --state="$PWD/tests/smoke/day1_afternoon.json" --use=$kissa@20 --at=$window@100 --use=$counter@200 --talk
+run_text kenta_waits_for_the_box "In the Winter Gear window, a red down coat hangs on a dummy, as if summer never happened." "Next" \
+  $day 90 --state="$PWD/tests/smoke/day1_afternoon.json" --yarn=Mission_NotNow@1 --at=$window --tap=interact@40
+run evening_to_night_one $night '.Day == 1 and .Slot == "Night" and item("down_coat")' \
   res://day/apartment/apartment.tscn 400 --state="$PWD/tests/smoke/day1_evening.json" --at=-3.6,-0.6 --tap=interact@20 --talk
 
 rm -rf "$out"
