@@ -9,7 +9,8 @@ namespace Pegasus.UI;
 /// Autoload. One short line of feedback under the HUD header. Lines wait their turn, none
 /// starts while a fade or the pause menu is up, and the one showing waits out a fade or the
 /// menu, so a toast shown just before either is still seen after it. A line equal to the one
-/// showing or waiting is dropped.
+/// showing or waiting is dropped, except from <see cref="ShowEach"/>, which says that
+/// something happened again (an activity's gains), so each time is seen.
 /// </summary>
 public partial class Toast : CanvasLayer
 {
@@ -18,7 +19,10 @@ public partial class Toast : CanvasLayer
     private Label _label = null!;
     private Tween? _tween;
 
-    public static void Show(string text) => _instance?.Enqueue(text);
+    public static void Show(string text) => _instance?.Enqueue(text, false);
+
+    /// <summary>Like <see cref="Show"/>, but an equal line already showing or waiting does not drop it.</summary>
+    public static void ShowEach(string text) => _instance?.Enqueue(text, true);
 
     public override void _EnterTree()
     {
@@ -47,10 +51,10 @@ public partial class Toast : CanvasLayer
 
     private static void WarnSaveFailed() => Show(L10n.Tr("Couldn't save. Progress since the last save isn't kept."));
 
-    private void Enqueue(string text)
+    private void Enqueue(string text, bool each)
     {
         // The same line already showing or waiting adds nothing (mashing E on a shut activity queued one each press).
-        if (_waiting.Contains(text) || (_tween?.IsValid() == true && _label.Text == text)) return;
+        if (!each && (_waiting.Contains(text) || (_tween?.IsValid() == true && _label.Text == text))) return;
         GD.Print($"[toast] {text}");
         _waiting.Enqueue(text);
     }
