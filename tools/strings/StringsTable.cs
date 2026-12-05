@@ -326,6 +326,8 @@ public static class StringsTable
                 var speaker = Speaker(s.English);
                 if (s.Key.StartsWith("line:") && speaker != null && !text.StartsWith(speaker))
                     errors.Add($"{TablePath}: the {language} of {s.Key} must start with \"{speaker}\", in English, so the game finds who speaks.");
+                if (s.Key.StartsWith("line:") && speaker == null && text.Contains(':'))
+                    errors.Add($"{TablePath}: the {language} of {s.Key} has an ASCII colon, which Yarn reads as a speaker; use a full-width ：.");
             }
         }
         return errors;
