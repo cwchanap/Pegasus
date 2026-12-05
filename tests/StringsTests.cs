@@ -3,17 +3,15 @@ using System.IO;
 using System.Linq;
 using Pegasus.Tools;
 using Xunit;
-using Xunit.Abstractions;
 
 namespace Pegasus.Tests;
 
 /// <summary>
 /// The strings table against the game's text: every Yarn line has a line ID, every shown string has
-/// a row, no row is left over or changed since it was translated, translations keep their {0}
-/// placeholders and a line's "Name: " speaker, and the interface has every language. Story text
-/// (Yarn lines and content resources) still to translate is listed in the test output.
+/// a row in every language, no row is left over or changed since it was translated, and translations
+/// keep their {0} placeholders and a line's "Name: " speaker.
 /// </summary>
-public class StringsTests(ITestOutputHelper output)
+public class StringsTests
 {
     private static string Root()
     {
@@ -25,10 +23,7 @@ public class StringsTests(ITestOutputHelper output)
     [Fact]
     public void The_strings_table_matches_the_game()
     {
-        var (errors, untranslated) = StringsTable.Check(Root());
-        foreach (var language in StringsTable.Languages)
-            output.WriteLine($"{language}: {untranslated.Count(u => u.StartsWith(language + ":"))} story strings to translate");
-        Assert.Empty(errors);
+        Assert.Empty(StringsTable.Check(Root()));
     }
 
     [Fact]
