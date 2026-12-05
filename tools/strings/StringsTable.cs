@@ -39,8 +39,11 @@ public static class StringsTable
         public string En { get; set; } = "";
         public Dictionary<string, string> Text { get; } = new();
         public string Get(string language) => Text.TryGetValue(language, out var t) ? t : "";
-        public bool Translated => Text.Values.Any(t => t != "");
+        public bool Translated => Text.Values.Any(t => !Blank(t));
     }
+
+    /// <summary>No translation: empty, or only spaces (an ideographic space included), which shows nothing.</summary>
+    public static bool Blank(string text) => string.IsNullOrWhiteSpace(text);
 
     // ---- Yarn ----
 
@@ -275,7 +278,7 @@ public static class StringsTable
         Write(tablePath, rows);
         log.AppendLine($"{TablePath}: {rows.Count} rows, {added} new.");
         foreach (var language in Languages)
-            log.AppendLine($"  {language}: {rows.Count(r => r.Get(language) == "")} to translate.");
+            log.AppendLine($"  {language}: {rows.Count(r => Blank(r.Get(language)))} to translate.");
         return log.ToString();
     }
 
@@ -316,7 +319,7 @@ public static class StringsTable
             foreach (var language in Languages)
             {
                 var text = row.Get(language);
-                if (text == "")
+                if (Blank(text))
                 {
                     errors.Add($"{s.File}: \"{s.Key}\" has no {language}.");
                     continue;
