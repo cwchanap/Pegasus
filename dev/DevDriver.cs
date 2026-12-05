@@ -48,12 +48,14 @@ public partial class DevDriver : Node
     private int _yarnFrame;
     private bool _talk;
     private int _talkUntil = int.MaxValue;
+    private readonly List<string> _finished = new(); // the conversations that ended, in order, for a run to assert on
 
     public override void _Ready()
     {
         SetPhysicsProcess(false);
         ProcessMode = ProcessModeEnum.Always;
         if (!OS.IsDebugBuild()) return;
+        Pegasus.Dialogue.Conversation.Finished += node => _finished.Add(node);
         foreach (var arg in OS.GetCmdlineUserArgs())
         {
             var (key, value) = Split(arg, '=');
@@ -178,6 +180,8 @@ public partial class DevDriver : Node
         if (GetTree().GetFirstNodeInGroup("player") is Node3D player)
             GD.Print($"Player at {player.GlobalPosition}");
         GD.Print($"Scene: {GetTree().CurrentScene?.SceneFilePath}");
+        GD.Print($"Input: {(Pegasus.Core.InputLock.IsFree ? "free" : "locked")}");
+        foreach (var node in _finished) GD.Print($"Finished: {node}");
         // What each shown label reads, as translated on screen (a scene label's Text stays its English key).
         foreach (var label in GetTree().Root.FindChildren("*", "Label", true, false).OfType<Label>())
             if (label.IsVisibleInTree() && label.Text != "") GD.Print($"Text: {label.Atr(label.Text).ReplaceLineEndings(" ")}");
