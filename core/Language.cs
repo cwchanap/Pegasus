@@ -18,6 +18,13 @@ public static class Language
     private const string Chinese = "res://content/fonts/NotoSansTC-SemiBold.ttf";
     private static readonly Dictionary<string, Font> Fonts = new();
 
+    // Godot's own Japanese line breaking is the loose kind, which can start a line with ー or a small kana
+    // (マスタ / ーは). The BCP 47 line-break extension asks the text server for the strict kind; a text node
+    // takes it as its `language`, and no other language has the problem.
+    private const string StrictBreaks = "ja-u-lb-strict";
+    private static string _breakLanguage = "";
+    private static bool _hooked;
+
     /// <summary>The first launch's language: Japanese, Traditional Chinese for any Chinese system, else English.</summary>
     public static string FromSystem() => OS.GetLocaleLanguage() switch
     {
@@ -33,6 +40,26 @@ public static class Language
         L10n.Translate = s => TranslationServer.Translate(s);
         TranslationServer.SetLocale(code);
         ThemeDB.GetProjectTheme().DefaultFont = FontFor(code);
+        _breakLanguage = code == "ja" ? StrictBreaks : "";
+        if (Engine.GetMainLoop() is not SceneTree tree) return;
+        if (!_hooked) { tree.NodeAdded += SetBreaks; _hooked = true; } // text made or loaded later
+        SetBreaksIn(tree.Root); // and the text already up
+    }
+
+    private static void SetBreaksIn(Node node)
+    {
+        SetBreaks(node);
+        foreach (var child in node.GetChildren()) SetBreaksIn(child);
+    }
+
+    private static void SetBreaks(Node node)
+    {
+        switch (node)
+        {
+            case Label label: label.Language = _breakLanguage; break;
+            case RichTextLabel rich: rich.Language = _breakLanguage; break;
+            case Button button: button.Language = _breakLanguage; break;
+        }
     }
 
     private static Font FontFor(string code)

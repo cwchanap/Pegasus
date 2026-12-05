@@ -8,7 +8,8 @@ namespace Pegasus.UI;
 /// <summary>
 /// Autoload. One short line of feedback under the HUD header. Lines wait their turn, none
 /// starts while a fade or the pause menu is up, and the one showing waits out a fade or the
-/// menu, so a toast shown just before either is still seen after it.
+/// menu, so a toast shown just before either is still seen after it. A line equal to the one
+/// showing or waiting is dropped.
 /// </summary>
 public partial class Toast : CanvasLayer
 {
@@ -48,6 +49,8 @@ public partial class Toast : CanvasLayer
 
     private void Enqueue(string text)
     {
+        // The same line already showing or waiting adds nothing (mashing E on a shut activity queued one each press).
+        if (_waiting.Contains(text) || (_tween?.IsValid() == true && _label.Text == text)) return;
         GD.Print($"[toast] {text}");
         _waiting.Enqueue(text);
     }

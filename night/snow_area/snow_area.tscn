@@ -182,6 +182,9 @@ radius = 0.8
 [sub_resource type="BoxShape3D" id="lantern_row"]
 size = Vector3(5.4, 2, 1.6)
 
+[sub_resource type="BoxShape3D" id="hall_front"]
+size = Vector3(5.4, 2, 1.6)
+
 [sub_resource type="BoxShape3D" id="gate_shape"]
 size = Vector3(4, 3, 3.2)
 
@@ -1015,8 +1018,8 @@ Requires = "flag:lanterns_lit"
 LockedYarnNode = "Hall_Sealed"
 
 [node name="Shape" type="CollisionShape3D" parent="HallSpot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
-shape = SubResource("spot")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("hall_front")
 
 [node name="UnderpassGate" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0, -0.5)
@@ -1097,7 +1100,7 @@ script = ExtResource("bounds")
 Size = Vector2(19.6, 3)
 
 [node name="Player" parent="." instance=ExtResource("player")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, -1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27, 0, -1)
 Speed = 3.2
 Step = 4
 
